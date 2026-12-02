@@ -8,7 +8,9 @@
 
 The primary directory is maintained by the no-fee, twice-weekly [free hosting renewal workflow](https://github.com/kwesigaamon8-web/Amon-Kwesiga/actions/workflows/b1-b2-free-studio-renewal.yml), which tests the original browser tools and published assets before updating its public link. Each anonymous preview expires after seven days. **Always use the stable directory above**, not an old expiring preview address.
 
-## Currently verified backup pages
+## Historical backup pages — recheck required
+
+**2 December 2026 recheck:** the primary preview homepage and the backup `software.html` page returned **HTTP 410 Gone**. The other backup paths below were not rechecked and must not be advertised as currently available. Use the primary GitHub catalogue and quote form above. No renewed deployment is confirmed.
 
 Independent HTTPS smoke checks from GitHub Actions on **20 November 2026 at 17:30 UTC** observed HTTP 200 for these public backup URLs:
 
