@@ -1,4 +1,6 @@
-# B1/B2 Digital Work Studio — live public service
+# B1/B2 Digital Work Studio — expired preview archive
+
+**Availability checked 2 December 2026:** the preview homepage below returned **HTTP 410 Gone**. Its recorded expiry was 28 November 2026. Use the **[current readable service catalogue](./BUY_NOW.md)** and **[public quote request](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml)** for buyer enquiries. Links below are historical deployment references, not current live demos. No replacement deployment has been verified.
 
 **Open the last independently verified static preview (21 November 2026 at 01:06 UTC):** https://jungle-son-8fe3c.ship.place/ — it is temporary, may be unavailable or behind the current repository, and is **not verified as up to date**.
 
