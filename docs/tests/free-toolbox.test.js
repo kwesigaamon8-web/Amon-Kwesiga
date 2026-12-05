@@ -42,6 +42,16 @@ for(const [id,a,b,expected] of cases) {
   else for(const [key,value] of Object.entries(expected))assert.deepEqual(JSON.parse(result)[key],value);
  });
 }
+test("Unix seconds identify the containing second on both sides of the epoch",()=>{
+ const boundaries=[
+  ["1969-12-31T23:59:59.999Z","1969-12-31T23:59:59.999Z",-1],
+  ["1970-01-01T02:59:58.500+03:00","1969-12-31T23:59:58.500Z",-2],
+  ["1970-01-01T03:00:00.999+03:00","1970-01-01T00:00:00.999Z",0]
+ ];
+ for(const [input,iso_utc,unix_seconds] of boundaries){
+  assert.deepEqual(JSON.parse(tools.run("timestamp",input)),{iso_utc,unix_seconds},input);
+ }
+});
 test("CSV handles quoted comma, quote and multiline",()=>{
  assert.deepEqual(tools.parseCSV('a,b\n"x,y","say ""yes"""\n"hello\nworld",ok'),[
   ["a","b"],["x,y",'say "yes"'],["hello\nworld","ok"]
