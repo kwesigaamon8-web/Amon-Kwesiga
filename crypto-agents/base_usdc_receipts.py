@@ -63,6 +63,7 @@ def parse_logs(logs, start, end):
                 not valid_hex(topics[2],64) or
                 topics[2][-40:].lower()!=ADDRESS[2:].lower() or
                 not valid_hex(x.get('transactionHash'),64) or
+                not valid_hex(x.get('logIndex')) or
                 not valid_hex(x.get('data')) or
                 not valid_hex(x.get('blockNumber'))):
             continue
@@ -70,7 +71,7 @@ def parse_logs(logs, start, end):
         if not (start <= block <= end):
             continue
         amount=int(x['data'],16)
-        found.append({'txid':x['transactionHash'],'block':block,
+        found.append({'txid':x['transactionHash'],'block':block,'log_index':int(x['logIndex'],16),
                       'value_usdc':units_text(amount),'raw_micro_usdc':amount,
                       'to_address':ADDRESS,'asset_contract':USDC,
                       'explorer':'https://basescan.org/tx/'+x['transactionHash'],
@@ -113,7 +114,9 @@ def scan(call=rpc):
             except Exception as exc:
                 result['warnings'].append({'from_block':begin,'to_block':end,
                                            'reason':type(exc).__name__+': '+str(exc)[:110]})
-        result['recent_transfers_observed']=list({(t['txid'],t['block'],t['raw_micro_usdc']):t for t in found}.values())[:100]
+        # One transaction can emit several transfers with the same amount.
+        unique_events={(t['txid'].lower(),t['block'],t['log_index']):t for t in found}
+        result['recent_transfers_observed']=list(unique_events.values())[:100]
         result['scan_complete']=not result['warnings']
         result['source_status']='PUBLIC_BALANCE_AND_LOG_WINDOW_OBSERVED' if result['scan_complete'] else 'PARTIAL_LOG_SCAN'
     except Exception as exc:
@@ -128,7 +131,8 @@ def self_test():
     assert valid_hex('0x'+('ab'*32),64)
     assert not valid_hex('0xzz',2)
     sample={'address':USDC,'topics':[TRANSFER_TOPIC,'0x'+'00'*32,'0x'+ADDRESS[2:].lower().zfill(64)],
-            'blockNumber':hex(90),'data':hex(3500000),'transactionHash':'0x'+'ab'*32}
+            'blockNumber':hex(90),'data':hex(3500000),'transactionHash':'0x'+'ab'*32,'logIndex':'0x4'}
+    sibling={**sample,'logIndex':'0x5'}
     assert parse_logs([sample],0,100)[0]['value_usdc']=='3.500000'
     assert parse_logs([{**sample,'address':'0x'+'12'*20}],0,100)==[]
     assert parse_logs([{**sample,'topics':[TRANSFER_TOPIC,'0x'+'00'*32,'0x'+'56'*32]}],0,100)==[]
@@ -140,15 +144,18 @@ def self_test():
             return hex(2500000)
         if method=='eth_getLogs':
             lo=int(params[0]['fromBlock'],16);hi=int(params[0]['toBlock'],16)
-            return [sample] if lo<=90<=hi else []
+            return [sample,sibling,sample] if lo<=90<=hi else []
         raise AssertionError(method)
     got=scan(fake)
     assert got['scan_complete'] and got['current_public_usdc_balance']=='2.500000',got
-    assert len(got['recent_transfers_observed'])==1,got
+    transfers=got['recent_transfers_observed']
+    assert len(transfers)==2,transfers
+    assert [transfer['log_index'] for transfer in transfers]==[4,5],transfers
+    assert parse_logs([{**sample,'logIndex':None}],0,100)==[]
     assert not got['payment_purpose_verified'] and got['earned_receipts_verified']==0
     def wrong_chain(method,params): return '0x1'
     assert scan(wrong_chain)['source_status']=='UNAVAILABLE_OR_UNVERIFIED'
-    print('BASE_USDC_READ_ONLY_SELF_TEST_PASS: chain, token, six decimals, filters, unknown payer')
+    print('BASE_USDC_READ_ONLY_SELF_TEST_PASS: chain, token, six decimals, filters, event identity, unknown payer')
 
 
 def main():
