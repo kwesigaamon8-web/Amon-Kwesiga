@@ -11,7 +11,7 @@
   function parseCSV(input) {
     if (typeof input !== 'string') throw new Error('CSV must be text.');
     if (new TextEncoder().encode(input).length > MAX_BYTES) throw new Error('File exceeds the 5 MB browser limit.');
-    let rows = [], row = [], part = '', quoted = false, fieldStart = true, closedQuote = false;
+    let rows = [], row = [], part = '', quoted = false, fieldStart = true, closedQuote = false, rowHadQuote = false;
     for (let i = 0; i < input.length; i++) {
       const c = input[i];
       if (quoted) {
@@ -21,19 +21,19 @@
         } else part += c;
       } else if (c === '"') {
         if (!fieldStart) throw new Error('Unexpected quote at character ' + (i + 1) + '.');
-        quoted = true;
+        quoted = true; rowHadQuote = true;
       } else if (c === ',') {
         row.push(part); part = ''; fieldStart = true; closedQuote = false;
       } else if (c === '\r' || c === '\n') {
         if (c === '\r' && input[i + 1] === '\n') i++;
         row.push(part); part = ''; fieldStart = true; closedQuote = false;
-        if (row.some(x => x !== '') || row.length > 1) rows.push(row);
-        row = [];
+        if (rowHadQuote || row.some(x => x !== '') || row.length > 1) rows.push(row);
+        row = []; rowHadQuote = false;
         if (rows.length > MAX_ROWS + 1) throw new Error('CSV exceeds the 30,000-row limit.');
       } else { if (closedQuote) throw new Error('Unexpected text after quoted field at character ' + (i + 1) + '.'); part += c; fieldStart = false; }
     }
     if (quoted) throw new Error('Unclosed quoted field.');
-    if (part.length || row.length) { row.push(part); if (row.some(x => x !== '') || row.length > 1) rows.push(row); }
+    if (part.length || row.length || rowHadQuote) { row.push(part); if (rowHadQuote || row.some(x => x !== '') || row.length > 1) rows.push(row); }
     // The final record may have no newline, so it bypasses the loop's guard.
     if (rows.length > MAX_ROWS + 1) throw new Error('CSV exceeds the 30,000-row limit.');
     if (!rows.length) throw new Error('No CSV rows found.');
@@ -75,7 +75,11 @@
   }
   function toCSV(dataset, options = {}) {
     const fields = dataset.fields, safe = options.excelSafe !== false;
-    return [fields.map(f => csvEscape(f, safe)).join(','), ...dataset.items.map(row => fields.map(f => csvEscape(row[f], safe)).join(','))].join('\r\n') + '\r\n';
+    return [fields.map(f => csvEscape(f, safe)).join(','), ...dataset.items.map(row => {
+      const cells = fields.map(f => csvEscape(row[f], safe));
+      // A blank physical line is ignored by CSV readers; quote a sole empty cell.
+      return cells.length === 1 && cells[0] === '' ? '""' : cells.join(',');
+    })].join('\r\n') + '\r\n';
   }
   function analyze(dataset, keyField, amountField) {
     const { fields, items } = dataset;
