@@ -74,3 +74,29 @@ Four delegated Codex workers and the coordinating session completed six assignme
 | Cached receipt validation | Rejected missing and mismatched run identity while preserving replay of valid older receipts. The trial checked each behavior through the CLI. | `w6-receipts.log` |
 
 The combined branch passed 56 Python tests, 202 Node tests, and the router and report formatter self-tests. Raw logs and the workflow inventory are in `/workspace/work/enigma-workforce`. Additional spending, accepted paid assignments, and payer-linked receipts verified during this run were all zero. GitHub-hosted runs remain blocked by the reported account restriction.
+
+## 5 December 2026 · V8.1 productivity expansion
+
+The earlier SQLite and Bitcoin-card fixes were published as draft [#45](https://github.com/kwesigaamon8-web/Amon-Kwesiga/pull/45) on top of #44. The earlier workforce batch was published as draft [#46](https://github.com/kwesigaamon8-web/Amon-Kwesiga/pull/46) on top of #45. Independent QA matched their file lists to the local diffs and found zero Actions runs, check runs, and deployments for the reviewed refs. The draft branches use GitHub's `[skip ci]` marker because matching push workflows can publish previews.
+
+| Batch | Completed assignment | Elapsed worker time | Evidence |
+| --- | --- | ---: | --- |
+| 1 | Support investigation and account-case draft | 136 s | `actions-recovery-evidence.md`, `actions-support-case-draft.md` |
+| 1 | Corrected Unix second rounding for pre-epoch instants | 113 s | `studio.log` |
+| 1 | Built and verified an offline procurement notice triage CLI | 216 s | `tender-tool.log`, [tool and example](commercial-work/procurement-notice-triage/README.md) |
+| 1 | Verified two Global Findex datasets and screened three worldwide funders | 248 s | `findex-source-and-market-trace-2026-12-05.md`, [data brief](../docs/reports/2026-12-05_EAST_AFRICA_FINDEX_COMPATIBILITY.md) |
+| 2 | Added the tender-screen example, acceptance checks, and existing buyer intake link | 198 s | `buyer.log`, [report packages](../docs/world-open-data-reports.html#tender-screen-example) |
+| 2 | Verified stacked drafts and measured local check capacity | 149 s | `stacked-pr-audit.json`, `local-workforce-architecture.md` |
+| 2 | Produced a NIST-sourced migration tabletop with a fictional hold decision | 122 s | `pqc-tabletop-source-checks.md`, [technical brief](../docs/reports/2026-12-05_POST_QUANTUM_MIGRATION_TABLETOP.md) |
+| 2 | Independently checked 288 timestamp comparisons in four browser time zones and identified invalid calendar-date normalization | 138 s | `studio-timestamp-differential.log` |
+| 3 | Rejected impossible ISO-shaped calendar dates and retested valid leap days, offsets, and pre-epoch values | 122 s | `calendar-correction-evidence.md` |
+
+Each row counts one verified delegated assignment even when it produced a supporting log or research trace. Batch 1 delivered four assignments in 269 elapsed seconds (0.89 per elapsed minute). Batch 2 delivered four in 237 elapsed seconds (1.01 per elapsed minute). The corrective third batch delivered one in 122 seconds. The batches had different workloads and overlapped. Across the measured window, 9 assignments in 505 elapsed seconds came to 1.07 per elapsed minute. The 1,442 combined worker-seconds came to 0.37 completed assignments per worker-minute. Coordination, publication, and the independent tender CLI review are outside those rates.
+
+On the exact `5e0608f` tree, four local check commands passed 44 tests at each concurrency setting. Wall time fell from 2.526 seconds with one check process to 1.690 seconds with two, a 33.1% reduction in this single comparison. The combined branch uses two top-level check groups for verification. Order, caching, and shared host load can affect this result.
+
+The verified tender CLI replay reproduced four screening states from five fictional records and retained both addendum references. Independent code review found malformed URL ports were being accepted as usable evidence. The regression failed before the correction and passed afterward. [Local CLI](commercial-work/procurement-notice-triage/README.md)
+
+GitHub's official documentation directs the exact HTTP 422 disabled-user message to Support. The connected integration received HTTP 403 from Actions settings endpoints, and the signed-in intake was unavailable in the browser session. A case draft is saved locally. No dispatch was retried or account settings changed. Additional spending is $0, and the checked public programs yielded zero executable paid assignments. [GitHub guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#managing-github-actions-permissions-for-your-repository) · [Official Support intake](https://support.github.com/contact)
+
+Raw logs and source checks are in `/workspace/work/enigma-v81/`.
