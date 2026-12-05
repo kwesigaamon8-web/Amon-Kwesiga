@@ -1,0 +1,92 @@
+{
+  "cases": 19683,
+  "cases_by_missed_value": {
+    "earliest_deadline": {
+      "0": 14491,
+      "1": 1693,
+      "2": 1615,
+      "3": 1677,
+      "4": 115,
+      "5": 46,
+      "6": 23,
+      "7": 23
+    },
+    "value_per_time": {
+      "0": 18844,
+      "1": 520,
+      "2": 319
+    }
+  },
+  "exact_oracle_disagreements": 0,
+  "job_types": 27,
+  "largest_losses": {
+    "earliest_deadline": {
+      "greedy_order": [
+        0
+      ],
+      "greedy_value": 1,
+      "jobs_duration_deadline_value": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "missed_value": 7,
+      "optimal_order": [
+        1,
+        2
+      ],
+      "optimal_value": 8
+    },
+    "value_per_time": {
+      "greedy_order": [
+        0,
+        1
+      ],
+      "greedy_value": 4,
+      "jobs_duration_deadline_value": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "missed_value": 2,
+      "optimal_order": [
+        0,
+        2
+      ],
+      "optimal_value": 6
+    }
+  },
+  "partial_orders_per_case": 16,
+  "totals": {
+    "earliest_deadline": 82971,
+    "earliest_deadline_strictly_beats_value_per_time": 126,
+    "exact": 93914,
+    "value_per_time": 92756,
+    "value_per_time_strictly_beats_earliest_deadline": 4516
+  },
+  "unweighted_control_oracle_disagreements": 0
+}
