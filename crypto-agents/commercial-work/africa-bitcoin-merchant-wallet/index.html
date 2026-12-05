@@ -109,17 +109,24 @@ import {fictionalPaymentScenario} from "./fictional_demo.mjs";
 import {newLedger,addInvoice,recordTxEvidence,invoiceEvidenceSummary,exportLedgerJSON} from "./invoice_ledger.mjs";
 const el=id=>document.getElementById(id);
 let invoice=null;
-let inflight=0;
+let activeLookup=null;
 let ledger=newLedger();
 let lastRealLookup=null;
-function invalidate(){
+function resetLookup(){
+  const previous=activeLookup;
+  activeLookup=null;
+  previous?.abort();
   lastRealLookup=null;
+  el("verify").disabled=false;
+  el("proof").hidden=true;
+  el("proof").textContent="";
+}
+function invalidate(){
+  resetLookup();
   invoice=null;
   el("invoiceArea").hidden=true;
   el("copy").disabled=true;
   el("result").textContent="Invoice changed. Create the new payment request before verifying.";
-  el("proof").hidden=true;
-  inflight++;
 }
 function selectReceiver(){
   const choice=el("receiver").value;
@@ -128,11 +135,15 @@ function selectReceiver(){
 }
 el("receiver").addEventListener("change",selectReceiver);
 for(const id of ["address","sats","label"])el(id).addEventListener("input",invalidate);
+el("txid").addEventListener("input",()=>{
+  resetLookup();
+  el("result").textContent="Transaction ID changed. Look up the current transaction before linking evidence.";
+});
 selectReceiver();
 function showError(err){el("result").textContent="Check incomplete: "+String(err.message||err).slice(0,250);}
 el("create").addEventListener("click",()=>{
+  resetLookup();
   try{
-    lastRealLookup=null;
     invoice=makeInvoice({address:el("address").value,amountSats:el("sats").value,label:el("label").value});
     el("invoicePreview").textContent=JSON.stringify(invoice,null,2);
     el("paymentLink").href=invoice.bitcoin_uri;
@@ -150,12 +161,11 @@ el("copy").addEventListener("click",async()=>{
 });
 el("fictional-demo").addEventListener("click",()=>{
   // Never label synthetic local data as an actual Bitcoin receipt.
-  lastRealLookup=null;
+  resetLookup();
   try{
     const demo=fictionalPaymentScenario({
       address:el("address").value,amountSats:el("sats").value,label:el("label").value
     });
-    ++inflight;
     invoice=demo.invoice;
     el("invoicePreview").textContent=JSON.stringify(invoice,null,2);
     el("paymentLink").href=invoice.bitcoin_uri;
@@ -167,18 +177,21 @@ el("fictional-demo").addEventListener("click",()=>{
   }catch(error){invalidate();showError(error);}
 });
 el("verify").addEventListener("click",async()=>{
-  lastRealLookup=null;
-  if(!invoice){showError(new Error("Create an invoice first."));return;}
-  if(!validateMainnetAddress(invoice.address)){showError(new Error("Invalid Bitcoin mainnet receiving address."));return;}
+  resetLookup();
+  const requestInvoice=invoice;
+  if(!requestInvoice){showError(new Error("Create an invoice first."));return;}
+  if(!validateMainnetAddress(requestInvoice.address)){showError(new Error("Invalid Bitcoin mainnet receiving address."));return;}
   const txid=el("txid").value.trim().toLowerCase();
   if(!validateTxid(txid)){showError(new Error("Use a real 64-character Bitcoin transaction ID."));return;}
-  const ticket=++inflight, button=el("verify");
+  const button=el("verify"), ctrl=new AbortController();
+  activeLookup=ctrl;
   button.disabled=true;el("result").textContent="Checking public Bitcoin transaction outputs…";
-  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  const timer=setTimeout(()=>ctrl.abort(),12000);
   try{
     const res=await fetch("https://mempool.space/api/tx/"+txid,{cache:"no-store",signal:ctrl.signal});
     if(!res.ok)throw new Error("Explorer HTTP "+res.status);
     const transaction=await res.json();
+    if(activeLookup!==ctrl)return;
     let tip=null;
     if(transaction?.status?.confirmed===true){
       try{
@@ -186,8 +199,8 @@ el("verify").addEventListener("click",async()=>{
         if(t.ok){const n=Number((await t.text()).trim());if(Number.isSafeInteger(n))tip=n;}
       }catch{ /* unknown confirmations do not become fabricated confirmations */ }
     }
-    if(ticket!==inflight)return;
-    const proof=inspectTx(transaction,invoice,tip);
+    if(activeLookup!==ctrl)return;
+    const proof=inspectTx(transaction,requestInvoice,tip);
     lastRealLookup={txid,transaction,tipHeight:tip};
     const result={...proof,txid,source:"https://mempool.space/tx/"+txid,
       verified_at_utc:new Date().toISOString()};
@@ -198,8 +211,14 @@ el("verify").addEventListener("click",async()=>{
       (proof.confirmations===null?"unknown":proof.confirmations)+
       ". Customer identity and payment purpose NOT verified.";
   }catch(err){
-    if(ticket===inflight)showError(new Error("Blockchain lookup unavailable or failed; this does NOT mean zero payment. "+String(err.message||err)));
-  }finally{clearTimeout(timer);button.disabled=false;}
+    if(activeLookup===ctrl)showError(new Error("Blockchain lookup unavailable or failed; this does NOT mean zero payment. "+String(err.message||err)));
+  }finally{
+    clearTimeout(timer);
+    if(activeLookup===ctrl){
+      activeLookup=null;
+      button.disabled=false;
+    }
+  }
 });
 function renderLedger(){
   const list=el("invoiceList"), chosen=list.value;
