@@ -48,14 +48,22 @@
         difference:diff===null?'':fmt(diff)
       });
     }
-    for(let i=0;i<a.items.length;i++) {
-      const r=a.items[i];
-      const x={row:i+2,ref:String(r[aRef]).trim(),amount:String(r[aAmt]).trim(),parsed:cents(r[aAmt])};
+    // Reserve exact matches across the whole first file before allocating any mismatch.
+    // This prevents an earlier unequal amount from consuming a later exact match.
+    const first=a.items.map((r,i)=>({row:i+2,ref:String(r[aRef]).trim(),
+      amount:String(r[aAmt]).trim(),parsed:cents(r[aAmt])}));
+    const exactMatches=new Map();
+    for(const x of first){
+      if(x.parsed===null)continue;
+      const y=(lookup.get(x.ref)||[]).find(y=>!y.used&&y.parsed===x.parsed);
+      if(y){y.used=true;exactMatches.set(x.row,y);}
+    }
+    for(const x of first) {
       if(x.parsed===null){add('INVALID_FIRST_AMOUNT',x,null,null);continue;}
+      const exact=exactMatches.get(x.row);
+      if(exact){add('MATCHED',x,exact,0n);continue;}
       const candidates=(lookup.get(x.ref)||[]).filter(y=>!y.used&&y.parsed!==null);
-      const exact=candidates.find(y=>y.parsed===x.parsed);
-      if(exact){exact.used=true;add('MATCHED',x,exact,0n);}
-      else if(candidates.length===1){
+      if(candidates.length===1){
         const y=candidates[0];y.used=true;
         add('AMOUNT_MISMATCH',x,y,x.parsed-y.parsed);
       }
