@@ -66,6 +66,10 @@ def json_sha256(data: dict) -> str:
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def format_execution_record(worker_id: str, parent_id: str, run_id: str) -> str:
+    return f"**Execution record:** run_id `{run_id}`, assigned virtual role `{worker_id}`, parent `{parent_id}`."
+
+
 def format_report(data: dict, topic: str, worker_id: str, parent_id: str, run_id: str,
                   *, focus_country: str | None = None) -> str:
     """Format a validated worker identity against the checked public snapshot."""
@@ -77,7 +81,7 @@ def format_report(data: dict, topic: str, worker_id: str, parent_id: str, run_id
         question = f"How did {focus_country}'s published {year} macroeconomic ratios compare with its two regional peers?"
     lines = [
         f"# ENIGMA automatically formatted report: {topic.upper()} — East Africa ({year})",
-        "", f"**Execution record:** run_id `{run_id}`, assigned virtual role `{worker_id}`, parent `{parent_id}`.",
+        "", format_execution_record(worker_id, parent_id, run_id),
         "**Claim boundary:** This process is a finite Python report formatter; it does not prove an independently running AI agent, independent source crawl, prospective buyer or money earned.",
         f"**Question:** {question}",
         f"**Buyer use:** {t['buyer_use']}",
