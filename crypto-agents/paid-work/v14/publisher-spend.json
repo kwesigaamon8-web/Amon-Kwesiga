@@ -1,0 +1,96 @@
+{
+  "sources": [
+    {
+      "month": "august",
+      "source": "https://documents.hants.gov.uk/opendata/2026-2027-All-Departments-Output-HCC-Transparency-Reporting-august2026.xlsx",
+      "sha256": "257c205a49a0eda08083c11511c23e2c2e8c8c00be5c32ca660497b5180a5d4f",
+      "examined_rows": 49737,
+      "records": []
+    },
+    {
+      "month": "july",
+      "source": "https://documents.hants.gov.uk/opendata/2026-2027-All-Departments-Output-HCC-Transparency-Reporting-july2026.xlsx",
+      "sha256": "99680b6599da5aee12c6cdcb3e102372c166a559de1905ea093df487d85d96f4",
+      "examined_rows": 48484,
+      "records": []
+    },
+    {
+      "month": "june",
+      "source": "https://documents.hants.gov.uk/opendata/2026-2027-All-Departments-Output-HCC-Transparency-Reporting-june2026.xlsx",
+      "sha256": "d9101c0f500b716c590c0ca53fa2d8e2f8f1ca49a0a8e9842783de6ab91ccb73",
+      "examined_rows": 58256,
+      "records": []
+    },
+    {
+      "month": "may",
+      "source": "https://documents.hants.gov.uk/opendata/2026-2027-All-Departments-Output-HCC-Transparency-Reporting-may2026.xlsx",
+      "sha256": "5ca59d96a10d54c1788e62a9a4371e14f914c4c72824d1ac25ee782adc4f1646",
+      "examined_rows": 44323,
+      "records": []
+    },
+    {
+      "month": "april",
+      "source": "https://documents.hants.gov.uk/opendata/2026-2027-All-Departments-Output-HCC-Transparency-Reporting-april2026.xlsx",
+      "sha256": "7d30c7564aa17a9e07fc416209db124a3dbe55af3f33f5dcb7e8cfcae989111a",
+      "examined_rows": 49127,
+      "records": [
+        {
+          "payer": "Hampshire County Council",
+          "department": "Children's Services",
+          "spending_area": "eResources Bkfnd",
+          "expense_type": "Subscriptions",
+          "posting_date": "2026-04-08",
+          "document_reference": "2217131485",
+          "amount_gbp_net_vat": "9685",
+          "cap_or_rev": "R",
+          "supplier": "BIBLIOGRAPHIC DATA SERVICES LTD"
+        },
+        {
+          "payer": "Hampshire County Council",
+          "department": "Children's Services",
+          "spending_area": "eResources Bkfnd",
+          "expense_type": "Subscriptions",
+          "posting_date": "2026-04-08",
+          "document_reference": "2217131485",
+          "amount_gbp_net_vat": "10860",
+          "cap_or_rev": "R",
+          "supplier": "BIBLIOGRAPHIC DATA SERVICES LTD"
+        },
+        {
+          "payer": "Hampshire County Council",
+          "department": "Children's Services",
+          "spending_area": "eResources Bkfnd",
+          "expense_type": "Subscriptions",
+          "posting_date": "2026-04-08",
+          "document_reference": "2217131485",
+          "amount_gbp_net_vat": "6105",
+          "cap_or_rev": "R",
+          "supplier": "BIBLIOGRAPHIC DATA SERVICES LTD"
+        }
+      ]
+    },
+    {
+      "month": "march",
+      "source": "https://documents.hants.gov.uk/opendata/2025-2026-All-Departments-Output-HCC-Transparency-Reporting-march2026.xlsx",
+      "sha256": "1b50d946a3fad4ba4d8d49ca0ff6a64f65263cdfee02b954016dff1b168c4776",
+      "examined_rows": 50430,
+      "records": []
+    },
+    {
+      "month": "february",
+      "source": "https://documents.hants.gov.uk/opendata/2025-2026-All-Departments-Output-HCC-Transparency-Reporting-february2026.xlsx",
+      "sha256": "05a21e4e9d4811c8a7444129b5c771902a576150144dfddfc3b1dda195765b34",
+      "examined_rows": 47471,
+      "records": []
+    },
+    {
+      "month": "january",
+      "source": "https://documents.hants.gov.uk/opendata/2025-2026-All-Departments-Output-HCC-Transparency-Reporting-january2026.xlsx",
+      "sha256": "e2dc05c74692d93dca71b683b70eacbed47341a1519a968d01e85a5efb37599c",
+      "examined_rows": 45463,
+      "records": []
+    }
+  ],
+  "total_observed_gbp": "26650.00",
+  "date_type": "Council payment document posting date, not the date of bank settlement"
+}

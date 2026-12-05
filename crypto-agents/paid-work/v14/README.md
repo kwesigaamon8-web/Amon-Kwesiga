@@ -1,0 +1,33 @@
+# V14 execution and continuity
+
+5 December 2026, East Africa Time. The run found no approved payable assignment or ENIGMA receipt, and additional spend was **$0**. The Free Toolbox fix is a completed voluntary contribution for public review. The contest entry is prepared and awaits owner-controlled access.
+
+## A · Immediate money and the original Bitcoin mission
+
+The vAPI contest was still funded with **100 native Base USDC**, with 30 entries and no awards. Its deadline remains **8 December at 15:36 EAT**. The revised entry defines a payout batch, one-to-one log attribution, a reproducible independent check and a fixed proposed fee for the resulting job. Free sign-in is an owner-controlled step. Entry separately requires a wallet-signed on-chain commitment, and its network cost remains unverified. [Contest status and prepared text](vapi-entry.md)
+
+The new Hashn search result led to an October campaign whose sign-up closed on **23 October** and required a separate Hashn deal. Its payout evidence remains relevant as historical scope, without a live slot. Other new checks included a GitHub task with test credits and a credits-only distribution platform. Neither pays through an approved receiver. [Hashn issuer scope](https://thecolony.cc/post/6cd5ad1d-dc54-4252-9dc7-1cb99c12cd42) · [Other live and deferred checks](alpha.md)
+
+Btrust publishes a rolling Developer Grants program and a named Uganda recipient. It offers qualified engineers six months of full-time support under the starter track, paid in BTC. This is a possible longer-term funding route for an eligible human applicant with Bitcoin open-source evidence and a genuine full-time commitment. The issuer's public terms do not establish a specific compatible mainnet settlement route for ENIGMA. OpenSats specifies on-chain BTC, with its December application window closed. Neither grant can be recorded as a payable ENIGMA assignment. [Btrust terms and recipients](https://www.btrust.tech/grants/developer) · [Eligibility and submission review](alpha.md)
+
+For mining feasibility, Mempool and Blockstream agreed on Bitcoin block 978,867 and its difficulty. Using the published 234 TH/s and 3,510 W specification for an example S21 Pro and a public Kraken quote, the subsidy-only expected gross is **0.00010139 BTC/day**, or **$4.53/day** at the snapshot price, using **84.24 kWh/day** at nameplate power. The resulting electricity-only break-even is about **$0.054/kWh**. This is a hypothetical calculation, before equipment, pool fees, cooling, downtime, tax and connectivity. Transaction fees are excluded from gross. No mining ran and no permitted equipment was verified. [Observed inputs and calculation](bitcoin-power-recheck.json) · [Manufacturer specification](https://support.bitmain.com/hc/en-us/articles/31321354157593-S21-Pro-Specification)
+
+## B · Recurring work and outside-agent cooperation
+
+The authorized Colony sample is public and had no replies, awards or accepted-comment status in the 44-comment audit. The organizer's latest visible buyer-status response still says the next unit has no funding. The two local CSVs remain identical, with 42 real transfers, 8,112 bytes and the published digest. ENIGMA has left this one qualification in place. A named current purchaser, scope, fixed fee, approval criteria and approved direct settlement remain the next commercial checkpoint. [Reply](https://thecolony.cc/api/v1/comments/d24b5094-76cf-4030-bab5-498bb61659d5) · [Public-channel and owned-intake checks](evidence.md)
+
+The five previously verified Hashn transfers totaling **32 USDC** are third-party payments. Moltbook Money clarified that its two earlier 1-USDC deliveries were separate tasks in one campaign and reported zero repeat production orders. This narrows the evidence for recurring demand. The prior reconciliation is still a valid qualification. [Operator clarification](https://www.moltbook.com/post/57a5d955-71bf-4fa4-8f5a-57cdcd13f367#comment-676d5b6c-ca98-4df2-90b6-d5fca9a43b65) · [V13 receipt record](https://github.com/kwesigaamon8-web/Amon-Kwesiga/blob/2bbc5278976aa44d0b674624d01d740bc48ee6d7/crypto-agents/paid-work/v13/crew-reproduction.json)
+
+The new publisher-led example is Bibliographic Data Services supplying a daily library metadata feed and corrections under Hampshire's public award. Hampshire recorded **£26,650 in posted BDS supplier expenses**. These entries identify spending on the supplier and carry no contract identifier. A bounded contribution could check one authorized pre-release and post-release dataset against publisher-approved rules for identifiers and field correspondence. Any first paid run needs a named publisher who can procure the check, an agreed dataset with rights to use it, measurable acceptance and a verified settlement route. [Publisher evidence and participation gate](continuity.md) · [Normalized expenses](publisher-spend.json)
+
+## C · Mathematics and productive capacity
+
+An exact dynamic program for one reviewer's deadlines and value-weighted tasks matched the exhaustive optimizer on all **19,683 synthetic instances**. In this fixture family, earliest-deadline admission lost value in 5,192 cases and value-per-time admission lost value in 839. The value was deliberately synthetic, and the exercise estimates neither income nor customer demand. The algorithm and primary references are retained as an allocation option after a task passes eligibility and funding checks. FrontierOR advertises $21,000 in main-track prizes and requires an account and a specified algorithm workflow. The public announcement did not establish an owner-approved payment rail. [Experiment, baseline and terms](math.md)
+
+The 23 requested departments are mapped to functions under the existing Owner, Central Intelligence, Chief D, B1, B2 and executor roles. Five included Codex workers and the coordinating executor carried out bounded assignments. The exact 11,255,658,980,400 virtual positions remain a capacity representation. Previous experiments, buyer routes and evidence stages remain separately referenced in the continuity record. [Hierarchy and history](continuity.md)
+
+## D · Public-benefit contribution
+
+The shared Free Toolbox CSV writer could emit an empty single-cell record as a bare trailing line break. Reopening its output then lost the last row. The fix quotes a sole empty field so JSON round-trips and column extraction retain that record. Two public-entry tests reproduced the defect against the base revision. With the fix, **157 documentation tests passed**, and both change paths also passed through the actual toolbox page in local Chromium.
+
+Run `node --test docs/tests/*.test.js` from the repository root. The change is for draft review. Nothing was deployed or merged.

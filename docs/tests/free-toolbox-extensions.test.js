@@ -38,4 +38,8 @@ test("No prototype pollution in query",()=>{let x=j("query-to-json","__proto__=s
 test("Invalid hex rejected",()=>assert.throws(()=>r("hex-decode","broken"),/Invalid/));
 test("Impossible date rejected",()=>assert.throws(()=>r("days-between","2026-02-30","2026-03-01"),/Invalid/));
 test("Incorrect CSV header rejected",()=>assert.throws(()=>r("csv-column","a,b\n1,2","none"),/not found/));
+test("CSV column extraction keeps a missing value in the final record",()=>{
+ const output=r("csv-column","route,day\nOpen,Monday\n,Tuesday","route");
+ assert.deepEqual(api.parseCSV(output),[["route"],["Open"],[""]]);
+});
 test("High password length rejected",()=>assert.throws(()=>r("password-gen","9999"),/8-128/));
