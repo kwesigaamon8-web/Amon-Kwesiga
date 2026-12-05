@@ -135,6 +135,16 @@ class PublicDashboardTests(unittest.TestCase):
         self.assertIn("for a separately agreed paid job, <strong>not</strong> voluntary support", support)
         self.assertIn("an individually agreed ENIGMA job only", page)
 
+    def test_btc_address_cards_explain_both_payment_paths(self):
+        with self.client.get("/studio/payment.html") as response:
+            page = response.get_data(as_text=True)
+
+        for company in ("b1", "b2"):
+            with self.subTest(company=company):
+                card = page.partition(f'aria-labelledby="{company}">')[2].partition("</section>")[0]
+                self.assertIn("For an agreed job, wait for the invoice and confirm Bitcoin mainnet.", card)
+                self.assertIn('href="#support">follow the voluntary Bitcoin instructions</a>', card)
+
     def test_homepage_renders_even_when_github_is_unavailable(self):
         with patch("app.fetch_run_status", return_value={"runs": [], "error": "temporary outage"}):
             response = self.client.get("/")
