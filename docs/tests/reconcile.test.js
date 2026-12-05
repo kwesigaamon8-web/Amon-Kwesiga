@@ -32,3 +32,14 @@ t('CSV export protects formula-like references',()=>{
 t('column schema errors are visible',()=>{
  assert.throws(()=>R.reconcile('id,value\nA,1\n','ref,cost\nA,1\n'),/Second CSV/);
 });
+
+t('later exact amount is reserved before earlier mismatch',()=>{
+ const x=R.reconcile('ref,amount\nA,7.00\nA,5.00\n','ref,amount\nA,5.00\n');
+ assert.equal(x.summary.matched,1);assert.equal(x.summary.mismatches,0);assert.equal(x.summary.firstOnly,1);
+ assert.equal(x.rows[0].result,'FIRST_ONLY');assert.equal(x.rows[1].result,'MATCHED');
+});
+t('signed duplicate amounts reserve exact matches before differences',()=>{
+ const x=R.reconcile('ref,amount\nA,9.00\nA,-5.00\nA,+2.00\n','ref,amount\nA,-5.00\nA,2.00\nA,8.00\n');
+ assert.equal(x.summary.matched,2);assert.equal(x.summary.mismatches,1);
+ assert.equal(x.rows[0].difference,'1.00');
+});
