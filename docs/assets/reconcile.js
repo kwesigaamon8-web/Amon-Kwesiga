@@ -59,17 +59,24 @@
       const y=(lookup.get(x.ref)||[]).find(y=>!y.used&&y.parsed===x.parsed);
       if(y){y.used=true;exactMatches.set(x.row,y);}
     }
+    // An unequal match is defensible only if both unmatched sides are unique.
+    // Count all valid, unmatched first rows before consuming second rows.
+    const remainingFirst=new Map();
+    for(const x of first){
+      if(x.parsed===null || !x.ref || exactMatches.has(x.row))continue;
+      remainingFirst.set(x.ref,(remainingFirst.get(x.ref)||0)+1);
+    }
     for(const x of first) {
       if(x.parsed===null){add('INVALID_FIRST_AMOUNT',x,null,null);continue;}
       if(!x.ref){add('INVALID_FIRST_REFERENCE',x,null,null);continue;}
       const exact=exactMatches.get(x.row);
       if(exact){add('MATCHED',x,exact,0n);continue;}
       const candidates=(lookup.get(x.ref)||[]).filter(y=>!y.used&&y.parsed!==null);
-      if(candidates.length===1){
+      if(candidates.length===1 && remainingFirst.get(x.ref)===1){
         const y=candidates[0];y.used=true;
         add('AMOUNT_MISMATCH',x,y,x.parsed-y.parsed);
       }
-      else if(candidates.length>1)add('AMBIGUOUS_REFERENCE',x,null,null);
+      else if(candidates.length>0)add('AMBIGUOUS_REFERENCE',x,null,null);
       else add('FIRST_ONLY',x,null,null);
     }
     for(const y of ledger) {
