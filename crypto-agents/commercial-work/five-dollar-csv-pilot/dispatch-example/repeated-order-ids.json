@@ -1,0 +1,13 @@
+{
+  "source_file": "cleaned.csv",
+  "column": "external_order_id",
+  "duplicate_ids": {
+    "0007": [
+      2,
+      3
+    ]
+  },
+  "duplicate_id_count": 1,
+  "duplicate_row_count": 2,
+  "note": "Source CSV unchanged. Empty IDs ignored; missing values should be reviewed separately."
+}

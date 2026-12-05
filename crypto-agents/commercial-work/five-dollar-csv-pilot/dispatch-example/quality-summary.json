@@ -1,0 +1,11 @@
+{
+  "source_rows": 13,
+  "columns": 5,
+  "clean_rows": 8,
+  "exact_duplicate_rows_removed": 3,
+  "blank_rows_removed": 2,
+  "formula_like_cells_not_evaluated": 0,
+  "action": "Trim each header/cell, drop fully blank rows, remove identical normalized rows; preserve text IDs and order",
+  "scope": "Fixed trial, not accounting assurance; no external data uploaded",
+  "caution": "If loading as an Excel spreadsheet, review formula-like cells first. This tool does not escape or execute spreadsheet formulas."
+}
