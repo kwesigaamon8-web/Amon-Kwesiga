@@ -6,15 +6,17 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from open_data_report_pilot import format_report, json_sha256
+from open_data_report_pilot import format_execution_record, format_report, json_sha256
 from virtual_role_dispatch import make_manifest
 
 SNAPSHOT = Path(__file__).with_name("world_bank_east_africa_snapshot_2026-11-22.json")
 COUNTRY_NAMES = {"KE": "Kenya", "UG": "Uganda", "TZ": "Tanzania"}
 RECEIPT_SCHEMA = "ENIGMA_OPEN_DATA_EXECUTION_RECEIPT_V1"
+RUN_ID = re.compile(r"[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}")  # uuid4().hex
 
 
 def select_assignment(manifest: dict, role_id: str) -> tuple[dict, dict, str]:
@@ -44,12 +46,25 @@ def read_existing(bundle: Path, task_id: str, task: dict) -> dict:
         "task": task,
         "report": "report.md",
         "report_sha256": hashlib.sha256(report).hexdigest(),
+        "parent_id": "OWNER/CHIEF_D/B2",
         "model_inference_completed": False,
         "delivered_to_customer": False,
         "buyer_acceptance": "NONE",
         "incoming_txid": "NOT_VERIFIED",
     }
     if not isinstance(receipt, dict) or any(receipt.get(key) != value for key, value in checks.items()):
+        raise ValueError("existing bundle failed the receipt and report integrity check")
+
+    run_id = receipt.get("run_id")
+    role_id = receipt.get("virtual_role_id")
+    executor = receipt.get("executor")
+    if not (
+        isinstance(run_id, str) and RUN_ID.fullmatch(run_id)
+        and isinstance(role_id, str) and re.fullmatch(r"VROLE-[0-9]{14}", role_id)
+        and isinstance(executor, dict) and executor.get("kind") == "python"
+        and type(executor.get("pid")) is int and executor["pid"] > 0
+        and format_execution_record(role_id, receipt["parent_id"], run_id).encode("utf-8") in report.splitlines()
+    ):
         raise ValueError("existing bundle failed the receipt and report integrity check")
     return receipt
 

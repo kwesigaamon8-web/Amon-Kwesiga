@@ -78,6 +78,45 @@ class OpenDataAssignmentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integrity check"):
             self.run_trial()
 
+    def test_missing_or_invalid_cached_execution_identity_is_rejected(self):
+        result = self.run_trial()
+        receipt = result["receipt"]
+        receipt_path = Path(result["bundle"]) / "receipt.json"
+        for field, value in (
+            ("run_id", None),
+            ("run_id", "not-a-run-id"),
+            ("run_id", "0" * 32),
+            ("executor", None),
+            ("executor", "python"),
+            ("executor", {"kind": "model", "pid": 100}),
+            ("executor", {"kind": "python", "pid": True}),
+            ("executor", {"kind": "python", "pid": 0}),
+        ):
+            with self.subTest(field=field, value=value):
+                incomplete = receipt.copy()
+                if value is None:
+                    del incomplete[field]
+                else:
+                    incomplete[field] = value
+                receipt_path.write_text(json.dumps(incomplete), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "integrity check"):
+                    self.run_trial()
+
+    def test_cached_execution_identity_must_match_the_report(self):
+        result = self.run_trial()
+        receipt = result["receipt"]
+        receipt_path = Path(result["bundle"]) / "receipt.json"
+        for field, value in (
+            ("run_id", "7a52bbbc53eb496e8f8af9ded7a6099a"),
+            ("virtual_role_id", "VROLE-09042427101276"),
+            ("parent_id", "OWNER/CHIEF_D/B1"),
+        ):
+            with self.subTest(field=field):
+                self.assertNotEqual(receipt[field], value)
+                receipt_path.write_text(json.dumps({**receipt, field: value}), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "integrity check"):
+                    self.run_trial()
+
     def test_failed_publish_leaves_no_bundle_and_can_retry(self):
         with patch.object(Path, "rename", side_effect=OSError("synthetic publish failure")):
             with self.assertRaisesRegex(OSError, "synthetic publish failure"):
