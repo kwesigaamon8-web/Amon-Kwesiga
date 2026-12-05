@@ -40,3 +40,9 @@ No funded assignment with confirmed scope, an authorized submission path, and an
 - Verdikta requires ETH prepayment and gas. Taskuler lists a closed, testnet-only market. [Verdikta FAQ](https://bounties.verdikta.org/learn/faq/) · [Taskuler](https://taskuler.com/)
 
 The useful fallback was to complete and retest a scoped local defect while open leads awaited new issuer evidence.
+
+## 5 December 2026 · V8 review retest
+
+- A clean output directory reproduced one brief and one receipt for two distinct synthetic router assignments. The first Python run `13709ebee5054c9896b2f5e375755f35` generated report SHA-256 `f3c954705f0ede3cb0f325abae53c3fec1d44fc4a20a1deab372d8400c8746db`. The retry returned the original receipt without creating a second bundle.
+- All 30 Python tests and 190 Node tests passed locally, along with the router and formatter self-tests. The Node total combines 156 studio tests and 34 commercial-tool tests.
+- The review branch uses GitHub's `[skip ci]` marker because the existing studio preview workflow deploys on pushes that touch browser assets or tests. Review evidence comes from the local runs above. [Studio preview workflow](../.github/workflows/b1-b2-free-studio-renewal.yml)
