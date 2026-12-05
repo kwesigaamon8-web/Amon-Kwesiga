@@ -1,0 +1,242 @@
+{
+  "mode": "SYNTHETIC_NOT_COMMERCIAL_EVIDENCE",
+  "budget_effort_units_not_money": 6,
+  "primary_scenario": {
+    "gross_reach": {
+      "routes": [
+        "public-opt-in",
+        "public-example-opt-in"
+      ],
+      "effort": 6,
+      "gross_reach": 2620,
+      "qualified_route_occurrences": 13,
+      "distinct_eligible_payers": 10,
+      "payer_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P17",
+        "P18"
+      ]
+    },
+    "marginal_payers_per_effort": {
+      "routes": [
+        "public-example-opt-in",
+        "intermediary-b"
+      ],
+      "effort": 5,
+      "gross_reach": 195,
+      "qualified_route_occurrences": 12,
+      "distinct_eligible_payers": 12,
+      "payer_ids": [
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18"
+      ]
+    },
+    "exact_maximum_distinct_payers": {
+      "routes": [
+        "intermediary-a",
+        "intermediary-b"
+      ],
+      "effort": 6,
+      "gross_reach": 160,
+      "qualified_route_occurrences": 14,
+      "distinct_eligible_payers": 14,
+      "payer_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ]
+    }
+  },
+  "permission_and_payer_shock": {
+    "gross_reach": {
+      "routes": [
+        "public-opt-in",
+        "public-example-opt-in"
+      ],
+      "effort": 6,
+      "gross_reach": 2620,
+      "qualified_route_occurrences": 13,
+      "distinct_eligible_payers": 10,
+      "payer_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P17",
+        "P18"
+      ]
+    },
+    "marginal_payers_per_effort": {
+      "routes": [
+        "public-example-opt-in",
+        "intermediary-a"
+      ],
+      "effort": 5,
+      "gross_reach": 205,
+      "qualified_route_occurrences": 12,
+      "distinct_eligible_payers": 11,
+      "payer_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P17",
+        "P18"
+      ]
+    },
+    "exact_maximum_distinct_payers": {
+      "routes": [
+        "intermediary-a",
+        "public-example-opt-in"
+      ],
+      "effort": 5,
+      "gross_reach": 205,
+      "qualified_route_occurrences": 12,
+      "distinct_eligible_payers": 11,
+      "payer_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P17",
+        "P18"
+      ]
+    }
+  },
+  "exact_distinct_count_for_budgets_0_to_8": [
+    0,
+    0,
+    5,
+    7,
+    8,
+    12,
+    14,
+    14,
+    18
+  ],
+  "empty_buyer_control": {
+    "gross_reach": {
+      "routes": [],
+      "effort": 0,
+      "gross_reach": 0,
+      "qualified_route_occurrences": 0,
+      "distinct_eligible_payers": 0,
+      "payer_ids": []
+    },
+    "marginal_payers_per_effort": {
+      "routes": [],
+      "effort": 0,
+      "gross_reach": 0,
+      "qualified_route_occurrences": 0,
+      "distinct_eligible_payers": 0,
+      "payer_ids": []
+    },
+    "exact_maximum_distinct_payers": {
+      "routes": [],
+      "effort": 0,
+      "gross_reach": 0,
+      "qualified_route_occurrences": 0,
+      "distinct_eligible_payers": 0,
+      "payer_ids": []
+    }
+  },
+  "excluded_even_with_nominal_payout": [
+    {
+      "route": "platform-fiat-only",
+      "advertised_usd_fixture_only": 3200,
+      "reasons": [
+        "unapproved_or_unvalidated_rail",
+        "platform_settlement_permission_unconfirmed"
+      ]
+    },
+    {
+      "route": "paid-entry-program",
+      "advertised_usd_fixture_only": 2100,
+      "reasons": [
+        "cash_cost_or_unknown"
+      ]
+    },
+    {
+      "route": "wallet-signing-program",
+      "advertised_usd_fixture_only": 1500,
+      "reasons": [
+        "enigma_signature_needed_or_unknown"
+      ]
+    },
+    {
+      "route": "off-platform-contact-list",
+      "advertised_usd_fixture_only": 1000,
+      "reasons": [
+        "permission_not_confirmed",
+        "platform_settlement_permission_unconfirmed"
+      ]
+    },
+    {
+      "route": "unconfirmed-new-account",
+      "advertised_usd_fixture_only": 900,
+      "reasons": [
+        "permission_not_confirmed",
+        "account_needed_or_unknown",
+        "unapproved_or_unvalidated_rail",
+        "platform_settlement_permission_unconfirmed"
+      ]
+    }
+  ],
+  "seeded_overlap_stress": {
+    "runs": 128,
+    "seed": 12611,
+    "average_distinct_payers": {
+      "gross_reach": 7.18,
+      "marginal_payers_per_effort": 8.805,
+      "exact_maximum_distinct_payers": 9.117
+    },
+    "runs_below_exact": {
+      "gross_reach": 73,
+      "marginal_payers_per_effort": 26
+    }
+  },
+  "actual_actions_or_sales_inferred": false,
+  "additional_spend_usd": 0
+}

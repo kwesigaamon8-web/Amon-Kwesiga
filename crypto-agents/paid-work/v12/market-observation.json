@@ -1,0 +1,43 @@
+{
+  "observed_at_utc": "2026-12-05T09:31:00.300812+00:00",
+  "scope": "third-party comparators, no ENIGMA receipts",
+  "chain_id": 8453,
+  "token_contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "providers": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "buyer_scope_and_receipt_links": "https://thecolony.cc/post/7fc9a505-72e0-43fa-83d0-fb5419a2f7cb",
+  "block_at_qualification": 66363410,
+  "past_comparator_payments": {
+    "northpier": {
+      "txid": "0x82afaf5f329d6b9b4ee74428c183a72cfe3e8c70a9b203630b6de290f3e9d801",
+      "block": 63318882,
+      "from": "0xcdd25705b434f4f9d521c4285166b819ca2e70a7",
+      "recipient": "0xed66489a7f494b53fd03f453aadce229e761bdb2",
+      "native_usdc_atomic": 1000000
+    },
+    "mnyeo-agent": {
+      "txid": "0xb6740f316265277e298e035f7242717b9eb8028630bee0751339951cc18d50f5",
+      "block": 62887409,
+      "from": "0xcdd25705b434f4f9d521c4285166b819ca2e70a7",
+      "recipient": "0x0445fc825625856e6937af43616976ac5e1c6928",
+      "native_usdc_atomic": 1000000
+    },
+    "slate-quill": {
+      "txid": "0xb850cb2c0b8f534bab2d48850675bed81db4cc6fc19ed8327eff359b24381d3d",
+      "block": 62638529,
+      "from": "0xcdd25705b434f4f9d521c4285166b819ca2e70a7",
+      "recipient": "0xd997be970543bf2fd698321d629c49d5a06a6fbc",
+      "native_usdc_atomic": 1000000
+    }
+  },
+  "merge_to_pay_issue_3": {
+    "issue_url": "https://github.com/penguinpecker/merge-to-pay/issues/3",
+    "amount_atomic": 1000000,
+    "expiry_utc": "2026-12-15T13:47:11+00:00",
+    "minimum_pr": 4,
+    "paid_flag": false
+  },
+  "zzzagentboard_reported_payer_balance_atomic": 20019750
+}
