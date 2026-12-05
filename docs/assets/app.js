@@ -5,6 +5,7 @@
   const example = 'invoice_id,customer,amount,status\nINV-101,Acme Co,120.50,paid\nINV-102,Blue Ltd,75.00,pending\nINV-102,Blue Ltd,75.00,pending\nINV-103,"Fresh, Inc",180.25,paid\nINV-104,Zen Co,,pending\n';
   let dataset = null, outputContent = null, outputName = null;
   let fileReadRevision = 0;
+  const explicitlyDisabledFields = new Set();
   function alert(msg, good) { const el = $('#tool-status'); el.textContent = msg; el.className = 'notice ' + (good ? 'notice-good' : 'notice-error'); el.hidden = false; }
   function resetOutput() { fileReadRevision++; outputContent = null; $('#download').disabled = true; $('#result').textContent = 'Select a tool, load sample data or upload a non-sensitive file, and click Run check.'; }
   function prepare() {
@@ -19,8 +20,8 @@
       for (const field of d.fields) select.add(new Option(field,field));
       if (d.fields.includes(prior)) select.value = prior;
     }
-    if (!key.value) key.value = d.fields.find(x => /^(invoice_?id|id|reference|sku)$/i.test(x)) || '';
-    if (!amount.value) amount.value = d.fields.find(x => /^(amount|total|price|value)$/i.test(x)) || '';
+    if (!key.value && !explicitlyDisabledFields.has('#key-field')) key.value = d.fields.find(x => /^(invoice_?id|id|reference|sku)$/i.test(x)) || '';
+    if (!amount.value && !explicitlyDisabledFields.has('#amount-field')) amount.value = d.fields.find(x => /^(amount|total|price|value)$/i.test(x)) || '';
     return d;
   }
   function run() {
@@ -53,7 +54,7 @@
     } catch (e) { resetOutput(); alert(e.message || 'The input could not be processed.',false); }
   }
   $('#run-check').addEventListener('click',run);
-  $('#load-sample').addEventListener('click', () => { $('#source-format').value = 'csv'; $('#data-input').value = example; $('#tool-mode').value='audit'; $('#key-field').replaceChildren(new Option('Auto-detect on run', '')); $('#amount-field').replaceChildren(new Option('Auto-detect on run', '')); $('#tool-status').hidden=true; resetOutput(); run(); });
+  $('#load-sample').addEventListener('click', () => { explicitlyDisabledFields.clear(); $('#source-format').value = 'csv'; $('#data-input').value = example; $('#tool-mode').value='audit'; $('#key-field').replaceChildren(new Option('Auto-detect on run', '')); $('#amount-field').replaceChildren(new Option('Auto-detect on run', '')); $('#tool-status').hidden=true; resetOutput(); run(); });
   $('#clear-data').addEventListener('click', () => { $('#data-input').value=''; $('#tool-status').hidden=true; resetOutput(); });
   $('#file-input').addEventListener('change', async (e) => {
     const file = e.target.files[0]; if (!file) return;
@@ -78,7 +79,13 @@
   });
   $('#tool-mode').addEventListener('change', resetOutput);
   for (const selector of ['#source-format', '#key-field', '#amount-field']) {
-    $(selector).addEventListener('change', resetOutput);
+    $(selector).addEventListener('change', () => {
+      if (selector !== '#source-format') {
+        if ($(selector).value === '') explicitlyDisabledFields.add(selector);
+        else explicitlyDisabledFields.delete(selector);
+      }
+      resetOutput();
+    });
   }
   $('#data-input').addEventListener('input', resetOutput);
   $('#year').textContent = new Date().getFullYear();
