@@ -4,8 +4,9 @@
   const tools = window.StudioTools;
   const example = 'invoice_id,customer,amount,status\nINV-101,Acme Co,120.50,paid\nINV-102,Blue Ltd,75.00,pending\nINV-102,Blue Ltd,75.00,pending\nINV-103,"Fresh, Inc",180.25,paid\nINV-104,Zen Co,,pending\n';
   let dataset = null, outputContent = null, outputName = null;
+  let fileReadRevision = 0;
   function alert(msg, good) { const el = $('#tool-status'); el.textContent = msg; el.className = 'notice ' + (good ? 'notice-good' : 'notice-error'); el.hidden = false; }
-  function resetOutput() { outputContent = null; $('#download').disabled = true; $('#result').textContent = 'Select a tool, load sample data or upload a non-sensitive file, and click Run check.'; }
+  function resetOutput() { fileReadRevision++; outputContent = null; $('#download').disabled = true; $('#result').textContent = 'Select a tool, load sample data or upload a non-sensitive file, and click Run check.'; }
   function prepare() {
     const text = $('#data-input').value;
     const type = $('#source-format').value;
@@ -23,6 +24,7 @@
     return d;
   }
   function run() {
+    fileReadRevision++;
     try {
       const d = prepare();
       const mode = $('#tool-mode').value;
@@ -55,9 +57,19 @@
   $('#clear-data').addEventListener('click', () => { $('#data-input').value=''; $('#tool-status').hidden=true; resetOutput(); });
   $('#file-input').addEventListener('change', async (e) => {
     const file = e.target.files[0]; if (!file) return;
-    if (file.size > tools.MAX_BYTES) { resetOutput(); alert('Maximum file size is 5 MB.',false); return; }
-    $('#source-format').value = file.name.toLowerCase().endsWith('.json') ? 'json' : 'csv';
-    $('#data-input').value = await file.text(); $('#tool-status').hidden=true; resetOutput();
+    resetOutput(); $('#tool-status').hidden = true;
+    const revision = fileReadRevision;
+    if (file.size > tools.MAX_BYTES) { alert('Maximum file size is 5 MB.',false); return; }
+    try {
+      const text = await file.text();
+      // A newer selection, edit, clear or check supersedes this read.
+      if (revision !== fileReadRevision) return;
+      $('#source-format').value = file.name.toLowerCase().endsWith('.json') ? 'json' : 'csv';
+      $('#data-input').value = text;
+    } catch (e) {
+      if (revision !== fileReadRevision) return;
+      alert('The selected file could not be read. Please try again.', false);
+    }
   });
   $('#download').addEventListener('click', () => {
     if (outputContent === null) return;
