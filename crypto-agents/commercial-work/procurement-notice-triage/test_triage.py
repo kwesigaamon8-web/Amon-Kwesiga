@@ -44,6 +44,18 @@ class TriageTests(unittest.TestCase):
         self.assertIsNone(notice["records"][0]["evidence_url"])
         self.assertIsNone(notice["records"][0]["closes_at_utc"])
 
+    def test_invalid_evidence_ports_are_reported(self):
+        for port in ("invalid", "65536", "0"):
+            with self.subTest(port=port):
+                [notice] = self.screen(
+                    f"Issuer,A,https://example.org:{port}/notices/A,2026-12-06T12:00+03:00,0,\n"
+                )
+                self.assertEqual(notice["status"], "MISSING_EVIDENCE")
+                self.assertIsNone(notice["records"][0]["evidence_url"])
+
+        [notice] = self.screen("Issuer,A,https://example.org:443/notices/A,2026-12-06T12:00+03:00,0,\n")
+        self.assertEqual(notice["status"], "REVIEW_REQUIRED")
+
     def test_duplicate_identity_preserves_original_and_addendum_references(self):
         original = "https://example.org/notices/A?publication=2026#scope"
         addendum = "https://example.org/notices/A/addenda/1"

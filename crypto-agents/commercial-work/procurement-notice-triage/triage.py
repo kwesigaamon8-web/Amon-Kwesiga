@@ -36,10 +36,12 @@ def utc_text(value: datetime) -> str:
 def valid_evidence_url(value: str) -> bool:
     try:
         url = urlsplit(value)
-        return bool(url.scheme == "https" and url.hostname and url.username is None
-                    and not any(character.isspace() for character in value))
+        port = url.port
     except ValueError:
         return False
+    return bool(url.scheme == "https" and url.hostname and url.username is None
+                and (port is None or port > 0)
+                and not any(character.isspace() for character in value))
 
 
 def screen_row(row: dict[str, str], line: int, as_of: datetime) -> dict:
