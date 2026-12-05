@@ -49,7 +49,7 @@ def rpc(method, params):
     return answer['result']
 
 
-def parse_logs(logs, start, end):
+def parse_logs(logs, start, end, *, warnings=None):
     if not isinstance(logs, list):
         raise ValueError('Logs response not a list')
     found=[]
@@ -63,12 +63,16 @@ def parse_logs(logs, start, end):
                 not valid_hex(topics[2],64) or
                 topics[2][-40:].lower()!=ADDRESS[2:].lower() or
                 not valid_hex(x.get('transactionHash'),64) or
-                not valid_hex(x.get('logIndex')) or
                 not valid_hex(x.get('data')) or
                 not valid_hex(x.get('blockNumber'))):
             continue
         block=int(x['blockNumber'],16)
         if not (start <= block <= end):
+            continue
+        if not valid_hex(x.get('logIndex')):
+            if warnings is not None:
+                warnings.append({'from_block':block,'to_block':block,
+                                 'reason':'Missing or malformed logIndex for in-scope transfer'})
             continue
         amount=int(x['data'],16)
         found.append({'txid':x['transactionHash'],'block':block,'log_index':int(x['logIndex'],16),
@@ -110,12 +114,25 @@ def scan(call=rpc):
             try:
                 logs=call('eth_getLogs',[{'fromBlock':hex(begin),'toBlock':hex(end),
                                           'address':USDC,'topics':[TRANSFER_TOPIC,None,to_topic]}])
-                found.extend(parse_logs(logs,begin,end))
+                found.extend(parse_logs(logs,begin,end,warnings=result['warnings']))
             except Exception as exc:
                 result['warnings'].append({'from_block':begin,'to_block':end,
                                            'reason':type(exc).__name__+': '+str(exc)[:110]})
-        # One transaction can emit several transfers with the same amount.
-        unique_events={(t['txid'].lower(),t['block'],t['log_index']):t for t in found}
+        unique_events={}
+        conflicting_events=set()
+        for transfer in found:
+            block=transfer['block']
+            key=(transfer['txid'].lower(),block,transfer['log_index'])
+            if key in conflicting_events:
+                continue
+            previous=unique_events.get(key)
+            if previous is None:
+                unique_events[key]=transfer
+            elif previous['raw_micro_usdc']!=transfer['raw_micro_usdc']:
+                del unique_events[key]
+                conflicting_events.add(key)
+                result['warnings'].append({'from_block':block,'to_block':block,
+                                           'reason':'Conflicting amounts for the same transfer identity'})
         result['recent_transfers_observed']=list(unique_events.values())[:100]
         result['scan_complete']=not result['warnings']
         result['source_status']='PUBLIC_BALANCE_AND_LOG_WINDOW_OBSERVED' if result['scan_complete'] else 'PARTIAL_LOG_SCAN'
@@ -133,6 +150,7 @@ def self_test():
     sample={'address':USDC,'topics':[TRANSFER_TOPIC,'0x'+'00'*32,'0x'+ADDRESS[2:].lower().zfill(64)],
             'blockNumber':hex(90),'data':hex(3500000),'transactionHash':'0x'+'ab'*32,'logIndex':'0x4'}
     sibling={**sample,'logIndex':'0x5'}
+    rpc_logs=[sample,sibling,sample]
     assert parse_logs([sample],0,100)[0]['value_usdc']=='3.500000'
     assert parse_logs([{**sample,'address':'0x'+'12'*20}],0,100)==[]
     assert parse_logs([{**sample,'topics':[TRANSFER_TOPIC,'0x'+'00'*32,'0x'+'56'*32]}],0,100)==[]
@@ -144,7 +162,7 @@ def self_test():
             return hex(2500000)
         if method=='eth_getLogs':
             lo=int(params[0]['fromBlock'],16);hi=int(params[0]['toBlock'],16)
-            return [sample,sibling,sample] if lo<=90<=hi else []
+            return rpc_logs if lo<=90<=hi else []
         raise AssertionError(method)
     got=scan(fake)
     assert got['scan_complete'] and got['current_public_usdc_balance']=='2.500000',got
@@ -153,9 +171,25 @@ def self_test():
     assert [transfer['log_index'] for transfer in transfers]==[4,5],transfers
     assert parse_logs([{**sample,'logIndex':None}],0,100)==[]
     assert not got['payment_purpose_verified'] and got['earned_receipts_verified']==0
+
+    missing_index={key:value for key,value in sample.items() if key!='logIndex'}
+    rpc_logs=[missing_index,sibling,{**sample,'logIndex':'bad'}]
+    partial=scan(fake)
+    assert partial['source_status']=='PARTIAL_LOG_SCAN' and not partial['scan_complete'],partial
+    assert len(partial['warnings'])==2 and all('logIndex' in row['reason'] for row in partial['warnings']),partial
+    assert [transfer['log_index'] for transfer in partial['recent_transfers_observed']]==[5],partial
+
+    conflicting={**sample,'data':hex(7500000)}
+    rows=[sample,sibling,conflicting,sample]
+    for rpc_logs in (rows,list(reversed(rows))):
+        partial=scan(fake)
+        assert partial['source_status']=='PARTIAL_LOG_SCAN' and not partial['scan_complete'],partial
+        assert len(partial['warnings'])==1 and 'Conflicting' in partial['warnings'][0]['reason'],partial
+        assert [transfer['log_index'] for transfer in partial['recent_transfers_observed']]==[5],partial
+
     def wrong_chain(method,params): return '0x1'
     assert scan(wrong_chain)['source_status']=='UNAVAILABLE_OR_UNVERIFIED'
-    print('BASE_USDC_READ_ONLY_SELF_TEST_PASS: chain, token, six decimals, filters, event identity, unknown payer')
+    print('BASE_USDC_READ_ONLY_SELF_TEST_PASS: chain, token, six decimals, filters, event identity, partial scan, unknown payer')
 
 
 def main():
