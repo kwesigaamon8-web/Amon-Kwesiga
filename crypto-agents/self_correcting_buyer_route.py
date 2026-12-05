@@ -145,16 +145,20 @@ def decide(candidates: list[tuple[str, str]], fetch=public_fetch) -> dict:
 def render_entrypoint(state: dict) -> str:
     chosen = state["chosen"]
     lines = [
-        "# B1/B2 live buyer entrypoint — automatically health-checked",
+        "# B1/B2 buyer entrypoint",
         "",
-        "This page is managed by a bounded read-only website checker. Only this "
-        "buyer-route directory may be updated; owner orders, code, wallets and "
-        "financial ledgers are never automatically changed.",
+        "- [Browse the service catalogue](./BUY_NOW.md) — compare scope, public examples and indicative starting quotes.",
+        "- [Request a fixed-scope quote through GitHub](" + FALLBACK_INTAKE + ") "
+        "— GitHub sign-in required. Use fictional or anonymized examples.",
+        "",
+        "For CSV cleanup, select **Tiny CSV cleanup pilot** in the form and describe the output and one acceptance check.",
+        "",
+        "## Hosted previews",
         "",
     ]
     if chosen is None:
         lines.extend([
-            "**Live site status: NOT VERIFIED.** Do not redirect a buyer to an unavailable host.",
+            "**Live site status: NOT VERIFIED.** Use the catalogue and quote form above.",
             "",
         ])
     else:
@@ -172,9 +176,7 @@ def render_entrypoint(state: dict) -> str:
             "",
         ])
     lines.extend([
-        "- [Request a fixed-scope quote through GitHub]("
-        + FALLBACK_INTAKE + ") — always use non-sensitive examples",
-        "- [Stable site directory](./TEMP_PREVIEW.md) — alternative rotating static preview",
+        "- [Dated studio preview directory](./TEMP_PREVIEW.md) — optional demo links and availability notes.",
         "",
         "**Not earned revenue:** these links do not confirm a buyer, invoice, "
         "wallet control, ASIC miner, or cryptocurrency receipt. "
@@ -215,6 +217,14 @@ def self_test() -> None:
     c = decide([("backup", BACKUP)], fake_bad_wallet)
     assert c["status"] == "ALL_PUBLIC_HOSTS_UNAVAILABLE"
     assert "NOT VERIFIED" in render_entrypoint(c)
+    for state in (a, c):
+        rendered = render_entrypoint(state)
+        catalogue = "](./BUY_NOW.md)"
+        quote = "](" + FALLBACK_INTAKE + ")"
+        assert catalogue in rendered, "Buyer directory must provide the stable service catalogue"
+        assert rendered.index(catalogue) < rendered.index(quote) < rendered.index("**Live site status")
+        assert "GitHub sign-in required" in rendered
+    assert BACKUP not in render_entrypoint(c), "Unavailable previews must not be linked as a buyer route"
     assert not allowed_url("https://evil.com/")
     assert not allowed_url("http://cookie-ticket-dm9i1.ship.place/")
     assert not allowed_url("https://user:password@cookie-ticket-dm9i1.ship.place/")

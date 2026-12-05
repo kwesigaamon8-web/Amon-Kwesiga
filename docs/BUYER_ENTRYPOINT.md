@@ -1,16 +1,14 @@
-# B1/B2 live buyer entrypoint — automatically health-checked
+# B1/B2 buyer entrypoint
 
-This page is managed by a bounded read-only website checker. Only this buyer-route directory may be updated; owner orders, code, wallets and financial ledgers are never automatically changed.
+- [Browse the service catalogue](./BUY_NOW.md) — compare scope, public examples and indicative starting quotes.
+- [Request a fixed-scope quote through GitHub](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) — GitHub sign-in required. Use fictional or anonymized examples.
 
-**Live site status: independently checked HTTPS pages.**
+For CSV cleanup, select **Tiny CSV cleanup pilot** in the form and describe the output and one acceptance check.
 
-- [Open tested B1/B2 software](https://harvest-elk-yfh74.ship.place/software.html)
-- [Request AI-assisted services](https://harvest-elk-yfh74.ship.place/ai.html)
-- [View Bitcoin-mainnet payment instructions](https://harvest-elk-yfh74.ship.place/payment.html)
+## Hosted previews
 
-All three pages returned HTTP 200 and passed minimum content and public receiving-address checks when selected. Availability may change after this check; hosting is not a customer or payment.
+**Live site status: NOT VERIFIED.** Use the catalogue and quote form above.
 
-- [Request a fixed-scope quote through GitHub](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) — always use non-sensitive examples
-- [Stable site directory](./TEMP_PREVIEW.md) — alternative rotating static preview
+- [Dated studio preview directory](./TEMP_PREVIEW.md) — optional demo links and availability notes.
 
 **Not earned revenue:** these links do not confirm a buyer, invoice, wallet control, ASIC miner, or cryptocurrency receipt. Never send email or sign/spend wallets through this checker.
