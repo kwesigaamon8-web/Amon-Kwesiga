@@ -60,3 +60,23 @@ t('empty and whitespace-only references cannot match even when amounts agree', (
   assert.match(x.csv, /INVALID_FIRST_REFERENCE,2,,10\.00/);
   assert.match(x.csv, /INVALID_SECOND_REFERENCE,,,,2,10\.00/);
 });
+
+t('multiple unmatched first rows cannot arbitrarily consume one second row',()=>{
+ for(const first of ['A,7\nA,8','A,8\nA,7']){
+  const x=R.reconcile('ref,amount\n'+first+'\n','ref,amount\nA,9\n');
+  assert.equal(x.summary.mismatches,0);
+  assert.equal(x.summary.ambiguous,2);
+  assert.equal(x.summary.secondOnly,1);
+ }
+});
+t('exact reservations leave a unique unequal pair eligible',()=>{
+ const x=R.reconcile('ref,amount\nA,7\nA,8\n','ref,amount\nA,8\nA,9\n');
+ assert.equal(x.summary.matched,1);
+ assert.equal(x.summary.mismatches,1);
+ assert.equal(x.summary.ambiguous,0);
+});
+t('invalid first amount does not create matching ambiguity',()=>{
+ const x=R.reconcile('ref,amount\nA,bad\nA,8\n','ref,amount\nA,9\n');
+ assert.equal(x.summary.invalid,1);
+ assert.equal(x.summary.mismatches,1);
+});
