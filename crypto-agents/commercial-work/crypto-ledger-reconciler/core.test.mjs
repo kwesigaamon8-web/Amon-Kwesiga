@@ -42,6 +42,39 @@ test('matches exact BTC and Base USDC outputs', () => {
   assert.equal(result.totals.invalid_rows, 0);
 });
 
+test('reconciles CSV rows that supply either amount column', () => {
+  const header = 'txid,output_index,asset,network,direction,amount,amount_atomic';
+  const chain = parseCsv([
+    header,
+    `${txA},1,USDC,base-mainnet,in,1.250001,`,
+    `${txA},2,USDC,base-mainnet,in,,2750001`,
+  ].join('\n'));
+  const ledger = parseCsv([
+    header,
+    `${txA},1,USDC,base-mainnet,in,,1250001`,
+    `${txA},2,USDC,base-mainnet,in,2.750001,`,
+  ].join('\n'));
+
+  const result = reconcile(chain, ledger);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.rows.map(({ status, difference }) => [status, difference]), [
+    ['MATCHED', '0'],
+    ['MATCHED', '0'],
+  ]);
+});
+
+test('uses a supplied atomic amount even when a decimal amount is also present', () => {
+  const chain = [
+    { ...row(txA, '0', 'USDC', 'base-mainnet', 'in', '10'), amount_atomic: '0' },
+    { ...row(txB, '0', 'USDC', 'base-mainnet', 'in', '10'), amount_atomic: '0.1' },
+  ];
+  const ledger = [row(txA, '0', 'USDC', 'base-mainnet', 'in', '0')];
+
+  const result = reconcile(chain, ledger);
+  assert.deepEqual(result.rows.map(({ status, chain_amount }) => [status, chain_amount]), [['MATCHED', '0']]);
+  assert.match(result.errors[0].errors[0], /amount_atomic must be a non-negative integer string/);
+});
+
 test('flags amount and output-index mismatches', () => {
   const result = reconcile(
     [row(txA, '0', 'BTC', 'bitcoin-mainnet', 'out', '0.0005'), row(txB, '2', 'USDC', 'base-mainnet', 'in', '10')],

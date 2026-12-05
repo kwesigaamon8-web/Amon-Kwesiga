@@ -101,7 +101,7 @@ function normalizeRows(rows, source) {
     const outputIndexInput = raw.output_index ?? raw.vout ?? raw.log_index ?? '';
     const rawOutputIndex = String(outputIndexInput).trim();
     const outputIndex = INTEGER_RE.test(rawOutputIndex) ? BigInt(rawOutputIndex).toString() : rawOutputIndex;
-    const amountInput = String(raw.amount_atomic ?? raw.amount ?? '').trim();
+    const atomicInput = String(raw.amount_atomic ?? '').trim();
     let amountAtomic = '';
 
     const rowErrors = [];
@@ -112,13 +112,13 @@ function normalizeRows(rows, source) {
     if (outputIndex && !INTEGER_RE.test(outputIndex)) rowErrors.push('output_index/vout/log_index must be a non-negative integer.');
 
     try {
-      if (raw.amount_atomic !== undefined && String(raw.amount_atomic).trim() !== '') {
-        if (!INTEGER_RE.test(amountInput)) throw new Error('amount_atomic must be a non-negative integer string.');
-        amountAtomic = BigInt(amountInput).toString();
+      if (atomicInput !== '') {
+        if (!INTEGER_RE.test(atomicInput)) throw new Error('amount_atomic must be a non-negative integer string.');
+        amountAtomic = BigInt(atomicInput).toString();
         const decimals = SUPPORTED_RAILS[`${asset}|${network}`];
         if (decimals === undefined) throw new Error(`Unsupported asset/network pair: ${asset} on ${network}.`);
       } else {
-        amountAtomic = atomicFromDecimal(amountInput, asset, network);
+        amountAtomic = atomicFromDecimal(raw.amount, asset, network);
       }
     } catch (error) {
       rowErrors.push(error.message);
