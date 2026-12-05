@@ -42,6 +42,38 @@ for(const [id,a,b,expected] of cases) {
   else for(const [key,value] of Object.entries(expected))assert.deepEqual(JSON.parse(result)[key],value);
  });
 }
+test("Unix seconds identify the containing second on both sides of the epoch",()=>{
+ const boundaries=[
+  ["1969-12-31T23:59:59.999Z","1969-12-31T23:59:59.999Z",-1],
+  ["1970-01-01T02:59:58.500+03:00","1969-12-31T23:59:58.500Z",-2],
+  ["1970-01-01T03:00:00.999+03:00","1970-01-01T00:00:00.999Z",0]
+ ];
+ for(const [input,iso_utc,unix_seconds] of boundaries){
+  assert.deepEqual(JSON.parse(tools.run("timestamp",input)),{iso_utc,unix_seconds},input);
+ }
+});
+for (const value of [
+ "2025-02-30T12:00:00+03:00",
+ "1900-02-29",
+ "2025-04-31 12:00:00Z",
+ "2025-02-30Z"
+]) {
+ test(`Timestamp rejects invalid calendar date ${value}`,()=>{
+  assert.throws(()=>tools.run("timestamp",value),/Invalid calendar date/);
+ });
+}
+test("Timestamp preserves leap days, offsets, and other accepted inputs",()=>{
+ const valid=[
+  ["2000-02-29","2000-02-29T00:00:00.000Z",951782400],
+  ["2024-02-29T23:30:00-02:00","2024-03-01T01:30:00.000Z",1709256600],
+  ["-000004-02-29T00:00:00Z","-000004-02-29T00:00:00.000Z",-62288352000],
+  [2025,"2025-01-01T00:00:00.000Z",1735689600],
+  ["Nov 20, 2026 GMT","2026-11-20T00:00:00.000Z",1795132800]
+ ];
+ for (const [value,iso_utc,unix_seconds] of valid) {
+  assert.deepEqual(JSON.parse(tools.run("timestamp",value)),{iso_utc,unix_seconds},String(value));
+ }
+});
 test("CSV handles quoted comma, quote and multiline",()=>{
  assert.deepEqual(tools.parseCSV('a,b\n"x,y","say ""yes"""\n"hello\nworld",ok'),[
   ["a","b"],["x,y",'say "yes"'],["hello\nworld","ok"]

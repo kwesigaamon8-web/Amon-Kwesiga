@@ -46,3 +46,22 @@ test("static site deploy includes page and its principal linked assets",()=>{
     assert.ok(fs.existsSync(path.join(root,"docs",a)),"source missing "+a);
   }
 });
+test("tender screen example sets scope and acceptance checks and links to approved buyer intake",()=>{
+  const reportPage=read("docs/world-open-data-reports.html");
+  const section=reportPage.match(/<section class="panel" aria-labelledby="tender-screen-example">([\s\S]*?)<\/section>/);
+  assert.ok(section,"standalone tender screen example missing");
+  const example=section[1];
+  assert.match(example,/fictional software requirement/);
+  assert.match(example,/30-day notice window/);
+  assert.match(example,/CSV shortlist and a one-page decision brief/);
+  assert.match(example,/One row per issuer and notice ID/);
+  assert.match(example,/source URL and date checked/);
+  assert.match(example,/mark unverified fields explicitly/);
+  assert.match(reportPage,/<h3>Tender and funded-task radar<\/h3><strong>From \$60<\/strong>/);
+  assert.deepEqual([...example.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),[
+    "https://egpuganda.go.ug/bid-notices",
+    "https://egpkenya.go.ke/",
+    "https://tenders.go.ke/",
+    "https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml"
+  ]);
+});
