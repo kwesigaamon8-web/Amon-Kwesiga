@@ -164,3 +164,26 @@ test('stale read failure does not replace a newer successful input', async () =>
   assert.equal(el('#tool-status').textContent, before);
   assert.equal(el('#download').disabled, false);
 });
+
+for (const selector of ['#key-field', '#amount-field']) {
+  test(`explicit None for ${selector} survives checks and exports`, async () => {
+    const { el, blobs } = app();
+    el('#load-sample').click();
+    assert.notEqual(el(selector).value, '');
+    el(selector).value = '';
+    el(selector).handlers.change();
+    el('#run-check').click();
+    el('#run-check').click();
+    assert.equal(el(selector).value, '');
+    el('#download').click();
+    const report = JSON.parse(await blobs[0].text());
+    if (selector === '#key-field') assert.equal(report.duplicateCount, 0);
+    else {
+      assert.equal(report.amountField, null);
+      assert.ok(el('#result').textContent.includes('No numeric total requested.'));
+    }
+    // Sample loading explicitly restores automatic selection.
+    el('#load-sample').click();
+    assert.notEqual(el(selector).value, '');
+  });
+}
