@@ -1,0 +1,48 @@
+# ENIGMA engineering learning ledger
+
+## 5 December 2026 · Local engineering run on `4fc9e00`
+
+### Assignment to report
+
+The report formatter refused a router-generated B2 role because it only accepted legacy hierarchy IDs. The offline assignment pilot now verifies the original bounded manifest, accepts a B2 `economic-indicators` packet for Kenya, Uganda, or Tanzania, and publishes a macroeconomic brief with a hash-linked execution receipt. The existing dated snapshot provides the country observations. The trial used synthetic assignment seeds and made no fresh source requests.
+
+The task key uses the report scope, country, and input snapshot hash. The run ID identifies the Python invocation that published the result. Use the same bundle directory across invocations to suppress duplicate deliverables. Concurrent invocations can format the same report, but only one publishes a bundle. Failed publication can be retried. An existing bundle that fails its integrity check causes an error so it can be inspected. The receipt records Python process evidence only, with no model inference, customer delivery or acceptance, or verified payment.
+
+Run both invocations from the repository root. The first prints `EXECUTED_PYTHON_PROCESS_ONLY`, and the second prints `ALREADY_COMPLETED` with the same receipt even though the router assigns a different B2 role.
+
+```sh
+pilot=crypto-agents/open-data-worker
+trial_dir=$(mktemp -d)
+python "$pilot/virtual_role_dispatch.py" --seed repro-420 --count 2 --output "$trial_dir/first.json"
+python "$pilot/open_data_assignment_pilot.py" --manifest "$trial_dir/first.json" \
+  --role-id VROLE-02486246618456 --bundle-dir "$trial_dir/bundles"
+python "$pilot/virtual_role_dispatch.py" --seed second-182 --count 2 --output "$trial_dir/second.json"
+python "$pilot/open_data_assignment_pilot.py" --manifest "$trial_dir/second.json" \
+  --role-id VROLE-09042427101276 --bundle-dir "$trial_dir/bundles"
+python -m unittest discover -s "$pilot" -v
+```
+
+- The synthetic CLI trial wrote one bundle under task `b21250b0fdd5190cb2a63ada813041e201daedf4db84c95fb0112e71bf6ab40d`. Run `b3af80886ca1432d853d49612dcf8d09` produced report SHA-256 `9fba5e87d6aa4da39055fced7b415e8cc9806f3c97fceb1e72f7b3a3e7ea95e6`. The second invocation returned the first receipt and wrote no second bundle.
+- Seven assignment tests passed. The router and legacy formatter self-tests passed. The formatter now rejects NaN readings while accepting valid values at both range boundaries.
+- Next task is to review a scope-matched receipt from a bounded CI job and check how its evidence can be retained across runner instances. The current pilot's deduplication history is local to its bundle directory.
+
+### Reconciliation and application checks
+
+- Blank references incorrectly produced exact matches in a synthetic regression for the CSV tool. Empty and whitespace-only references now produce invalid-row findings in the browser summary and CSV export. All 156 browser-tool Node tests passed. Local headless Chromium verified the findings, download, and valid built-in sample. [Voluntary test backlog](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/33)
+- Two Python tests expected old payment-page wording. Assertions now verify both approved BTC routes, optional BTC support, and conditional Base USDC for agreed work. All 23 root Python tests passed under Python 3.11.18, and local Gunicorn returned the expected `/health` and `/api/bots/catalog` responses. [Payment page](../docs/payment.html)
+
+### Paid-work qualification
+
+No funded assignment with confirmed scope, an authorized submission path, and an approved payout route was verified. No offers or enrollments were submitted.
+
+- Check Point advertises Bitcoin and requires signup approval. Its form lists Uganda, but acceptance and the Bitcoin settlement rail remain unverified. [Issuer program](https://sase.checkpoint.com/affiliate-program)
+- DamageBDD offers separately agreed on-chain BTC terms. Its public issue backlog supplied no verified funded scope. [Terms](https://damagebdd.com/contractors.html) · [Bounty issue query](https://api.github.com/repos/DamageBDD/DamageBDD/issues?state=open&labels=bounty&per_page=10)
+- Verdikta requires ETH prepayment and gas. Taskuler lists a closed, testnet-only market. [Verdikta FAQ](https://bounties.verdikta.org/learn/faq/) · [Taskuler](https://taskuler.com/)
+
+The useful fallback was to complete and retest a scoped local defect while open leads awaited new issuer evidence.
+
+## 5 December 2026 · V8 review retest
+
+- A clean output directory reproduced one brief and one receipt for two distinct synthetic router assignments. The first Python run `13709ebee5054c9896b2f5e375755f35` generated report SHA-256 `f3c954705f0ede3cb0f325abae53c3fec1d44fc4a20a1deab372d8400c8746db`. The retry returned the original receipt without creating a second bundle.
+- All 30 Python tests and 190 Node tests passed locally, along with the router and formatter self-tests. The Node total combines 156 studio tests and 34 commercial-tool tests.
+- The review branch uses GitHub's `[skip ci]` marker because the existing studio preview workflow deploys on pushes that touch browser assets or tests. Review evidence comes from the local runs above. [Studio preview workflow](../.github/workflows/b1-b2-free-studio-renewal.yml)

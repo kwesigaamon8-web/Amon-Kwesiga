@@ -20,7 +20,7 @@
         'Exact matches: '+s.matched,'Amount mismatches: '+s.mismatches,
         'Ambiguous repeated references: '+s.ambiguous,
         'Only in first file: '+s.firstOnly,'Only in second file: '+s.secondOnly,
-        'Invalid money amounts: '+s.invalid,'',
+        'Invalid rows (missing reference or invalid amount): '+s.invalid,'',
         'First 35 findings:',
         ...data.rows.slice(0,35).map(x=>x.result+' | '+x.reference+' | '+(x.first_amount||'-')+' | '+(x.second_amount||'-')+' | '+x.difference),
         '',data.caveat

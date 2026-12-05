@@ -43,3 +43,20 @@ t('signed duplicate amounts reserve exact matches before differences',()=>{
  assert.equal(x.summary.matched,2);assert.equal(x.summary.mismatches,1);
  assert.equal(x.rows[0].difference,'1.00');
 });
+
+t('empty and whitespace-only references cannot match even when amounts agree', () => {
+  const x = R.reconcile(
+    'ref,amount\n,10.00\n   ,25.00\nA,10.00\n',
+    'ref,amount\n   ,10.00\n,30.00\nA,10.00\n',
+  );
+  assert.deepEqual(x.summary, {
+    firstRows: 3, secondRows: 3, matched: 1, mismatches: 0,
+    ambiguous: 0, firstOnly: 0, secondOnly: 0, invalid: 4,
+  });
+  assert.deepEqual(x.rows.map(row => row.result), [
+    'INVALID_FIRST_REFERENCE', 'INVALID_FIRST_REFERENCE', 'MATCHED',
+    'INVALID_SECOND_REFERENCE', 'INVALID_SECOND_REFERENCE',
+  ]);
+  assert.match(x.csv, /INVALID_FIRST_REFERENCE,2,,10\.00/);
+  assert.match(x.csv, /INVALID_SECOND_REFERENCE,,,,2,10\.00/);
+});

@@ -34,6 +34,7 @@
     }));
     const lookup=new Map();
     for (const entry of ledger) {
+      if (!entry.ref) continue;
       if (!lookup.has(entry.ref)) lookup.set(entry.ref,[]);
       lookup.get(entry.ref).push(entry);
     }
@@ -54,12 +55,13 @@
       amount:String(r[aAmt]).trim(),parsed:cents(r[aAmt])}));
     const exactMatches=new Map();
     for(const x of first){
-      if(x.parsed===null)continue;
+      if(x.parsed===null || !x.ref)continue;
       const y=(lookup.get(x.ref)||[]).find(y=>!y.used&&y.parsed===x.parsed);
       if(y){y.used=true;exactMatches.set(x.row,y);}
     }
     for(const x of first) {
       if(x.parsed===null){add('INVALID_FIRST_AMOUNT',x,null,null);continue;}
+      if(!x.ref){add('INVALID_FIRST_REFERENCE',x,null,null);continue;}
       const exact=exactMatches.get(x.row);
       if(exact){add('MATCHED',x,exact,0n);continue;}
       const candidates=(lookup.get(x.ref)||[]).filter(y=>!y.used&&y.parsed!==null);
@@ -70,16 +72,22 @@
       else if(candidates.length>1)add('AMBIGUOUS_REFERENCE',x,null,null);
       else add('FIRST_ONLY',x,null,null);
     }
-    for(const y of ledger)if(!y.used)add(y.parsed===null?'INVALID_SECOND_AMOUNT':'SECOND_ONLY',null,y,null);
+    for(const y of ledger) {
+      if(y.used)continue;
+      if(y.parsed===null)add('INVALID_SECOND_AMOUNT',null,y,null);
+      else if(!y.ref)add('INVALID_SECOND_REFERENCE',null,y,null);
+      else add('SECOND_ONLY',null,y,null);
+    }
     const fields=['result','first_csv_row','reference','first_amount','second_csv_row','second_amount','difference'];
     return {
       summary:{firstRows:a.items.length,secondRows:b.items.length,
         matched:totals.MATCHED||0,mismatches:totals.AMOUNT_MISMATCH||0,
         ambiguous:totals.AMBIGUOUS_REFERENCE||0,firstOnly:totals.FIRST_ONLY||0,
         secondOnly:totals.SECOND_ONLY||0,
-        invalid:(totals.INVALID_FIRST_AMOUNT||0)+(totals.INVALID_SECOND_AMOUNT||0)},
+        invalid:(totals.INVALID_FIRST_AMOUNT||0)+(totals.INVALID_SECOND_AMOUNT||0)+
+          (totals.INVALID_FIRST_REFERENCE||0)+(totals.INVALID_SECOND_REFERENCE||0)},
       rows,csv:tools.toCSV({fields,items:rows}),
-      caveat:'Exact case-sensitive one-to-one references and same-sign two-decimal amounts; no bank integration, fuzzy matching or audit opinion.'
+      caveat:'Exact case-sensitive one-to-one matches require nonempty references and same-sign two-decimal amounts; no bank integration, fuzzy matching or audit opinion.'
     };
   }
   return {reconcile,cents,fmt};
