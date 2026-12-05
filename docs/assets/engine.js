@@ -12,7 +12,8 @@
     if (typeof input !== 'string') throw new Error('CSV must be text.');
     if (new TextEncoder().encode(input).length > MAX_BYTES) throw new Error('File exceeds the 5 MB browser limit.');
     let rows = [], row = [], part = '', quoted = false, fieldStart = true, closedQuote = false, rowHadQuote = false;
-    for (let i = 0; i < input.length; i++) {
+    // Skip only the file-leading BOM, after counting its original bytes above.
+    for (let i = input.charCodeAt(0) === 0xFEFF ? 1 : 0; i < input.length; i++) {
       const c = input[i];
       if (quoted) {
         if (c === '"') {
