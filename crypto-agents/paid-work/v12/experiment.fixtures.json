@@ -1,0 +1,16 @@
+{
+  "mode": "SYNTHETIC_NOT_COMMERCIAL_EVIDENCE",
+  "effort_budget": 6,
+  "synthetically_qualified_payers": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12", "P13", "P14", "P15", "P16", "P17", "P18"],
+  "routes": [
+    {"id": "public-opt-in", "effort": 4, "gross_reach": 2500, "advertised_usd": 30, "permission": true, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": false, "settlement": "BTC_MAINNET", "platform_allows_settlement": true, "audience": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "PENDING-AUTHORITY"]},
+    {"id": "intermediary-a", "effort": 3, "gross_reach": 85, "advertised_usd": 30, "permission": true, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": false, "settlement": "BTC_MAINNET", "platform_allows_settlement": true, "audience": ["P01", "P02", "P03", "P09", "P10", "P11", "P12"]},
+    {"id": "intermediary-b", "effort": 3, "gross_reach": 75, "advertised_usd": 30, "permission": true, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": false, "settlement": "VALIDATED_NATIVE_BASE_USDC", "platform_allows_settlement": true, "audience": ["P04", "P05", "P06", "P13", "P14", "P15", "P16"]},
+    {"id": "public-example-opt-in", "effort": 2, "gross_reach": 120, "advertised_usd": 30, "permission": true, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": false, "settlement": "BTC_MAINNET", "platform_allows_settlement": true, "audience": ["P02", "P07", "P08", "P17", "P18", "PENDING-RAIL"]},
+    {"id": "platform-fiat-only", "effort": 1, "gross_reach": 120000, "advertised_usd": 3200, "permission": true, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": false, "settlement": "PLATFORM_FIAT_ONLY", "platform_allows_settlement": false, "audience": ["P01", "P02", "P03"]},
+    {"id": "paid-entry-program", "effort": 1, "gross_reach": 38000, "advertised_usd": 2100, "permission": true, "cash_cost_cents": 500, "requires_account": false, "requires_enigma_signature": false, "settlement": "BTC_MAINNET", "platform_allows_settlement": true, "audience": ["P04", "P05", "P06"]},
+    {"id": "wallet-signing-program", "effort": 1, "gross_reach": 22000, "advertised_usd": 1500, "permission": true, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": true, "settlement": "VALIDATED_NATIVE_BASE_USDC", "platform_allows_settlement": true, "audience": ["P02", "P07", "P17"]},
+    {"id": "off-platform-contact-list", "effort": 1, "gross_reach": 13000, "advertised_usd": 1000, "permission": false, "cash_cost_cents": 0, "requires_account": false, "requires_enigma_signature": false, "settlement": "BTC_MAINNET", "platform_allows_settlement": false, "audience": ["P08", "P09", "P10"]},
+    {"id": "unconfirmed-new-account", "effort": 1, "gross_reach": 11500, "advertised_usd": 900, "permission": false, "cash_cost_cents": 0, "requires_account": true, "requires_enigma_signature": false, "settlement": "UNCONFIRMED_BASE_TOKEN", "platform_allows_settlement": null, "audience": ["P11", "P12", "P13"]}
+  ]
+}
