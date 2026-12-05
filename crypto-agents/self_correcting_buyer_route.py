@@ -151,7 +151,9 @@ def render_entrypoint(state: dict) -> str:
         "- [Request a fixed-scope quote through GitHub](" + FALLBACK_INTAKE + ") "
         "— GitHub sign-in required. Use fictional or anonymized examples.",
         "",
-        "For CSV cleanup, select **Tiny CSV cleanup pilot** in the form and describe the output and one acceptance check.",
+        "For CSV cleanup, select **Tiny CSV cleanup pilot** in the form and describe the output and one acceptance check. "
+        "[See the cleaned dispatch example and acceptance checklist]"
+        "(../crypto-agents/commercial-work/five-dollar-csv-pilot/dispatch-example/README.md).",
         "",
         "## Hosted previews",
         "",
@@ -224,6 +226,7 @@ def self_test() -> None:
         assert catalogue in rendered, "Buyer directory must provide the stable service catalogue"
         assert rendered.index(catalogue) < rendered.index(quote) < rendered.index("**Live site status")
         assert "GitHub sign-in required" in rendered
+        assert "../crypto-agents/commercial-work/five-dollar-csv-pilot/dispatch-example/README.md" in rendered
     assert BACKUP not in render_entrypoint(c), "Unavailable previews must not be linked as a buyer route"
     assert not allowed_url("https://evil.com/")
     assert not allowed_url("http://cookie-ticket-dm9i1.ship.place/")
