@@ -55,7 +55,7 @@
   $('#clear-data').addEventListener('click', () => { $('#data-input').value=''; $('#tool-status').hidden=true; resetOutput(); });
   $('#file-input').addEventListener('change', async (e) => {
     const file = e.target.files[0]; if (!file) return;
-    if (file.size > tools.MAX_BYTES) { alert('Maximum file size is 5 MB.',false); return; }
+    if (file.size > tools.MAX_BYTES) { resetOutput(); alert('Maximum file size is 5 MB.',false); return; }
     $('#source-format').value = file.name.toLowerCase().endsWith('.json') ? 'json' : 'csv';
     $('#data-input').value = await file.text(); $('#tool-status').hidden=true; resetOutput();
   });
@@ -65,6 +65,10 @@
     const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=outputName; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),3000);
   });
   $('#tool-mode').addEventListener('change', resetOutput);
+  for (const selector of ['#source-format', '#key-field', '#amount-field']) {
+    $(selector).addEventListener('change', resetOutput);
+  }
   $('#data-input').addEventListener('input', resetOutput);
   $('#year').textContent = new Date().getFullYear();
 })();
+
