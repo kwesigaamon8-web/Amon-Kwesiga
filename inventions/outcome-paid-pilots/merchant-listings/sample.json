@@ -1,0 +1,26 @@
+{
+  "synthetic_demo": true,
+  "agreed_issue": "PRICE_MISMATCH",
+  "before": {
+    "scope": {"feed_id": "DEMO-FEED", "destination": "FREE_LISTINGS", "market": "UG"},
+    "evidence_ref": "FICTIONAL-BEFORE",
+    "items": [
+      {"item_id": "DEMO-101", "status": "REJECTED", "blocking_issues": ["PRICE_MISMATCH"]},
+      {"item_id": "DEMO-102", "status": "REJECTED", "blocking_issues": ["PRICE_MISMATCH"]},
+      {"item_id": "DEMO-103", "status": "REJECTED", "blocking_issues": ["IMAGE_MISSING"]},
+      {"item_id": "DEMO-104", "status": "REJECTED", "blocking_issues": ["PRICE_MISMATCH"]},
+      {"item_id": "DEMO-105", "status": "REJECTED", "blocking_issues": ["PRICE_MISMATCH"]}
+    ]
+  },
+  "after": {
+    "scope": {"feed_id": "DEMO-FEED", "destination": "FREE_LISTINGS", "market": "UG"},
+    "evidence_ref": "FICTIONAL-AFTER",
+    "items": [
+      {"item_id": "DEMO-105", "status": "PENDING", "blocking_issues": []},
+      {"item_id": "DEMO-104", "status": "ELIGIBLE", "blocking_issues": ["PRICE_MISMATCH"]},
+      {"item_id": "DEMO-103", "status": "ELIGIBLE", "blocking_issues": []},
+      {"item_id": "DEMO-102", "status": "REJECTED", "blocking_issues": ["PRICE_MISMATCH"]},
+      {"item_id": "DEMO-101", "status": "ELIGIBLE", "blocking_issues": []}
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "synthetic": true,
+  "notice": "Decision-support only. The buyer must confirm evidence and terms. No charge or collection is made.",
+  "results": [
+    {
+      "record": 1,
+      "status": "FEE_PROPOSAL",
+      "cycle_start": "2026-01-01",
+      "cycle_end": "2026-02-01",
+      "baseline_charge_usd": "400.00",
+      "final_charge_usd": "190.00",
+      "switching_cost_usd": "30.00",
+      "net_savings_usd": "180.00",
+      "proposed_fee_usd": "18.00",
+      "buyer_confirmation_required": true
+    },
+    {
+      "record": 2,
+      "status": "REJECTED",
+      "reason": "replacement or revised charge is not final",
+      "proposed_fee_usd": null,
+      "buyer_confirmation_required": true
+    },
+    {
+      "record": 3,
+      "status": "REJECTED",
+      "reason": "duplicate buyer, subscription and billing cycle",
+      "proposed_fee_usd": null,
+      "buyer_confirmation_required": true
+    },
+    {
+      "record": 4,
+      "status": "REJECTED",
+      "reason": "duplicate buyer, subscription and billing cycle",
+      "proposed_fee_usd": null,
+      "buyer_confirmation_required": true
+    },
+    {
+      "record": 5,
+      "status": "NO_FEE",
+      "cycle_start": "2026-01-01",
+      "cycle_end": "2026-02-01",
+      "baseline_charge_usd": "400.00",
+      "final_charge_usd": "190.00",
+      "switching_cost_usd": "210.00",
+      "net_savings_usd": "0.00",
+      "proposed_fee_usd": "0.00",
+      "buyer_confirmation_required": true
+    }
+  ]
+}
