@@ -63,7 +63,8 @@
       }
     }
     if (fields.length > 100) throw new Error('Too many columns (maximum 100).');
-    return { fields, items: items.map(x => Object.fromEntries(fields.map(k => [k, x[k] == null ? '' : String(x[k])])))};
+    return { fields, items: items.map(x => Object.fromEntries(fields.map(k =>
+      [k, !Object.prototype.hasOwnProperty.call(x, k) || x[k] == null ? '' : String(x[k])])))};
   }
   function csvEscape(v, excelSafe) {
     let s = String(v == null ? '' : v);
@@ -80,9 +81,9 @@
     const { fields, items } = dataset;
     if (keyField && !fields.includes(keyField)) throw new Error('Key field not found.');
     if (amountField && !fields.includes(amountField)) throw new Error('Amount field not found.');
-    const duplicates = [], missing = {}, invalidAmounts = [];
+    // Own data properties preserve headers such as __proto__ without setters.
+    const duplicates = [], missing = Object.fromEntries(fields.map(f => [f, 0])), invalidAmounts = [];
     const seen = new Map(); let total = 0, amountCount = 0;
-    for (const f of fields) missing[f] = 0;
     items.forEach((item, idx) => {
       for (const f of fields) if (String(item[f] == null ? '' : item[f]).trim() === '') missing[f]++;
       if (keyField) {
