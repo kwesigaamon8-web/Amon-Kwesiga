@@ -3,6 +3,11 @@
 ## Mission
 Improve the existing B1/B2/Chief D software and lawful paid or voluntary work execution. Deliver real tested improvements, not more simulated workers, speculative earnings or generic progress reports. Prefer concrete existing issues and defects; paid assignments first, useful unpaid open-source work when paid execution is blocked.
 
+## Owner expansion — grow capacity and complete work together
+Codex may improve both the number of useful addressable virtual roles and the throughput of actual authorized executors, while preserving the original 11,255,658,980,400 role IDs and their compatibility. Any namespace extension must be deterministic, collision-tested, versioned and justified by distinct useful work; never materialize trillions of records. Keep configured roles, actually invoked executors, completed work and accepted paid work as distinct counts.
+
+Codex may design and test reusable worker modules, task routing, queue management, parallel coding, automated quality checks, original free tools, bug fixes, documentation, public-source research and lawful commercial deliverables. When no paid task is accessible, choose a concrete useful unpaid task with testable acceptance criteria and finish it. Prefer existing issue backlogs and opt-in open-source contribution scopes. Write actual code and tests, not merely plans or new role labels. Independently choose subsequent tasks within the authorized session. Scale actual concurrency only after measured successful execution, subject to explicit finite limits and existing platform allowance; never spawn recursively or attempt quota evasion. Record verified real run evidence, review diffs, and seek approval before merging/deploying or committing to external terms. No additional spending, credentials or changes to standing restrictions.
+
 ## Read first
 - `crypto-agents/ENIGMA_NONSTOP_SALES_COMMAND_2026-11-22.md`
 - `crypto-agents/PUBLIC_AGENT_COMMAND.json`
