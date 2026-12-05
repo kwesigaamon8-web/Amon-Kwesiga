@@ -107,6 +107,8 @@ def run_once(path):
     """Execute ONE actual, finite local validation, no fabricated external task."""
     initialize(path)
     with connect(path) as db:
+        # Lock writers before selecting so two invocations cannot claim the same task.
+        db.execute("BEGIN IMMEDIATE")
         row = db.execute(
             "SELECT * FROM tasks WHERE status='QUEUED' AND kind!='external_research' "
             "ORDER BY CASE id WHEN 'order-integrity' THEN 0 ELSE 1 END LIMIT 1"
