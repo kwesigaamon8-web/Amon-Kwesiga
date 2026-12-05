@@ -1,0 +1,14 @@
+{
+  "provider": "https://base-rpc.publicnode.com",
+  "windows": 33,
+  "start_block": 53350927,
+  "end_block": 54960121,
+  "canonical_block_count": 42,
+  "matching_raw_logs": 42,
+  "removed_logs": 0,
+  "rows": 42,
+  "bytes": 8112,
+  "sha256": "2028844808f5e069a6167a111105b8f27d779866be4a93419715bf248dedfdfc",
+  "independent_receipts_checked": 0,
+  "second_route": "unavailable: HTTPError: HTTP Error 403: Forbidden"
+}

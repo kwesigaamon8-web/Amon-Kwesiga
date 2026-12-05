@@ -1,0 +1,55 @@
+{
+  "chain_id": 8453,
+  "range": [
+    53350927,
+    54960121
+  ],
+  "cutoff": "2026-12-05T09:50:03.751493+00:00",
+  "explorer": "https://basescan.org/tokentxns?a=0xfc1e390266f3b29179b5d63a7937a689d1e5279a",
+  "nodes": [
+    "https://base-rpc.publicnode.com",
+    "https://mainnet.base.org"
+  ],
+  "pages": 6,
+  "rows": 42,
+  "bytes": 8112,
+  "sha256": "2028844808f5e069a6167a111105b8f27d779866be4a93419715bf248dedfdfc",
+  "repeat_supplier_transfers": [
+    {
+      "txid": "0x003d5b69e8bc97bc62fee36dc677e99248dd3af91bc65ce0c37ef7c0a870ea96",
+      "block": 52700597,
+      "log_index": 518,
+      "time_utc": "2026-10-16T22:42:21Z",
+      "amount_usdc": "1.000000"
+    },
+    {
+      "txid": "0xec27d50d645493b130f81adad37027c792a0e8bf395af03d2d4dc56de7de6d6c",
+      "block": 53168576,
+      "log_index": 318,
+      "time_utc": "2026-10-27T18:41:39Z",
+      "amount_usdc": "10.000000"
+    },
+    {
+      "txid": "0x1956720a342902ab200454e737e3e457bee6e0beb013e2d3110ef57097f2f7c8",
+      "block": 53244508,
+      "log_index": 1895,
+      "time_utc": "2026-10-29T12:52:43Z",
+      "amount_usdc": "10.000000"
+    },
+    {
+      "txid": "0xdd915c9f92e520dc8374013c4a16318f73c777ce20d3516ddd533d52b52ee3bd",
+      "block": 53375671,
+      "log_index": 17,
+      "time_utc": "2026-11-01T13:44:49Z",
+      "amount_usdc": "1.000000"
+    },
+    {
+      "txid": "0x49408854a299b505aeedc9191c906deae18ca6fe29eff6f26b31bb794e79ee98",
+      "block": 53555304,
+      "log_index": 1041,
+      "time_utc": "2026-11-05T17:32:35Z",
+      "amount_usdc": "10.000000"
+    }
+  ],
+  "repeat_supplier_transfer_total_usdc": "32.000000"
+}
