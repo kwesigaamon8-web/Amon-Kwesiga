@@ -34,6 +34,8 @@
     }
     if (quoted) throw new Error('Unclosed quoted field.');
     if (part.length || row.length) { row.push(part); if (row.some(x => x !== '') || row.length > 1) rows.push(row); }
+    // The final record may have no newline, so it bypasses the loop's guard.
+    if (rows.length > MAX_ROWS + 1) throw new Error('CSV exceeds the 30,000-row limit.');
     if (!rows.length) throw new Error('No CSV rows found.');
     const fields = rows.shift().map(cleanHeader);
     if (fields.some(x => !x)) throw new Error('Column headers must not be empty.');
