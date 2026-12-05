@@ -94,15 +94,72 @@ code{overflow-wrap:anywhere}footer{padding:12px 0}small,.muted{color:#587083}#me
 "use strict";
 const items=[{"name":"CSV cleanup / duplicate report","price":5,"category":"data"},{"name":"One original Python SKU setup","price":5,"category":"code"},{"name":"Public BTC transaction evidence","price":15,"category":"crypto"},{"name":"Sourced public fact check","price":15,"category":"research"},{"name":"Personal planner customization","price":25,"category":"apps"},{"name":"CSV to JSON transformation","price":25,"category":"data"},{"name":"Bitcoin receive-only merchant page","price":30,"category":"crypto"},{"name":"Public company / supplier research","price":35,"category":"research"},{"name":"Small software QA and documentation","price":35,"category":"code"},{"name":"Data reconciliation review","price":40,"category":"data"},{"name":"BTC and native Base-USDC CSV reconciler","price":50,"category":"crypto"},{"name":"Public tender / funding screen","price":60,"category":"research"},{"name":"Competitor and market scan","price":75,"category":"research"},{"name":"Original industry brief","price":150,"category":"research"},{"name":"Bespoke websites, code and automations","price":null,"category":"code"},{"name":"Public-data report by geography","price":null,"category":"research"},{"name":"PC AI Miner education and setup support","price":null,"category":"crypto"},{"name":"Small original browser apps","price":null,"category":"apps"}];
 const service=document.getElementById("service");
+const outcome = document.getElementById("outcome");
+const accept = document.getElementById("accept");
+const generated = document.getElementById("generated");
+const message = document.getElementById("message");
+const github = document.getElementById("github");
+const issueFormUrl = github.href;
+let currentDraft;
+
 items.forEach((x,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=x.name+" — "+(x.price===null?"custom quote":"from US$"+x.price);service.append(o)});
 const cards=Array.from(document.querySelectorAll(".offer"));
 function filter(){const t=document.getElementById("type").value;const s=document.getElementById("search").value.trim().toLowerCase();let n=0;cards.forEach(c=>{const match=(!t||c.dataset.kind===t)&&(!s||c.textContent.toLowerCase().includes(s));c.hidden=!match;n+=match?1:0});document.getElementById("results").textContent=n+" service"+(n===1?"":"s")+" match"}
 document.getElementById("type").addEventListener("change",filter);document.getElementById("search").addEventListener("input",filter);
-cards.forEach(c=>c.querySelector(".choose").addEventListener("click",()=>{service.value=c.querySelector(".choose").dataset.index;document.getElementById("order").scrollIntoView({behavior:"smooth",block:"start"});}));
-let order="";
-function prep(){const x=items[Number(service.value)],out=document.getElementById("outcome").value.trim(),accept=document.getElementById("accept").value.trim();const tidy=t=>t.replace(/[<>]/g,"").slice(0,700);order="ENIGMA B1/B2 — NON-SENSITIVE SERVICE ENQUIRY\nService: "+x.name+"\nIntroductory price: "+(x.price===null?"scope-dependent quote":"US$"+x.price+" equivalent, final amount subject to agreement")+"\nRequested outcome: "+tidy(out||"Please confirm deliverables and feasibility.")+"\nAcceptance check: "+tidy(accept||"Please propose an objective acceptance test.")+"\nPreferred payment network: to be agreed; native BTC mainnet or conditional verified native Circle USDC on Base mainnet.\nPayment status: NOT SENT. No automatic contract or invoice.\nNo confidential details included.";document.getElementById("generated").textContent=order;document.getElementById("message").textContent="Review your summary, copy it, then submit through the GitHub form if you agree to make the enquiry public.";const title="[Paid work request] "+x.name.slice(0,70);document.getElementById("github").href="https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml&title="+encodeURIComponent(title)}
+cards.forEach(card => {
+  const button = card.querySelector(".choose");
+  button.addEventListener("click", () => {
+    service.value = button.dataset.index;
+    invalidateDraft();
+    document.getElementById("order").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+function invalidateDraft() {
+  if (!currentDraft) return;
+  currentDraft = undefined;
+  generated.textContent = "Request changed. Prepare a new summary or copy your updated request.";
+  message.textContent = "";
+  github.href = issueFormUrl;
+}
+
+function prep() {
+  const item = items[Number(service.value)];
+  const tidy = text => text.trim().replace(/[<>]/g, "").slice(0, 700);
+  const price = item.price === null ? "scope-dependent quote" : `US$${item.price} equivalent, final amount subject to agreement`;
+  const order = [
+    "ENIGMA B1/B2 — NON-SENSITIVE SERVICE ENQUIRY",
+    `Service: ${item.name}`,
+    `Introductory price: ${price}`,
+    `Requested outcome: ${tidy(outcome.value) || "Please confirm deliverables and feasibility."}`,
+    `Acceptance check: ${tidy(accept.value) || "Please propose an objective acceptance test."}`,
+    "Preferred payment network: to be agreed; native BTC mainnet or conditional verified native Circle USDC on Base mainnet.",
+    "Payment status: NOT SENT. No automatic contract or invoice.",
+    "No confidential details included.",
+  ].join("\n");
+  generated.textContent = order;
+  message.textContent = "Review your summary, copy it, then submit through the GitHub form if you agree to make the enquiry public.";
+  const title = "[Paid work request] " + item.name.slice(0, 70);
+  github.href = `${issueFormUrl}&title=${encodeURIComponent(title)}`;
+  currentDraft = { order };
+  return currentDraft;
+}
+
+service.addEventListener("change", invalidateDraft);
+outcome.addEventListener("input", invalidateDraft);
+accept.addEventListener("input", invalidateDraft);
 document.getElementById("prepare").addEventListener("click",prep);
-document.getElementById("copy").addEventListener("click",async()=>{if(!order)prep();try{await navigator.clipboard.writeText(order);document.getElementById("message").textContent="Order summary copied. Paste it into the GitHub work request; no information was sent automatically."}catch(e){document.getElementById("message").textContent="Select and copy the displayed summary manually; browser clipboard is unavailable."}});
+document.getElementById("copy").addEventListener("click", async () => {
+  const draft = currentDraft ?? prep();
+  let status;
+  try {
+    await navigator.clipboard.writeText(draft.order);
+    status = "Order summary copied. Paste it into the GitHub work request; no information was sent automatically.";
+  } catch {
+    status = "Select and copy the displayed summary manually; browser clipboard is unavailable.";
+  }
+  if (currentDraft === draft) message.textContent = status;
+});
 filter();
 })();
 </script>
