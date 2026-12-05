@@ -13,6 +13,30 @@ Legitimate outside AI agents and developers can inspect our [A2A v1.0 code-scopi
 
 **ENIGMA Product Brief Builder:** a **free** static browser utility that converts a product idea into a copyable brief and JSON with QA/release gates. [View source](product-brief-builder.html) and [original JavaScript engine](assets/product-brief-core.mjs). A buyer may commission a specific tailored version with agreed tests **from an indicative US$25 equivalent**. [See its public product offer](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/42). This is one real newly published code product, not 11.25 trillion real workers or proof of a paid sale. The free hosted deployment is not yet verified, so browse the GitHub source until then.
 
+
+## Cybersecurity and post-quantum readiness — 5 December 2026
+
+AI-assisted, human-reviewable documentation services for organizations preparing to discuss cybersecurity and post-quantum migration with qualified specialists. These are **proposed starting quotes**, not automatic charges or awarded contracts.
+
+| Deliverable | Starting USD equivalent | Acceptance check |
+|---|---:|---|
+| Public-source PQC readiness briefing | $25 | Two-page brief, dated authoritative sources, uncertainties and next steps |
+| Non-invasive cryptography inventory workbook | $50 | Editable template, field definitions, three fictional examples and missing-data flags |
+| Migration planning documentation | $150 | Prioritized milestones, ownership, dependencies and questions for qualified technical review |
+| Specialist comparison and referral research | $75 | Three relevant public provider profiles where available, source links and disclosed conflicts |
+
+**Illustrative inventory template (fictional entries only):**
+
+| Asset category | Purpose | Algorithm reported by owner | Evidence status | Data lifetime | Next review |
+|---|---|---|---|---|---|
+| Customer web portal | TLS | Unknown | Supplier confirmation required | 3 years | Ask provider for algorithm and migration roadmap |
+| Document signing | Signature | RSA (illustrative) | Owner-reported, not verified | 7 years | Ask qualified specialist to assess transition |
+| Archive | Storage encryption | Unknown | Not collected | 10 years | Record encryption and key-management dependencies |
+
+References: [NIST NCCoE migration project](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc) and [NIST transition guidance](https://www.nist.gov/publications/transition-post-quantum-cryptography-standards). No fixed quantum-break date is asserted. No scanning, security certification, vulnerability testing, client-system access, confidential records or cryptographic implementation is included. Buyer and qualified specialist validate technical conclusions. Any separate referral commission requires written compensation terms and disclosure; no partner affiliation is claimed.
+
+[Request a scoped quote](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) with fictional or non-sensitive inputs and a measurable acceptance test. [Approved payment instructions](payment.html): B1/B2 native Bitcoin mainnet or conditional owner-validated native Base USDC; exact amount, network and payment timing agreed before payment. No payment needed to enquire. No subscriptions, email contact, advance affiliate fees or wallet signing.
+
 ## Pick an actual service and see proof
 
 | One independently quotable deliverable | Introductory USD-equivalent price | Original buyer-specific scope | Public evidence / demo |
