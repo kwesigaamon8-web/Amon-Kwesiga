@@ -35,6 +35,33 @@ function app() {
   return { el: s => document.querySelector(s), blobs, anchors };
 }
 
+test('oversized file selection invalidates the previous report without reading the file', async () => {
+  const { el, blobs } = app();
+  el('#load-sample').click();
+  assert.equal(el('#download').disabled, false);
+  let read = false;
+  await el('#file-input').handlers.change({ target: { files: [{
+    size: tools.MAX_BYTES + 1, name: 'too-large.csv',
+    text() { read = true; return Promise.resolve('id\nnew'); }
+  }] } });
+  assert.equal(read, false);
+  assert.equal(el('#download').disabled, true);
+  el('#download').click();
+  assert.equal(blobs.length, 0);
+});
+
+for (const selector of ['#source-format', '#key-field', '#amount-field']) {
+  test(`changing ${selector} invalidates the previous report`, () => {
+    const { el, blobs } = app();
+    el('#load-sample').click();
+    assert.equal(el('#download').disabled, false);
+    el(selector).handlers.change?.();
+    assert.equal(el('#download').disabled, true);
+    el('#download').click();
+    assert.equal(blobs.length, 0);
+  });
+}
+
 for (const [format, source, expected] of [
   ['csv', '__proto__,constructor,toString,normal\n,,,yes\nvalue,,,',
     { ['__proto__']: 1, constructor: 2, toString: 2, normal: 1 }],
