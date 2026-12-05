@@ -132,7 +132,17 @@
     return JSON.stringify({net:amount,tax:Number((amount*rate/100).toFixed(2)),gross:Number((amount*(1+rate/100)).toFixed(2)),rate_percent:rate},null,2);
   }
   function timestamp(s) {
-    const milliseconds=Date.parse(input(s));
+    const value = input(s);
+    const isoDate = /^(\d{4}|[+-]\d{6})-(\d{2})-(\d{2})(?!\d)/.exec(value.trimStart());
+    if (isoDate) {
+      // Date.parse can roll an impossible day into the next month.
+      const [year, month, day] = isoDate.slice(1).map(Number);
+      const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+      if (!(day >= 1 && day <= daysInMonth)) throw Error("Invalid calendar date.");
+    }
+
+    const milliseconds=Date.parse(value);
     if(!Number.isFinite(milliseconds))throw Error("Provide an ISO-like date, for example 2026-11-20T00:00:00Z.");
     return JSON.stringify({
       iso_utc:new Date(milliseconds).toISOString(),
