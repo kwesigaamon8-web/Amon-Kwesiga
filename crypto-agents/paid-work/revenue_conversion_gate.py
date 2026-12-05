@@ -4,6 +4,7 @@ Source metadata in conversion-targets.json is a dated human-reviewed snapshot;
 this script does not independently validate an on-chain transaction or contact.
 """
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path("crypto-agents/paid-work")
@@ -11,7 +12,35 @@ INPUT=ROOT/"conversion-targets.json"
 OUTPUT=Path("paid-opportunity-reports/conversion-scorecard.json")
 
 
-def commercial_access(candidate, conversion_failures):
+def read_evidence_time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.utcoffset() is not None else None
+
+
+def offer_evidence_reasons(candidate, as_of):
+    evidence = candidate.get("offer_evidence")
+    if not isinstance(evidence, dict):
+        return ["SCOPED_OFFER_EVIDENCE_MISSING"]
+    if not evidence.get("offer_url") or evidence["offer_url"] != candidate.get("source_url"):
+        return ["OFFER_EVIDENCE_SOURCE_MISMATCH"]
+    checked_at = read_evidence_time(evidence.get("checked_at"))
+    if checked_at is None or checked_at > as_of:
+        return ["OFFER_EVIDENCE_TIME_NOT_VERIFIED"]
+    closes_at = evidence.get("closes_at")
+    if closes_at is None:
+        return []
+    closes = read_evidence_time(closes_at)
+    if closes is None:
+        return ["OFFER_DEADLINE_NOT_VERIFIED"]
+    return ["OFFER_DEADLINE_PASSED"] if closes <= as_of else []
+
+
+def commercial_access(candidate, conversion_failures, as_of):
     """Check the buyer path independently of whether we have built anything."""
     required = {
         "buyer_scope_verified": "ACTIVE_BUYER_AND_SCOPE_NOT_VERIFIED",
@@ -27,10 +56,11 @@ def commercial_access(candidate, conversion_failures):
             reasons.append(reason)
     if candidate.get("spend_required") is not False and "OWNER_SPENDING_PROHIBITED" not in reasons:
         reasons.append("ZERO_ADDITIONAL_COST_NOT_VERIFIED")
+    reasons.extend(offer_evidence_reasons(candidate, as_of))
     return {"verified_for_build_review": not reasons, "reasons": reasons}
 
 
-def evaluate(x):
+def evaluate(x, *, as_of=None):
     fail=[]
     if x["reward_kind"]!="transferable_crypto":
         fail.append("NOT_CRYPTO_CASH")
@@ -44,7 +74,7 @@ def evaluate(x):
         fail.append("RECEIPT_WITHOUT_CHAIN_AND_PAYER_EVIDENCE")
     if x.get("submission_verified") and not x.get("submission_url"):
         fail.append("SUBMISSION_WITHOUT_ACCEPTANCE_ROUTE")
-    access = commercial_access(x, fail)
+    access = commercial_access(x, fail, as_of or datetime.now(timezone.utc))
     if x.get("auth_submission_available"):
         fail = list(access["reasons"])
         if x.get("ready_deliverable") is not True:
@@ -90,11 +120,17 @@ def test():
         "buyer_scope_verified": True,
         "submission_terms_verified": True,
         "spend_required": False,
+        "offer_evidence": {
+            "offer_url": ready["source_url"],
+            "checked_at": "2026-12-05T08:45:00+00:00",
+            "closes_at": "2026-12-08T12:36:50+00:00",
+        },
     }
-    assert evaluate(before_build)["commercial_access"] == {
+    as_of = datetime.fromisoformat("2026-12-05T09:00:00+00:00")
+    assert evaluate(before_build, as_of=as_of)["commercial_access"] == {
         "verified_for_build_review": True, "reasons": []
     }
-    assert evaluate(before_build | {"ready_deliverable": True})["status"] == (
+    assert evaluate(before_build | {"ready_deliverable": True}, as_of=as_of)["status"] == (
         "ELIGIBLE_ACTIONABLE_WITH_PERMITTED_ACCESS"
     )
     for field, value, reason in [
@@ -107,8 +143,22 @@ def test():
         ("spend_required", None, "ZERO_ADDITIONAL_COST_NOT_VERIFIED"),
         ("spend_required", True, "OWNER_SPENDING_PROHIBITED"),
     ]:
-        access = evaluate(before_build | {field: value})["commercial_access"]
+        access = evaluate(before_build | {field: value}, as_of=as_of)["commercial_access"]
         assert access == {"verified_for_build_review": False, "reasons": [reason]}, access
+    evidence = before_build["offer_evidence"]
+    for change, expected in [
+        ({"offer_url": "https://example.org/a-different-offer"}, "OFFER_EVIDENCE_SOURCE_MISMATCH"),
+        ({"checked_at": "2026-12-05T09:30:00+00:00"}, "OFFER_EVIDENCE_TIME_NOT_VERIFIED"),
+        ({"checked_at": "2026-12-05T08:45:00"}, "OFFER_EVIDENCE_TIME_NOT_VERIFIED"),
+        ({"closes_at": "unknown"}, "OFFER_DEADLINE_NOT_VERIFIED"),
+        ({"closes_at": "2026-12-05T09:00:00+00:00"}, "OFFER_DEADLINE_PASSED"),
+    ]:
+        row = before_build | {"offer_evidence": evidence | change}
+        assert evaluate(row, as_of=as_of)["commercial_access"] == {
+            "verified_for_build_review": False, "reasons": [expected]
+        }
+    open_ended = before_build | {"offer_evidence": evidence | {"closes_at": None}}
+    assert evaluate(open_ended, as_of=as_of)["commercial_access"]["verified_for_build_review"]
     print("CRYPTO_PAYMENT_CONVERSION_GATE_SELF_TEST_PASS")
 
 def run():

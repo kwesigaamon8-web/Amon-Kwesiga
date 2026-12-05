@@ -1,0 +1,57 @@
+{
+  "assignment_count": 4,
+  "graph_count_by_missed_assignments": {
+    "fixed_order": {
+      "0": 3447,
+      "1": 649
+    },
+    "least_flexible": {
+      "0": 4084,
+      "1": 12
+    }
+  },
+  "graphs_exhausted": 4096,
+  "independent_injections_per_graph": 73,
+  "scores_summed_across_graphs": {
+    "exact": 11254,
+    "fixed_order": 10605,
+    "least_flexible": 11242
+  },
+  "worker_count": 3,
+  "worst_gap_examples": {
+    "fixed_order": {
+      "eligible": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "greedy": 1,
+      "maximum": 2,
+      "missed_assignments": 1
+    },
+    "least_flexible": {
+      "eligible": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "greedy": 2,
+      "maximum": 3,
+      "missed_assignments": 1
+    }
+  }
+}

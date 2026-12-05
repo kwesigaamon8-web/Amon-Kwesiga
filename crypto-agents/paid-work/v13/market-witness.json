@@ -1,0 +1,23 @@
+{
+  "chain_id": 8453,
+  "token_contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "vapi": {
+    "escrow": "0x903d5c06d768707795a98d98c18e6e6423e14caa",
+    "block": 66367771,
+    "atomic_usdc": 100000000
+  },
+  "payapi": {
+    "txid": "0x0c12e695ab69957b813e6594386b5d7653d467f9c68bc0c9368d0512f99a9954",
+    "block": 64777902,
+    "transfer": {
+      "atomic_usdc": 50000,
+      "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+      "to": "0x8cdcbcac0453b1e94aff0ddb552d409fea6b7f9f",
+      "log_index": 19
+    }
+  },
+  "nodes": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ]
+}

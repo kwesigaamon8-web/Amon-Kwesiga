@@ -1,0 +1,25 @@
+{
+  "paid_rows": [
+    {
+      "source": "https://www.nhsbsa.nhs.uk/sites/default/files/2025-11/07%20-%20October.csv",
+      "source_sha256": "7e027575023bfc684c2a4872edb5f4dd768ab8db3a657f0e7e377daca2cae767",
+      "encoding_used": "cp1252",
+      "transaction_reference": "0080163560",
+      "date_paid": "2025-10-03",
+      "amount_gbp": "35658.00",
+      "supplier": "DATOPIAN",
+      "description": "B04011 Open Data Portal Hosting"
+    },
+    {
+      "source": "https://www.nhsbsa.nhs.uk/sites/default/files/2026-06/02%20-%20May.csv",
+      "source_sha256": "873a60eedc53f28b6194f1485ce04d4580f25661fdd7a82c5d4a3327d2348d21",
+      "encoding_used": "cp1252",
+      "transaction_reference": "0080169823",
+      "date_paid": "2026-05-08",
+      "amount_gbp": "71316.00",
+      "supplier": "DATOPIAN",
+      "description": "B04011 Open Data Portal Hosting"
+    }
+  ],
+  "total_gbp": "106974.00"
+}
