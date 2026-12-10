@@ -101,7 +101,14 @@ function rebuildFields(points) {
 }
 
 function isCentreObjective(point) {
-  return point?.centre === true || point?.kind === 'centre' || point?.type === 'centre' || (point?.weight || 1) >= 3;
+  if (point?.centre === true || point?.kind === 'centre' || point?.type === 'centre') return true;
+  const weight = point?.weight || 1;
+  // The bridge mid-span is the weight-3 centre; city secondary plazas can
+  // also weigh 3 but are available from tick 0. Nature centres use centreWeight.
+  if (mapData?.family === 'bridge') return weight >= 3;
+  const centreWeight = Number.isFinite(rulesData?.objectives?.centreWeight)
+    ? rulesData.objectives.centreWeight : 4;
+  return weight >= centreWeight;
 }
 
 function isObjectiveOpen(point, tick) {
@@ -232,10 +239,12 @@ function targetWeapon(spec, unit, contact) {
   return null;
 }
 
-function canUnitSeeContact(unit, contact) {
-  // Contacts are squad-wide, but seenBy is per observer. Do not send a blind
-  // fire order from a hull that cannot currently see the target.
-  return !Array.isArray(contact.seenBy) || contact.seenBy.includes(unit.id);
+function canUnitUseContact(unit, contact, weapon) {
+  // Direct-fire hulls need their own line of sight. Indirect artillery and
+  // lock-on missiles use the squad data link: any friendly observer can spot.
+  if (!Array.isArray(contact.seenBy)) return true;
+  if (weapon?.mode === 'indirect' || weapon?.lockTicks || unit.kind === 'missile') return contact.seenBy.length > 0;
+  return contact.seenBy.includes(unit.id);
 }
 
 function friendlyBlocksDirectShot(shooter, contact, ownUnits, weapon) {
@@ -320,13 +329,16 @@ function chooseEnemy(unit, spec, contacts, ownUnits) {
   let bestScore = -Infinity;
   for (const contact of contacts) {
     if (contact.alive === false || typeof contact.x !== 'number' || typeof contact.y !== 'number') continue;
-    if (!canUnitSeeContact(unit, contact)) continue;
     const weapon = targetWeapon(spec, unit, contact);
     if (!weapon) continue;
     const weaponSpec = weapon === 'main' ? spec.gun : spec.secondary;
+    if (!canUnitUseContact(unit, contact, weaponSpec)) continue;
     if (friendlyBlocksDirectShot(unit, contact, ownUnits, weaponSpec)) continue;
     const range = distance(unit.x, unit.y, contact.x, contact.y) / FP;
-    if (range > (weaponSpec.maxRange || 0) * 1.15) continue;
+    const minRange = (weaponSpec.minRange || 0) / FP;
+    const maxRange = (weaponSpec.maxRange || 0) / FP;
+    const rangeMargin = weaponSpec.lockTicks || weaponSpec.mode === 'lock-on' || weaponSpec.mode === 'indirect' ? 1 : 1.15;
+    if (range < minRange || range > maxRange * rangeMargin) continue;
     const threat = ({ mbt: 11, artillery: 12, missile: 10, apc: 9, drone: 7, scout: 6, engineer: 5 })[contact.kind] || 3;
     const score = threat - range * 0.72;
     if (score > bestScore) {
@@ -342,6 +354,8 @@ function attackOrder(order, unit, spec, enemy) {
   const c = enemy.contact;
   const weapon = enemy.weapon === 'main' ? spec.gun : spec.secondary;
   if (!weapon) return;
+  const minRange = (weapon.minRange || 0) / FP;
+  const maxRange = (weapon.maxRange || 0) / FP;
   if (enemy.weapon === 'secondary') {
     // The engineer's MG fires along the hull, not through aimAt(). Turn the
     // hull toward the target and fire only once the forward arc is aligned.
@@ -350,8 +364,8 @@ function attackOrder(order, unit, spec, enemy) {
       order.steer = Math.max(-FP, Math.min(FP, Math.round(delta * FP / Math.max(1, spec.turnRate || 24))));
       order.throttle = 0;
       const aimed = Math.abs(delta) <= (weapon.aimTolerance || 102);
-      if (unit.reload2 === 0 && enemy.range <= (weapon.maxRange || 0) && aimed) order.fire = true;
-    } else if (unit.reload2 === 0 && enemy.range <= (weapon.maxRange || 0)) {
+      if (unit.reload2 === 0 && enemy.range >= minRange && enemy.range <= maxRange && aimed) order.fire = true;
+    } else if (unit.reload2 === 0 && enemy.range >= minRange && enemy.range <= maxRange) {
       order.fire = true;
     }
     return;
@@ -359,19 +373,19 @@ function attackOrder(order, unit, spec, enemy) {
   if (weapon.lockTicks) {
     // Missile lock is independent of aimAt: the target must be sent every tick.
     order.target = c.id;
-    if (unit.reload === 0 && unit.lockTicks >= weapon.lockTicks) order.fire = true;
+    if (unit.reload === 0 && enemy.range >= minRange && enemy.range <= maxRange && unit.lockTicks >= weapon.lockTicks) order.fire = true;
     return;
   }
   if (weapon.mode === 'direct') {
     order.aimAt = [c.x, c.y];
     const currentTurret = typeof unit.turret === 'number' ? unit.turret : unit.heading;
     const aimed = Math.abs(angleDiff(currentTurret, aim(unit.x, unit.y, c.x, c.y))) <= (weapon.aimTolerance || 120);
-    if (unit.reload === 0 && enemy.range >= (weapon.minRange || 0) && enemy.range <= (weapon.maxRange || 0) && aimed) order.fire = true;
+    if (unit.reload === 0 && enemy.range >= minRange && enemy.range <= maxRange && aimed) order.fire = true;
   } else if (weapon.mode === 'indirect') {
-    if (unit.reload === 0 && enemy.range >= (weapon.minRange || 0) && enemy.range <= (weapon.maxRange || 0)) order.fire = [c.x, c.y];
+    if (unit.reload === 0 && enemy.range >= minRange && enemy.range <= maxRange) order.fire = [c.x, c.y];
   } else if (weapon.mode === 'lock-on') {
     order.target = c.id;
-    if (unit.reload === 0 && unit.lockTicks >= (weapon.lockTicks || 40)) order.fire = true;
+    if (unit.reload === 0 && enemy.range >= minRange && enemy.range <= maxRange && unit.lockTicks >= (weapon.lockTicks || 40)) order.fire = true;
   }
 }
 
