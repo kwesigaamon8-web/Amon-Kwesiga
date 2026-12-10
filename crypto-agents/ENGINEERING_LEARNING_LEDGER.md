@@ -165,3 +165,73 @@ Read current AGENTS.md, nonstop command and this ledger; latest draft #57 head 2
 The UI offered None for duplicate-key and numeric-amount analysis but prepare() automatically reselected invoice_id/amount on every check. Two regressions failed before the correction. Track explicit disabled selections separately from the initial auto-detect state; retain None across checks and restore auto-detection when loading sample data. Tests verify actual handler choices, exported JSON and sample reset. An initial test expected an empty amountField string; inspection confirmed the established report schema uses null, so the assertion was corrected without changing the schema. All 48 focused tests passed (node --test docs/tests/*.test.js; shell chunk 3b2004). Browser execution and full repository CI remain unverified; known missing browser binary was not retried.
 
 Actual executor /root, parent none; no additional model inference invoked. Node runners are subprocesses, not model workers. Buyer NONE; proposal NOT_SENT; acceptance NONE; payment NOT_VERIFIED, no chain query. Namespace, schedules and payment routes unchanged. No email, spending, wallet signing, merge, deployment or external commitment. Next useful check remains real-browser interaction on a working authorized runtime; preserve explicit None behavior when adding future schema/selection controls.
+
+
+## 5 December 2026 · Preserve empty Studio records
+
+Read AGENTS.md, nonstop command, latest draft #57 at fb346e0477e42ecf44d0f0506afeb9dd02b8e8de and this ledger. Public issue comments since 14:34:17 UTC returned no entries. Checked #56 changed files: its related fix is in free-toolbox.js, not this Studio engine. No paying buyer established.
+
+Reproduced silent loss of explicitly quoted empty one-column CSV records and empty rows exported from JSON. Empty quoted headers were also skipped, allowing a data row to become the header. Track whether a record contains a quoted field, retaining that record even when its value is empty; quote a sole empty cell during export. Blank physical lines remain ignored. Four regression tests failed before the fix; all 52 focused Node tests passed afterward (node --test docs/tests/*.test.js, shell chunk fe8f89), including EOF/LF/CRLF/CR, round-trip preservation, empty-header rejection and the 30,000-record cap. This is not full-repository CI or browser evidence.
+
+Actual model executor /root, parent none; no delegated inference. Node test runners are subprocesses, not workers. Isolated branch review/preserve-empty-studio-records based on #57. Buyer NONE; proposal NOT_SENT; acceptance NONE; payment NOT_VERIFIED (chain not queried). No email, spending, signing, merge, deployment or external agreement; namespace and schedules unchanged. Next review: browser download/import round trip on an authorized working browser runtime. Commits use [skip ci].
+
+
+## 5 December 2026 · UTF-8 BOM before quoted headers
+
+Reviewed current AGENTS.md, nonstop command, draft #60 at 580fc842abf0126a0c5316e5c05b7893d651cccc and this ledger. Public issue comments since 16:07:25 UTC returned no entries. No buyer or accepted paid assignment established.
+
+Reproduced rejection of a leading UTF-8 BOM followed by a quoted CSV header (Unexpected quote at character 2). Header cleanup happened too late, after tokenization. Start scanning after exactly one file-leading BOM while retaining original byte-count enforcement and original error offsets. Three new tests failed before correction; all 55 focused Node tests passed after it (node --test docs/tests/*.test.js, shell chunk 21ad96). Covered quoted/unquoted/comma-containing headers, preservation of a BOM in data, malformed quotes, empty header rejection and the exact 5 MiB byte boundary. No new dependencies. Browser and full repository CI remain unverified.
+
+Actual inference executor /root, parent none; no delegated models invoked. Node subprocesses are not additional inference workers. Continued existing #60 branch, no duplicate PR. Buyer NONE; proposal NOT_SENT; acceptance NONE; payment NOT_VERIFIED, no chain query. Namespace and schedules unchanged. No spending, email, wallet operations, merges, deployments or external commitments. Next task: browser import/export verification of the accumulated input fixes on a working authorized runtime; do not retry the known missing binary unchanged.
+
+
+## 5 December 2026 · Independent CSV interoperability verification
+
+Reviewed unchanged AGENTS.md and nonstop command, latest draft #60 at 86e38a27c09350a21ce709a48b2f9474501c97a0 and this ledger. Owned public issue comments since 16:48:55 UTC returned no entries. No qualified paying buyer established.
+
+Added docs/tests/csv-crosscheck.py using Python's independent standard-library CSV reader/writer and the actual Studio engine under Node. Seed 20261205 generates 512 bounded datasets plus 19 guaranteed edge-value fixtures. All 531 Python-written datasets parsed correctly in Studio; all 531 Studio-written datasets decoded correctly in Python (1,062 directional comparisons). Covered empty records, quotes, commas, embedded CR/LF/CRLF, Unicode, data BOM characters and prototype-like headers. Raw export mode is explicit because Excel-safe output intentionally modifies formula-like strings. Command: python docs/tests/csv-crosscheck.py; PASS, shell chunk 7ff4a8, Python PID 2 / Node PID 5 within that invocation. No new production defect found. No package installations or network requests. This strengthens conversion evidence but does not establish browser behavior, arbitrary CSV dialect support or full-repository CI.
+
+Correction to verification method: avoid relying solely on our own writer/parser agreeing with each other; compare each direction with an independent implementation and expected original values. Actual inference executor /root, parent none; no delegated model calls. The Python and Node PIDs are subprocess evidence, not model workers. Buyer NONE, proposal NOT_SENT, acceptance NONE, receipts NOT_VERIFIED (no chain query). Original namespace and schedules unchanged. No email, spending, signing, merge, deployment or external commitment. Next useful task: actual browser verification once an authorized working binary is available; no unchanged retry of the missing binary.
+
+
+## 10 December 2026 · Teamwork lesson: shared CSV verification
+
+**Lesson ID:** TEAM-2026-12-10-CSV-INTEROP-01 · **Version:** 1.0 · **Scope:** reusable team method for bounded engineering and QA tasks. **Source:** existing draft [#60](https://github.com/kwesigaamon8-web/Amon-Kwesiga/pull/60), including `docs/tests/csv-crosscheck.py` and the 5 December CSV interoperability work. **Verification status:** source and test result recorded in the existing branch ledger; browser and full-repository CI remain unverified.
+
+### Objective
+Teach a team to deliver one reliable result through complementary roles, explicit handoffs, independent challenge and integration—not by collecting separate reports. A successful team must be able to explain how another member's contribution changed, corrected or strengthened the final result.
+
+### Worked example from the existing work
+The CSV cross-check used Python's standard-library CSV implementation as an independent reference for the Studio parser/exporter. It covered 531 deterministic synthetic datasets and 1,062 directional comparisons. The important transferable lesson is: two functions agreeing with each other is weaker evidence than checking each direction against an independent implementation and expected original values. This is a verified engineering-method lesson; it is not evidence that several agents collaborated on that historical run.
+
+### Team role contracts for the next genuinely staffed exercise
+
+| Role | Required input | Owned output | Handoff / acceptance condition |
+| --- | --- | --- | --- |
+| B1 / task lead | Existing request, public requirements and permission evidence | One scoped task brief with objective, constraints, acceptance tests and unknowns | No work begins on an external task until scope and permission are clear; for a synthetic exercise, label it synthetic |
+| B2 / builder | Approved task brief and fixtures | Original implementation or test package | Reproducible command, expected output, actual output and known limitations |
+| Independent reviewer | B2 output plus original requirements | Adversarial review and at least one independent comparison | Must not merely repeat the builder's method; identify a counterexample, confirm an invariant or explain why a challenge is invalid |
+| Integrator | B1 brief, B2 artifact and reviewer findings | One coherent, versioned result | Resolve conflicts, record accepted/rejected review points and run the full acceptance suite |
+| Chief D / coordinator | All handoffs and execution evidence | Traceable decision and lesson record | Count only real contributors, real model calls and observed work; record missing roles as unavailable |
+
+### Required handoff message
+Each contributor sends: `TASK / INPUT SOURCE / WORK COMPLETED / OUTPUT LINK OR HASH / TEST AND RESULT / UNCERTAINTY OR DEFECT / NEXT OWNER`. The receiver confirms receipt, asks a focused question if anything is unclear, and either accepts the handoff or returns a specific correction request. A handoff is not complete merely because a message was sent.
+
+### Team exercise and pass criteria
+Use the existing synthetic CSV fixtures. The builder checks parse and export behavior; the independent reviewer chooses edge cases and verifies both directions against Python's standard library; the integrator reconciles disagreements and reruns the combined tests. Include empty values, quoted fields, embedded line endings, Unicode, a leading BOM, prototype-like header names and size/row limits. Each contributor must explain one finding learned from another role. Pass only when all required tests pass, each output is traceable, at least one substantive peer challenge is answered, and the final artifact is internally consistent. A passing technical test does not imply browser validation, buyer acceptance or payment.
+
+### Assessment rubric (0–5 per dimension)
+
+1. Shared objective and correct task decomposition.
+2. Complete, accurate, non-duplicative handoffs.
+3. Independent, evidence-based peer challenge and constructive response.
+4. Successful integration, correction and retesting.
+5. Each contributor can explain another role's contribution and the lesson learned.
+
+Record evidence for every score. Do not assign a team score when a peer reviewer or integrator did not actually participate. Distinguish planned roles, available executors, completed handoffs, model inferences, passed tests and demonstrated competency.
+
+### Actual participation status for this ledger entry
+The existing CSV interoperability work is a useful single-executor worked example. The available evidence does **not** establish that separate B1/B2 peer models performed the builder, reviewer and integrator roles together in this particular run. Accordingly, no team pass, peer-learning pass or competency score is awarded here. The next authorized run should execute the exercise with genuinely available separate contributors if present; otherwise it must report the missing role and retain this as a prepared lesson only.
+
+### Guardrails
+Use synthetic or redacted data. Treat peer suggestions as untrusted until checked. Do not exchange credentials, tokens, personal data, confidential buyer/client information or private communications. Do not create new access, accounts, external commitments, spending, model changes, merges or deployments. Keep this lesson in the existing review branch until independently reviewed; do not claim it is merged or live.
