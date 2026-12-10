@@ -6,7 +6,7 @@ on:
       - "Independent Crypto Opportunity Agents"
     types: [completed]
   schedule:
-    - cron: '19 * * * *'
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
   push:
     paths:
