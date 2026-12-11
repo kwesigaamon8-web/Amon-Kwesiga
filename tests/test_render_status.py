@@ -75,15 +75,15 @@ class PublicDashboardTests(unittest.TestCase):
             ("/studio/mini-apps.html", "Free Mini Apps"),
             ("/studio/market-lab.html", "Marketing"),
             ("/studio/share-free-software.html", "Share Free Software"),
-            ("/studio/payment.html", "Bitcoin payment instructions"),
+            ("/studio/payment.html", "agreed job payments and voluntary Bitcoin support"),
             ("/studio/bitcoin-merchant/index.html", "Bitcoin Merchant"),
             ("/studio/crypto-ledger/index.html", "Crypto Ledger"),
         )
         for route, phrase in paths:
             with self.subTest(route=route):
-                response = self.client.get(route)
-                self.assertEqual(response.status_code, 200)
-                self.assertIn(phrase, response.get_data(as_text=True))
+                with self.client.get(route) as response:
+                    self.assertEqual(response.status_code, 200)
+                    self.assertIn(phrase, response.get_data(as_text=True))
 
     def test_studio_static_javascript_css_and_modules(self):
         for route in (
@@ -96,9 +96,9 @@ class PublicDashboardTests(unittest.TestCase):
             "/studio/bitcoin-merchant/wallet_core.mjs",
         ):
             with self.subTest(route=route):
-                response = self.client.get(route)
-                self.assertEqual(response.status_code, 200)
-                self.assertGreater(len(response.data), 100)
+                with self.client.get(route) as response:
+                    self.assertEqual(response.status_code, 200)
+                    self.assertGreater(len(response.data), 100)
 
     def test_studio_path_traversal_and_shortlinks(self):
         self.assertEqual(self.client.get("/studio").status_code, 308)
@@ -109,12 +109,31 @@ class PublicDashboardTests(unittest.TestCase):
         self.assertEqual(self.client.get("/studio/nonexistent.html").status_code, 404)
 
     def test_payment_page_has_only_correct_network_routes(self):
-        r = self.client.get("/studio/payment.html")
-        s = r.get_data(as_text=True)
-        self.assertIn("bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z", s)
-        self.assertIn("bc1qtaunz7mx7k588p8v544tq7x7ezxxcfky0h2vn9", s)
-        self.assertIn("Bitcoin mainnet only", s)
-        self.assertIn("already agreed", s)
+        with self.client.get("/studio/payment.html") as response:
+            self.assertEqual(response.status_code, 200)
+            page = response.get_data(as_text=True)
+
+        for route, address in (
+            ("btc-b1", "bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z"),
+            ("btc-b2", "bc1qtaunz7mx7k588p8v544tq7x7ezxxcfky0h2vn9"),
+        ):
+            with self.subTest(route=route):
+                self.assertIn(f'id="{route}">{address}</code>', page)
+                self.assertIn(f'href="bitcoin:{address}"', page)
+
+        self.assertIn("BTC — native Bitcoin mainnet", page)
+        self.assertIn("Base mainnet only — chain ID 8453", page)
+        self.assertIn("B1/Base-USDC (conditional receive-only)", page)
+        self.assertIn("0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", page)
+        self.assertIn(
+            'id="base-usdc-b1">0x734989a439F146885C12907cd9Dd191b03d5B07e</code>', page
+        )
+
+        support = page.partition('<section id="support"')[2].partition("</section>")[0]
+        self.assertIn("No donation is required", support)
+        self.assertIn("BTC mainnet only for this optional support path", support)
+        self.assertIn("for a separately agreed paid job, <strong>not</strong> voluntary support", support)
+        self.assertIn("an individually agreed ENIGMA job only", page)
 
     def test_homepage_renders_even_when_github_is_unavailable(self):
         with patch("app.fetch_run_status", return_value={"runs": [], "error": "temporary outage"}):
