@@ -1,0 +1,35 @@
+{
+  "mode": "LOCAL_SYNTHETIC_REPLAY_OF_DOCUMENTED_BEHAVIORS",
+  "contract_sha256": "6e976db4bd8e0522b8dc42f5d63d9b42152c428a9e530945ff3fcf461b98d5aa",
+  "artifact_sha256": "baf4d540dc755b50dc5985b6c142daa944f9db681780c82644765a0063812592",
+  "permission_for": [
+    "fictional-buyer-b",
+    "fictional-fixture-only"
+  ],
+  "cases": [
+    {
+      "case": "identical_evidence_permission_active",
+      "pact_matrix_independent_named_consumer": "UNKNOWN",
+      "pact_matrix_shared_named_application": "VERIFIED",
+      "artifact_predicates_only": "ACCEPT",
+      "artifact_predicates_with_trusted_policy_fact": "ACCEPT",
+      "buyer_permission": "GRANTED",
+      "fee_or_acceptance_inferred": false
+    },
+    {
+      "case": "identical_evidence_permission_revoked",
+      "pact_matrix_independent_named_consumer": "UNKNOWN",
+      "pact_matrix_shared_named_application": "VERIFIED",
+      "artifact_predicates_only": "ACCEPT",
+      "artifact_predicates_with_trusted_policy_fact": "REJECT",
+      "buyer_permission": "REVOKED",
+      "fee_or_acceptance_inferred": false
+    }
+  ],
+  "median_microseconds_per_call": {
+    "pact_projection_shared_consumer": 0.111,
+    "fresh_two_row_replay": 1.963,
+    "artifact_predicates_plus_synthetic_policy": 3.111
+  },
+  "timing_scope": "5 repetitions x 5000 calls; in-process, no network/setup/issuer/sign-off costs"
+}

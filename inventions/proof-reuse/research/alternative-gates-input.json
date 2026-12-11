@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "source_consumer": "shared-inventory-client",
+  "buyer_consumer": "independent-buyer-inventory-client",
+  "provider": "fictional-catalogue-supplier",
+  "provider_version": "supplier-fixture-v1",
+  "contract": {
+    "columns": ["item_id", "quantity"],
+    "records": [["0007", "2"], ["0042", "0"]]
+  },
+  "artifact_csv": "item_id,quantity\n0007,2\n0042,0\n",
+  "verified_artifact_sha256": "baf4d540dc755b50dc5985b6c142daa944f9db681780c82644765a0063812592",
+  "evidence_scope": "fictional-fixture-only",
+  "buyer_id": "fictional-buyer-b",
+  "cases": [
+    {"name": "identical_evidence_permission_active", "authority": "GRANTED"},
+    {"name": "identical_evidence_permission_revoked", "authority": "REVOKED"}
+  ]
+}

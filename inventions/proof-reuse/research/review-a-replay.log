@@ -1,0 +1,3 @@
+{"case": "direct_rerun", "fixture_rows": 100, "calls_per_repeat": 2000, "repeat_seconds": [0.5243617059995813, 0.4794284529998549, 0.47229528200023196, 0.49471517199981463, 0.4786769849997654, 0.48648190400035674, 0.49437189800028136], "median_milliseconds_per_call": 0.24324}
+{"case": "cached_minimal_local_comparison", "fixture_rows": 100, "calls_per_repeat": 2000, "repeat_seconds": [0.0035172679999959655, 0.004523485000390792, 0.004182577999927162, 0.0032352930002161884, 0.0030182220007191063, 0.003747540999938792, 0.003543049000654719], "median_milliseconds_per_call": 0.00177}
+Offline synthetic comparison includes neither reviewer time, signer trust, nor policy expiry verification.
