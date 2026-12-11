@@ -10,6 +10,26 @@ ROOT=Path("crypto-agents/paid-work")
 INPUT=ROOT/"conversion-targets.json"
 OUTPUT=Path("paid-opportunity-reports/conversion-scorecard.json")
 
+
+def commercial_access(candidate, conversion_failures):
+    """Check the buyer path independently of whether we have built anything."""
+    required = {
+        "buyer_scope_verified": "ACTIVE_BUYER_AND_SCOPE_NOT_VERIFIED",
+        "auth_submission_available": "AUTHORIZED_SUBMISSION_NOT_VERIFIED",
+        "eligibility_verified": "ELIGIBILITY_NOT_VERIFIED",
+        "funding_verified": "FUNDING_NOT_VERIFIED",
+        "payout_route_verified": "PAYOUT_ROUTE_NOT_VERIFIED",
+        "submission_terms_verified": "ZERO_SPEND_SUBMISSION_TERMS_NOT_VERIFIED",
+    }
+    reasons = list(conversion_failures)
+    for field, reason in required.items():
+        if candidate.get(field) is not True and reason not in reasons:
+            reasons.append(reason)
+    if candidate.get("spend_required") is not False and "OWNER_SPENDING_PROHIBITED" not in reasons:
+        reasons.append("ZERO_ADDITIONAL_COST_NOT_VERIFIED")
+    return {"verified_for_build_review": not reasons, "reasons": reasons}
+
+
 def evaluate(x):
     fail=[]
     if x["reward_kind"]!="transferable_crypto":
@@ -24,16 +44,11 @@ def evaluate(x):
         fail.append("RECEIPT_WITHOUT_CHAIN_AND_PAYER_EVIDENCE")
     if x.get("submission_verified") and not x.get("submission_url"):
         fail.append("SUBMISSION_WITHOUT_ACCEPTANCE_ROUTE")
-    # Auth alone cannot make a task actionable: an account can submit an
-    # ineligible, unfunded, or wrong-network claim and still return HTTP 200.
-    if x.get("auth_submission_available") and not x.get("eligibility_verified",False):
-        fail.append("ELIGIBILITY_NOT_VERIFIED")
-    if x.get("auth_submission_available") and not x.get("funding_verified",False):
-        fail.append("FUNDING_NOT_VERIFIED")
-    if x.get("auth_submission_available") and not x.get("payout_route_verified",False):
-        fail.append("PAYOUT_ROUTE_NOT_VERIFIED")
-    if x.get("auth_submission_available") and not x.get("ready_deliverable",False):
-        fail.append("DELIVERABLE_NOT_READY")
+    access = commercial_access(x, fail)
+    if x.get("auth_submission_available"):
+        fail = list(access["reasons"])
+        if x.get("ready_deliverable") is not True:
+            fail.append("DELIVERABLE_NOT_READY")
     if fail:
         status="REJECT_OR_HOLD"
     elif x.get("receipt_verified"):
@@ -50,6 +65,7 @@ def evaluate(x):
         status="RESEARCH_NOT_SUBMITTABLE"
     return {"id":x["id"],"source":x.get("source_url"),"status":status,
             "reasons":fail,"owner_action":x.get("owner_action",""),
+            "commercial_access":access,
             "no_earned_revenue_inferred":True}
 
 def test():
@@ -63,11 +79,36 @@ def test():
     assert evaluate(a|{"submission_verified":True,"submission_url":"https://example.com/issue"})["status"]=="SUBMITTED_PENDING_ACCEPTANCE"
     waiting=evaluate(a|{"auth_submission_available":True})
     assert waiting["status"]=="REJECT_OR_HOLD"
-    assert set(waiting["reasons"])=={"ELIGIBILITY_NOT_VERIFIED","FUNDING_NOT_VERIFIED","PAYOUT_ROUTE_NOT_VERIFIED"}
+    assert {"ELIGIBILITY_NOT_VERIFIED", "FUNDING_NOT_VERIFIED", "PAYOUT_ROUTE_NOT_VERIFIED"} <= set(waiting["reasons"])
     ready=a|{"auth_submission_available":True,"eligibility_verified":True,
              "funding_verified":True,"payout_route_verified":True}
-    assert evaluate(ready)["status"]=="ELIGIBLE_ACTIONABLE_WITH_PERMITTED_ACCESS"
+    assert evaluate(ready)["status"]=="REJECT_OR_HOLD"
     assert "DELIVERABLE_NOT_READY" in evaluate(ready|{"ready_deliverable":False})["reasons"]
+    assert not evaluate(ready)["commercial_access"]["verified_for_build_review"]
+    before_build = ready | {
+        "ready_deliverable": False,
+        "buyer_scope_verified": True,
+        "submission_terms_verified": True,
+        "spend_required": False,
+    }
+    assert evaluate(before_build)["commercial_access"] == {
+        "verified_for_build_review": True, "reasons": []
+    }
+    assert evaluate(before_build | {"ready_deliverable": True})["status"] == (
+        "ELIGIBLE_ACTIONABLE_WITH_PERMITTED_ACCESS"
+    )
+    for field, value, reason in [
+        ("buyer_scope_verified", False, "ACTIVE_BUYER_AND_SCOPE_NOT_VERIFIED"),
+        ("auth_submission_available", False, "AUTHORIZED_SUBMISSION_NOT_VERIFIED"),
+        ("eligibility_verified", False, "ELIGIBILITY_NOT_VERIFIED"),
+        ("payout_route_verified", "true", "PAYOUT_ROUTE_NOT_VERIFIED"),
+        ("funding_verified", False, "FUNDING_NOT_VERIFIED"),
+        ("submission_terms_verified", False, "ZERO_SPEND_SUBMISSION_TERMS_NOT_VERIFIED"),
+        ("spend_required", None, "ZERO_ADDITIONAL_COST_NOT_VERIFIED"),
+        ("spend_required", True, "OWNER_SPENDING_PROHIBITED"),
+    ]:
+        access = evaluate(before_build | {field: value})["commercial_access"]
+        assert access == {"verified_for_build_review": False, "reasons": [reason]}, access
     print("CRYPTO_PAYMENT_CONVERSION_GATE_SELF_TEST_PASS")
 
 def run():
@@ -79,8 +120,10 @@ def run():
     OUTPUT.write_text(json.dumps(result,indent=2)+"\n")
     counters={k:sum(y["status"]==k for y in result)
               for k in sorted({y["status"] for y in result})}
+    buyer_access_count = sum(row["commercial_access"]["verified_for_build_review"] for row in result)
     print("ACTUAL_PAYMENT_CONVERSION_GATES",json.dumps(
         {"candidate_count":len(result),"status_counts":counters,
+         "commercial_access_verified_for_build_review":buyer_access_count,
          "verified_income_from_pipeline":False}))
     for y in result:
         print("PAYMENT_GATE",y["id"],y["status"],
