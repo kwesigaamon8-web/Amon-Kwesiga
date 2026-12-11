@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-12-05T10:07:47.476182+00:00",
+  "official_offer": "https://api.vapinetwork.ai/tasks/44308754-0637-45db-9a9c-451bc011f84f",
+  "title": "Propose next week's funded job",
+  "deadline_source": "2026-12-08T12:36:50.009Z",
+  "deadline_kampala": "2026-12-08T15:36:50.009000+03:00",
+  "entrants_displayed": 30,
+  "chain_id": 8453,
+  "block": 66374454,
+  "native_coin_contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "escrow_address": "0x903d5c06d768707795a98d98c18e6e6423e14caa",
+  "balance_atomic": 100000000,
+  "public_read_nodes": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "scope": "Third-party escrow, not an ENIGMA receipt"
+}

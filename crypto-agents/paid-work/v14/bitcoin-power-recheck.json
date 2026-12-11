@@ -1,0 +1,39 @@
+{
+  "checked_utc": "2026-12-05T10:09:25.605998+00:00",
+  "chain": [
+    [
+      "https://mempool.space/api",
+      "000000000000000000006baebce7d5752a9d5782e2019c33e85fe2fe7d4ae972",
+      978867,
+      "145088938867954.28"
+    ],
+    [
+      "https://blockstream.info/api",
+      "000000000000000000006baebce7d5752a9d5782e2019c33e85fe2fe7d4ae972",
+      978867,
+      "145088938867954.28"
+    ]
+  ],
+  "hardware": {
+    "model": "S21 Pro as published, hypothetical only",
+    "hash_th_s": 234,
+    "watts": 3510
+  },
+  "quote_source": "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+  "spot_usd": "44724.70000",
+  "subsidy_btc_per_block": "3.125",
+  "subsidy_btc_day": "0.00010138774313760265829827783831895050",
+  "kwh_day": "84.240",
+  "gross_subsidy_usd_day": "4.5345363955063376115929868354635654",
+  "electricity_only_break_even_usd_kwh": "0.053828779623769439833724914950897025",
+  "exclusions": [
+    "transaction fees",
+    "pool fees",
+    "downtime",
+    "equipment",
+    "cooling",
+    "connectivity",
+    "tax"
+  ],
+  "operated_mining_hardware": false
+}

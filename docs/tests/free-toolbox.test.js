@@ -47,6 +47,11 @@ test("CSV handles quoted comma, quote and multiline",()=>{
   ["a","b"],["x,y",'say "yes"'],["hello\nworld","ok"]
  ]);
 });
+test("JSON to CSV keeps a final record with a single empty field",()=>{
+ const records=[{route:"Open"},{route:""}];
+ const exported=tools.run("json-to-csv",JSON.stringify(records));
+ assert.deepEqual(JSON.parse(tools.run("csv-to-json",exported)),records);
+});
 test("CSV unmatched quote refuses malformed content",()=>{
  assert.throws(()=>tools.csvToJSON('a,b\n"broken,1'),/Unclosed/);
 });

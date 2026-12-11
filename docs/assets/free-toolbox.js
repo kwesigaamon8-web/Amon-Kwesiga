@@ -53,7 +53,13 @@
     const guarded=/^[\s]*[=+\-@\t\r]/.test(raw) ? "'" + raw : raw;
     return /[",\r\n]/.test(guarded) ? '"' + guarded.replace(/"/g,'""') + '"' : guarded;
   }
-  function csvWrite(rows) { return rows.map(r=>r.map(safeCsv).join(",")).join("\r\n"); }
+  function csvWrite(rows) {
+    return rows.map(row=>{
+      const fields = row.map(safeCsv);
+      // A bare empty record is indistinguishable from a trailing line break.
+      return fields.length === 1 && fields[0] === "" ? '""' : fields.join(",");
+    }).join("\r\n");
+  }
   function csvToJSON(s) {
     const rows=parseCSV(s); if (!rows.length) return "[]";
     const headings=rows[0];
