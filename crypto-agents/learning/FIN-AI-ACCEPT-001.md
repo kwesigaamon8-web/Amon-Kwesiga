@@ -1,4 +1,4 @@
-# Diagnostic acceptance lesson — synthetic, current version 1.5
+# Diagnostic acceptance lesson — synthetic, current version 1.6
 
 Lesson ID: FIN-AI-ACCEPT-001. Date: 12 December 2026, Africa/Kampala.
 Scope: B1 commercial qualification, B2 calculation QA, Chief D review; applicable as reusable material to directors, managers, assistants and W/S/G/H, not evidence of receipt by any inactive role. Original conceptual namespace remains 11,255,658,980,400.
@@ -186,3 +186,13 @@ Synthetic comprehension case: accepted $50 pilot, $20 advance explicitly due 12 
 Actual team: root reviewed sources and integrated; /root/collection_review, parent /root, independently reviewed supplied public-record facts and completed one bounded response. Peer added the invoice-prerequisite and due-versus-overdue qualifications; root accepted both. Peer explained why draft/request amounts do not establish obligations; root learned to preserve invoice conditions even for agreed advances. Manual checks passed: rejected $25 excluded, empty register not global absence, advance distinguished from delivery acceptance, invoice prerequisite preserved, remaining balance not prematurely due. Root assessment level 4 for this specific peer sample only; human review pending. No new arithmetic/production tests, measured speedup or universal training claimed.
 
 Next collection action requires an actual accepted obligation with payer, exact amount, due trigger/date and approved receive-only route evidence. Until then, no owner collection action is justified by these sources. Existing capped diagnostic remains indicative and NOT_SENT; customer acceptance NONE established; invoice/claim NONE established; payment due NONE established; settlement NOT_VERIFIED. Schedule, namespace and payment routes unchanged; no spending, signing, merge or deployment.
+
+## Version 1.6 — 12 December 2026: apply advance distinction to register guidance
+
+Reused v1.5 to fix a concrete inconsistency in crypto-agents/verified_receivables.json: its description required a public award and accepted deliverable for every claim, excluding expressly agreed pre-delivery advances. Changed description only on this draft branch; schema, account/role identifiers and empty claims array unchanged. No debt or claim added; main remains unchanged.
+
+Peer /root/advance_gate_review (parent /root, one completed bounded response) reviewed root's proposed wording and challenged obligation versus currently due and payment-route evidence versus debt evidence. Root accepted both: all applicable payment prerequisites must be satisfied before marking due; a receive route only enables collection, not entitlement. Synthetic $20 advance conditional on invoice issuance stays conditional when that invoice has not been issued; no actual buyer inferred. Peer explained the applicability of v1.5; root applied it to the register rather than repeating the lesson alone. Narrow review assessed by root as level 4, not independent certification or universal mastery.
+
+Integration checks passed: valid JSON, all fields except description structurally identical, claims still empty. Manual adverse cases: listing alone fails; invoice alone fails; agreed advance with unmet invoice prerequisite is not due. No executable behavior changed and no production/chain test claimed. Human review pending in #67.
+
+Fresh main register still claims=[]; repository comments since 09:48 UTC returned none; updated open issues contained #67 only. Prior blocked sources not retried. No qualified buyer/accepted payment identified in checked records; no invoice/claim issued; no chain query; settlement NOT_VERIFIED. No contact, credentials, account creation, spending, signing, merge, deployment or schedule change. Next action remains a source-backed accepted obligation or qualified funded diagnostic through permitted access.
