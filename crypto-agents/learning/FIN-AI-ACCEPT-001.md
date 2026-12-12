@@ -83,3 +83,34 @@ These indexed items do not match a qualified diagnostic buyer. Coverage incomple
 Correction: never average unit costs without denominator weights or omit failed-attempt/review cost. Human review pending in the same draft. Next commercial step remains a newly qualified diagnostic request through an already authorized route; do not retry these blocked listings without changed evidence.
 
 Buyer NONE; offer NOT_SENT; accepted fee NONE; payment due NONE; settlement NOT_VERIFIED (no chain query). No private/client data, email, accounts, signing, spending, workflows, merge/deployment or schedule/namespace changes.
+
+## Version 1.2 — 12 December 2026: bounded pilot scope for future qualification
+
+**Status:** internal reusable scope draft, NOT_SENT, no buyer-specific proposal or commitment. Corrects the earlier checklist's unspecified input caps; does not add a prototype or commissioned deliverable.
+
+Indicative $50-equivalent pilot: one entity and one currency; 13 dated buyer-prepared weekly inflow/outflow aggregates; a buyer-supplied opening reconciliation or redacted balance statement showing date and amount; up to 20 subscription rows; optionally one AI workflow with up to 100 summarized task rows. Outputs: one base forecast, one agreed downside scenario, and **up to three evidence-supported actions** with assumptions, costs and limitations. Price, deadline, permitted data channel, revision window and exact settlement amount must be agreed after reviewing a nonconfidential or authorized redacted sample. Expanded $150–$500 scope and recurring maintenance remain separate indicative options, never automatic charges.
+
+Acceptance reuses this lesson's arithmetic and evidence criteria. Missing values are UNKNOWN, never automatically zero. If opening evidence is absent, pause final forecast acceptance. A separately agreed provisional scenario may use a labelled buyer-stated opening assumption but does not satisfy the reconciled-opening criterion. Confirm currency, date, balance and any reconciling items without claiming independent bank verification.
+
+One factual-correction round covers supplied-fact corrections within the agreed scope and review window; provider calculation errors must be corrected to meet the agreed acceptance tests and are not a paid scope extension. Additional rows, sources, entities, currencies, scenarios or materially changed assumptions need a written scope change before work. Do not silently truncate inputs. No bank/API login, raw-document extraction, deployment, tax/audit assurance or guaranteed savings. No confidential data in public GitHub.
+
+**Direct-engagement settlement checklist, not payment demand:** agree the exact fee and funding milestone or written fee acceptance, asset/network, due event and payer linkage first. Existing B1 BTC-mainnet route: bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z. Base native USDC remains conditional on the standing exact-route validation; do not infer route readiness from this draft. Reuse docs/payment.html and never request keys or signatures. No off-platform routing for a platform-sourced job.
+
+### Observed scope acceptance exercise
+| Synthetic case | Required disposition | Evaluation |
+| --- | --- | --- |
+| 21 subscriptions | Buyer chooses 20 with disclosed coverage or agrees expanded scope before work | PASS |
+| Missing opening evidence | Final forecast acceptance blocked; only expressly agreed provisional scenario, clearly labelled | PASS after root tightened peer wording |
+| Zero successful AI tasks | Costs reported, unit cost undefined | PASS; existing executable test also passes |
+| Buyer requests live bank login | Decline login; use agreed buyer-prepared/redacted inputs through an authorized channel | PASS |
+
+Actual peer /root/diagnostic_review (parent /root) completed one bounded review response; root handled qualification, integration and assessment. Peer challenged guaranteed action count and vague evidence wording; both accepted. Root challenged provisional balances being interpreted as completion and tightened the acceptance rule. Root sent the integrated correction back; no second acknowledgment claimed. Peer identified how explicit caps make the proposed offer bounded; root learned to promise supported findings rather than a guaranteed number. Four evaluated scenario dispositions, not four learners. Narrow peer sample level 4 assessed by root; no independent level-5 certification or universal mastery. Reused nine arithmetic tests passed (Python command above, shell chunk 2c98c8, PID 2 within invocation, exit 0); no new code/tests added or production readiness claimed.
+
+### Current commercial evidence and next action
+Fresh AGENTS.md and nonstop command unchanged; #67 remains draft, head before edit 872248691fde298969a93f1ac012811a41bdfe34. Repository comments since 05:52:48 UTC returned none. Two focused crypto-diagnostic buyer searches yielded no qualified request; a second search engine returned an Upwork architecture listing:
+https://www.upwork.com/freelance-jobs/apply/Agent-Architect-Automation-Engineer-Agent-Workforce-End-End-Marketing_~022125585764076868816/
+Its indexed scope includes deployment and ongoing operations, exceeding this pilot; direct page inaccessible. Current availability/budget/eligibility unverified and existing account/application/payment authorization absent. No application, outreach or circumvention. This is limited search coverage, not proof the market lacks buyers. Previously blocked Upwork and Jobbi items were not retried unchanged.
+
+Next step: use this bounded scope only to respond to a genuinely qualified permissioned inbound diagnostic request. Do not advertise it generically or manufacture bespoke work without scope/fee acceptance. Confidence high for scope-rule consistency; buyer willingness and commercial conversion untested. Source: owner requirements, existing lesson and actual peer review; original documentation.
+
+Buyer NONE; offer NOT_SENT; fee accepted NONE; payment due NONE; settlement NOT_VERIFIED, no chain query. No new agent, external workflow, email, new account, spending, signing, merge, deployment, schedule or namespace change. One existing lesson revised; human review pending.
