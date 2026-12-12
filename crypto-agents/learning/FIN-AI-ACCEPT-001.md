@@ -114,3 +114,32 @@ Its indexed scope includes deployment and ongoing operations, exceeding this pil
 Next step: use this bounded scope only to respond to a genuinely qualified permissioned inbound diagnostic request. Do not advertise it generically or manufacture bespoke work without scope/fee acceptance. Confidence high for scope-rule consistency; buyer willingness and commercial conversion untested. Source: owner requirements, existing lesson and actual peer review; original documentation.
 
 Buyer NONE; offer NOT_SENT; fee accepted NONE; payment due NONE; settlement NOT_VERIFIED, no chain query. No new agent, external workflow, email, new account, spending, signing, merge, deployment, schedule or namespace change. One existing lesson revised; human review pending.
+
+## Version 1.3 — 12 December 2026: separate technical need from purchasing intent
+
+Bounded public GitHub screening only; no proposal or bespoke production. This run's repository comment check since 06:53:09 UTC returned no entries; the updated open-issue inventory contained draft #67, not a new buyer request. These checks do not cover every inbound channel.
+
+Correction: broad keyword search included internal revenue boards and irrelevant uses of “bounty.” Restricting search to title/body reduced comment noise but did not establish buyers. Ten returned issue bodies were screened (first five per query); result counts are not demand or revenue. Queries: `is:issue is:open "AI cost" in:title,body` and `is:issue is:open "cash flow" "bounty" in:title,body`.
+
+| Source ID (github.com) | Screening disposition |
+| --- | --- |
+| johnhain-msft/mfg_msft_ai_sdlc#38 | Workflow failure report; paid diagnostic request not evidenced |
+| Kong/developer.konghq.com#7980 | Concrete cost-attribution documentation need; fee, purchasing authority, paid contribution permission and approved settlement UNKNOWN |
+| ohong/easy-reviews#7 | Concrete cost/quality need; full body also requests app telemetry, limits and routing beyond this diagnostic; commercial gates UNKNOWN |
+| ElliotDrel/duma#13 | Cost-display feature request; paid diagnostic request not evidenced |
+| smilne1975/ai-brain-ui#12 | Cost-ledger backlog idea; paid diagnostic request not evidenced |
+| bobhay75/Watch-Dawg-AI#44 | Reward-discovery pipeline; paid diagnostic request not evidenced |
+| razorpay/go-financial#49 | Numeric-library bug report; paid diagnostic request not evidenced |
+| jastrzebskij-sudo/EDna#1 | Game-credit accounting bug; paid diagnostic request not evidenced |
+| Teshpatelproductboard/Test#9 | Financial-data epic; paid diagnostic request not evidenced |
+| PunkFinance/punk.protocol#4 | Advertised Solana integration and PUNK reward outside this diagnostic and approved rails |
+
+Sources are original issue bodies returned by GitHub search, not verified contracts; comments, private arrangements and linked sources were not comprehensively reviewed. Full bodies of Kong #7980 and easy-reviews #7 were separately inspected from the retrieved results. No statement that budgets cannot exist elsewhere.
+
+Actual contributors this bounded review: /root (screening/integration) and newly invoked /root/qualification_review (parent /root, one completed review response). The previously recorded diagnostic_review peer was not present in the live roster and was not counted or invoked. Peer challenged “not paid requests” as stronger than snippet evidence. Root accepted and changed dispositions to “not evidenced,” preserving UNKNOWN commercial fields. Peer explained that acceptance tests establish problem shape, not buyer intent; root applied that distinction to all ten records. No external authority or credentials shared.
+
+Manual acceptance review: relevant need without fee stays unqualified; irrelevant internal task stays outside qualified set without asserting no budget; explicit incompatible scope/token is excluded only for that advertised engagement. All three dispositions meet the screen's evidence rules. Root assessment of peer's narrow review: level 4; no independent certification, code test, universal mastery or measured speedup. Existing arithmetic code unchanged and not rerun.
+
+FIN-AI-ACCEPT-001 v1.3; classification fact: observed content; commercial hypotheses UNKNOWN; confidence limited to retrieved bodies. Human review pending. Next step remains an explicit paid diagnostic request through an authorized channel, then a buyer-specific offer using v1.2 caps. No generic advertising or speculative build.
+
+Buyer qualified NONE; offer NOT_SENT; fee acceptance NONE; payment due NONE; settlement NOT_VERIFIED (no chain query). No email, account creation, spending, signing, deployment, merge, workflow trigger or schedule change.
