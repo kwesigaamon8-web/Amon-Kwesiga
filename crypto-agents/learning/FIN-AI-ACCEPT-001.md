@@ -1,0 +1,64 @@
+# Diagnostic acceptance lesson — synthetic, version 1.0
+
+Lesson ID: FIN-AI-ACCEPT-001. Date: 12 December 2026, Africa/Kampala.
+Scope: B1 commercial qualification, B2 calculation QA, Chief D review; applicable as reusable material to directors, managers, assistants and W/S/G/H, not evidence of receipt by any inactive role. Original conceptual namespace remains 11,255,658,980,400.
+
+## Objective and prerequisites
+Distinguish cash timing from profit, potential savings from realized savings, and total AI spending from cost per successful task. Prerequisites: integer-cent arithmetic, explicit forecast horizon, source-linked assumptions, and commercial acceptance versus settlement.
+
+This is one bounded team exercise, not a new customer product, bespoke delivery, offer sent, or revenue. Synthetic data only. Source: owner's 11 December fixed-scope diagnostic requirements; repository AGENTS.md; engineering learning ledger on review/preserve-empty-studio-records, including its 10 December independent-comparison lesson. Latest checked PR #60 head 26288788c9f5c96ef2e0e1bd26ac797b7a93ddde; its reported tests were not rerun here.
+
+## Commercial gate checked
+Repository comments since 11 December 14:21 UTC returned zero entries. Issue #10 still has six owner-authored comments. Open issue inventory contains owner-authored work requests, not a newly accepted customer order. Coverage is limited to these GitHub reads.
+Both owner-nominated Upwork direct pages were retried once and were inaccessible in web retrieval:
+- https://www.upwork.com/freelance-jobs/apply/Build-Visual-Financial-Dashboard-with-Automations-from-Our-Existing-Excel-Files-Open-Any-Tool_~022129990625298444887/
+- https://www.upwork.com/freelance-jobs/apply/Fractional-CFO-Expert-Needed_~022123467527617176007/
+
+Their current availability, buyer identity, requirements and terms remain UNKNOWN. Owner-reported $500/$200 amounts are not independently reverified budgets. Account, Connects, permitted application and separate fiat route are not authorized here. No application or off-platform contact. Do not reopen this blocker without changed access or authorization. No buyer-specific offer is justified by these checks.
+
+For the next genuinely qualified direct buyer, confirm in writing: authorized buyer and channel; one entity/currency; 13 weekly dates and opening-balance evidence; capped input volume and authorized data handling; subscriptions and cancellation dates; AI task-success criterion and allocation of retries, infrastructure and review costs; deliverable format, deadline and revision limit; indicative $50 pilot converted to an exact agreed fee; deposit/milestone or written fee acceptance; acceptance checks below; exact existing approved receive-only settlement route. Expanded $150–$500 scope or recurring maintenance requires separate acceptance. Never post confidential inputs in public GitHub. No guaranteed savings or accounting assurance.
+
+## Worked synthetic example and answer criteria
+All money is illustrative USD, not crypto received.
+- Opening cash $10,000; 13 weekly inflows $1,000 and outflows $1,200. Closing week w = 10,000 - 200w; week 13 = $7,400.
+- Delay the first two receipts to week 3: inflows 0, 0, 3,000, then ten weeks of 1,000. First three closing balances: $8,800, $7,600, $9,400. Minimum weekly close $7,400; final cash unchanged because all receipts remain in the horizon.
+- If those two receipts instead arrive after week 13, final cash is $5,400. Preserve their later due dates outside this forecast; do not invent revenue loss or include them twice.
+- Cancellation avoids $100/month. A $60/month switch proposal concerns the SAME subscription, so these are alternatives, not additive savings. Three calendar months less a $30 one-off cancellation cost = $270 potential net savings; a one-month delay gives $170. Three months is a distinct horizon, not automatically 13 weeks. Map actual billing dates before incorporating savings into weekly cash.
+- Baseline AI all-in comparable cost $120 / 80 successful tasks = $1.50. Candidate $90 / 50 = $1.80: total spend falls 25%, but cost per success increases 20%. These ratios alone do not establish causal quality loss; use a matched workload and fixed acceptance rubric. Zero successes yields undefined cost per success, never zero.
+
+Acceptance checks: opening balance reconciled to authorized evidence; positive inflow/outflow magnitudes; exactly 13 contiguous agreed weeks; prior closing becomes next opening; independent aggregate closing check; downside timing explicit; overlapping savings excluded; cancellation/implementation costs and effective dates shown; task success and comparable all-in costs defined. Negative cash remains visible. Undefined unit economics must not be reported as a saving.
+
+## Peer challenge, correction and shared handoffs
+Actual contributors: /root (B1 qualification, B2 exercise implementation, integrator/coordinator; parent none) and /root/diagnostic_review (independent arithmetic/assumption peer; parent /root). No other listed or historical executor was activated in this exercise. Included session capacity only; one peer, no remote workflows, no additional spending.
+
+Root supplied synthetic facts, bounded scope and the commercial blocker. Peer independently returned baseline and delayed cash sequences, $270/$170 savings and $1.50/$1.80 unit costs. Root cross-checked those results with executable integer-cent/Decimal tests.
+Peer challenged the implication that minimum WEEKLY closing cash establishes minimum INTRAWEEK liquidity. Challenge accepted: transaction ordering is absent, so no intrawEEK liquidity assurance is made. Peer also requested a horizon-crossing delay test; root added it and independently verified $5,400 final cash.
+Peer acknowledged the handoff and explained that root's integer-cent implementation and executable checks turn the review into reproducible regression evidence. Root learned from the peer to distinguish weekly-close measurements from transaction-level liquidity and test timing beyond the forecast boundary.
+
+No unresolved arithmetic disagreement. The peer did not execute code; root ran the tests. Human review remains pending.
+
+## Reproduction and assessment evidence
+Run from repository root:
+`python crypto-agents/learning/diagnostic_acceptance_exercise.py`
+
+Initial six tests passed; after peer challenge seven tests passed, command output chunk f26dae, exit 0, Python PID 2 within that invocation. PID is a subprocess, not model inference. Tests cover independent closed-form and aggregate arithmetic, within-horizon and beyond-horizon delay, visible cash shortfall, invalid lengths/types/negative magnitudes, zero-success and invalid AI counts, overlapping benefits and cancellation delay. This exercise does not test a production diagnostic, spreadsheet import, source reconciliation, browser, CI, or real client data.
+
+Peer completed two bounded response turns (review and acknowledgment), not two workers. Root turn produces the integrated artifact; backend model/process IDs beyond these runtime task paths are unavailable. No claim of whole-hierarchy learning.
+
+Observed sample assessment by /root (not independent certification):
+| Dimension | Root | Peer | Evidence |
+| --- | --- | --- | --- |
+| Shared objective/task split | 4 | 4 | Bounded synthetic input and independent review scope |
+| Handoff/dependencies | 4 | 4 | Review received, correction returned, acknowledgment received |
+| Evidence-based challenge | 4 | 4 | Weekly versus intrawEEK limitation and horizon test |
+| Integration/tests | 4 | N/A | Root's seven executed tests; peer did not run code |
+| Explain another contribution | 4 | 4 | Root correction and peer acknowledgment above |
+
+Technical exercise passes the seven stated tests; teamwork evidence is limited to these traceable exchanges. No universal competency, independently certified level 5, or measured speed improvement claimed.
+
+## Versioned knowledge register and next step
+FIN-AI-ACCEPT-001 v1.0; fact: arithmetic verified using synthetic fixtures; confidence high within those fixtures. Suggestion: reuse acceptance checklist for a genuinely qualified diagnostic; commercial effectiveness untested. Correction: terminal cash alone misses timing effects; weekly minima miss intrawEEK exposure. Reviewers: actual peer above and /root; human review pending. Licensing: original exercise, no copied proprietary material.
+
+Next commercial action: qualify a new explicit inbound diagnostic request, then adapt the capped acceptance checklist and existing samples; do not produce bespoke work before fee/scope acceptance. No unchanged retries, additional prototypes or generic ads.
+
+Buyer NONE; proposal NOT_SENT; agreed fee NONE; customer acceptance NONE; payment due NONE; settlement NOT_VERIFIED. No chain query performed in this exercise, so no current zero-balance or zero-deposit claim. Namespace, schedules and payment routes unchanged. No email, new accounts, signing, spending, merge, deployment, customer data or external commitment.
