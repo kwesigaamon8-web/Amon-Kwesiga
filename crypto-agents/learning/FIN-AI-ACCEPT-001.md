@@ -1,4 +1,4 @@
-# Diagnostic acceptance lesson — synthetic, version 1.0
+# Diagnostic acceptance lesson — synthetic, current version 1.4
 
 Lesson ID: FIN-AI-ACCEPT-001. Date: 12 December 2026, Africa/Kampala.
 Scope: B1 commercial qualification, B2 calculation QA, Chief D review; applicable as reusable material to directors, managers, assistants and W/S/G/H, not evidence of receipt by any inactive role. Original conceptual namespace remains 11,255,658,980,400.
@@ -88,6 +88,8 @@ Buyer NONE; offer NOT_SENT; accepted fee NONE; payment due NONE; settlement NOT_
 
 **Status:** internal reusable scope draft, NOT_SENT, no buyer-specific proposal or commitment. Corrects the earlier checklist's unspecified input caps; does not add a prototype or commissioned deliverable.
 
+Buyer-facing disclosure to retain when adapting this draft: “This diagnostic uses AI-assisted analysis; calculations and evidence will be checked before delivery. It is not an audit or assurance engagement.” This does not authorize sending the draft or uploading client data to any AI service; data use and permitted processing must be agreed first.
+
 Indicative $50-equivalent pilot: one entity and one currency; 13 dated buyer-prepared weekly inflow/outflow aggregates; a buyer-supplied opening reconciliation or redacted balance statement showing date and amount; up to 20 subscription rows; optionally one AI workflow with up to 100 summarized task rows. Outputs: one base forecast, one agreed downside scenario, and **up to three evidence-supported actions** with assumptions, costs and limitations. Price, deadline, permitted data channel, revision window and exact settlement amount must be agreed after reviewing a nonconfidential or authorized redacted sample. Expanded $150–$500 scope and recurring maintenance remain separate indicative options, never automatic charges.
 
 Acceptance reuses this lesson's arithmetic and evidence criteria. Missing values are UNKNOWN, never automatically zero. If opening evidence is absent, pause final forecast acceptance. A separately agreed provisional scenario may use a labelled buyer-stated opening assumption but does not satisfy the reconciled-opening criterion. Confirm currency, date, balance and any reconciling items without claiming independent bank verification.
@@ -143,3 +145,23 @@ Manual acceptance review: relevant need without fee stays unqualified; irrelevan
 FIN-AI-ACCEPT-001 v1.3; classification fact: observed content; commercial hypotheses UNKNOWN; confidence limited to retrieved bodies. Human review pending. Next step remains an explicit paid diagnostic request through an authorized channel, then a buyer-specific offer using v1.2 caps. No generic advertising or speculative build.
 
 Buyer qualified NONE; offer NOT_SENT; fee acceptance NONE; payment due NONE; settlement NOT_VERIFIED (no chain query). No email, account creation, spending, signing, deployment, merge, workflow trigger or schedule change.
+
+## Version 1.4 — 12 December 2026: disclosure and source limitations
+
+Corrected the reusable scope's missing explicit AI-assistance disclosure, required by the standing sales order. Its addition does not authorize client-data processing; that permission remains separate. Updated the document heading to identify the current version; historical assessments remain dated. No new prototype or arithmetic code change.
+
+Fresh repository comments since 07:53:09 UTC returned none; updated open inventory contained existing draft #67 only. Latest checked draft head before edit: 9edd7f5fa05fa8384da206cf3d25d771bceb8ca3. No newly qualified buyer or accepted fee established.
+
+Finite indexed-only review at https://jobbi.org/gigs/boards/opentask:
+- cmv0axkkz002006o03j3ig1x2: security review requires registration and live probes; excluded under owner restrictions.
+- cmuyhedo7000406mtewl2qn8d: marketplace review requires registration; excluded.
+- cmmb1pfk7000iju041ts0528g: Solana automation outside the fixed diagnostic; payout network UNKNOWN, not inferred from the task subject.
+Original pages at https://opentask.ai/tasks/{ID} were inaccessible. These three rows were not in this lesson's previous review table. Coverage remains incomplete; no escrow, deadline, eligibility or submission access verified. Unchanged rejected items were not pursued. No contact or work submitted.
+
+Read-only BTC transaction-history retrieval for both owner-approved addresses via mempool.space failed. Settlement remains NOT_VERIFIED, not zero. No receipt, invoice linkage or customer acceptance established.
+
+Actual team: root coordinated and integrated; /root/evidence_review (parent /root) completed one bounded independent review response within existing session allowance. Peer confirmed four dispositions: registration/probes excluded, registration excluded, out-of-scope Solana task with unknown payout, and failed receipt retrieval means unknown. Root supplied and retained the correction that a task's chain is not necessarily its payment chain. Peer explained this distinction back correctly; root checked it against the retrieved index and missing original-source evidence. Root assessment: level 4 for this narrow evidence-classification sample only, not general competency or independent certification. No arithmetic test rerun, CI or production test claimed.
+
+Manual integration checks: disclosure present; processing permission not presumed; three source IDs distinct from the prior table; no payout-chain inference; failed retrieval not recorded as zero. All five checks passed. Lesson reused, no new module; no demonstrated speed gain claimed. Human review pending. Confidence high in restriction application, limited in indexed commercial details.
+
+Next step remains a qualified paid diagnostic request on an authorized channel; use the capped scope and existing samples only after actual scope/fee agreement. Offer NOT_SENT; payment due NONE; settlement NOT_VERIFIED. No email, new accounts, signing, spending, merge, deployment or schedule/namespace changes.
