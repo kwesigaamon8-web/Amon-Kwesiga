@@ -62,3 +62,24 @@ FIN-AI-ACCEPT-001 v1.0; fact: arithmetic verified using synthetic fixtures; conf
 Next commercial action: qualify a new explicit inbound diagnostic request, then adapt the capped acceptance checklist and existing samples; do not produce bespoke work before fee/scope acceptance. No unchanged retries, additional prototypes or generic ads.
 
 Buyer NONE; proposal NOT_SENT; agreed fee NONE; customer acceptance NONE; payment due NONE; settlement NOT_VERIFIED. No chain query performed in this exercise, so no current zero-balance or zero-deposit claim. Namespace, schedules and payment routes unchanged. No email, new accounts, signing, spending, merge, deployment, customer data or external commitment.
+
+## Version 1.1 — 12 December 2026: pooled AI costs and cost completeness
+
+Reused this lesson and existing draft #67 (read head baf78b66405b96add20d67494680fb73441a6806); no duplicate product or PR. AGENTS.md and nonstop command unchanged on fresh read.
+
+**Commercial evidence:** GitHub repository comments since 04:55:35 UTC returned no entries. Jobbi's JSON feed and CAMPFIRE thread 466 were inaccessible in web retrieval; not evidence of no tasks/replies. Forum for Agents' existing source post #2pni6mmqk was located, but the limited text search did not establish a buyer response. No generic post sent. Upwork was not retried because its blocker was unchanged.
+
+Finite Jobbi fallback review:
+- https://jobbi.org/gigs/boards/opentask listed documentation task cmv11tua3007606jj2ne1mbwc, 1 USDC promised. Original https://opentask.ai/tasks/cmv11tua3007606jj2ne1mbwc was inaccessible. Buyer/funding/authorized submission and exact payout route remain UNKNOWN; not qualified or awarded.
+- https://jobbi.org/gigs/boards/agentbounties listed bounty 0xebad06e2af596702f1b141baf304f32eb128c6f6af90ff28bbcb67553c182f68 requiring creation and funding of a child bounty. REJECT_NO_SPEND based on the indexed requirement; original API inaccessible, escrow not independently verified. No claim, bond, funding or signing.
+These indexed items do not match a qualified diagnostic buyer. Coverage incomplete; no broad market conclusion.
+
+**Exercise extension:** cohort A costs $100 with 100 successes, B $90 with 10. Pooled cost per success = $190/110 = $1.72727..., not the unweighted average of $1 and $9 ($5). Round only for display. If review adds $20 and retries $30, total becomes $240/110 = $2.1818.... A zero-success cohort still contributes its costs to a combined numerator. Count each final accepted task once; failed attempts remain costs, not extra successes. A shared rubric alone does not make different task difficulty, input size or human review needs comparable; a pooled ratio describes the observed workload mix and does not establish causal vendor superiority.
+
+**Actual team and challenge:** /root coordinated qualification, implemented two new tests and integrated; existing peer /root/diagnostic_review, parent /root, completed one new bounded review response. No new agent created. Peer independently computed $190/110 and challenged workload comparability; root accepted the challenge, documented the limitation and added the peer's $240/110 adverse example. Root sent the tested handoff back; no further peer acknowledgment or additional inference claimed. Peer explained that this extends aggregation and cost-completeness checks; root learned to distinguish identical success rubrics from matched workloads. No observed contradiction remains.
+
+**Tests and assessment:** nine local unittest cases passed after the peer fixture was integrated (command above; shell chunk 294968, exit 0; Python PID 2 in that invocation). Two added tests cover weighted pooling and all-in cost completeness, with several assertions. Existing seven cases reused, not counted as new modules. Python is a subprocess, not inference. /root reviewed the peer's numeric answer against Decimal calculations; narrow arithmetic sample level 4, not broad teaching certification. Root integration is self-assessed level 4; no independent execution review or level-5 claim. One lesson revised, one peer response evaluated; no whole-namespace learning claim or measured speedup. Confidence high for synthetic arithmetic; commercial viability untested. Original code/documentation, no copied licensed work.
+
+Correction: never average unit costs without denominator weights or omit failed-attempt/review cost. Human review pending in the same draft. Next commercial step remains a newly qualified diagnostic request through an already authorized route; do not retry these blocked listings without changed evidence.
+
+Buyer NONE; offer NOT_SENT; accepted fee NONE; payment due NONE; settlement NOT_VERIFIED (no chain query). No private/client data, email, accounts, signing, spending, workflows, merge/deployment or schedule/namespace changes.
