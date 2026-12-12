@@ -76,6 +76,22 @@ class DiagnosticExercise(unittest.TestCase):
         # Cancellation effective a month later reduces the horizon benefit.
         self.assertEqual(chosen_monthly*2-3000,17000)
 
+    def test_pooled_cost_uses_success_weights(self):
+        # Same task rubric; do not average ratios with unequal denominators.
+        pooled = cost_per_success(10000+9000,100+10)
+        self.assertEqual(pooled, Decimal(190)/110)
+        unweighted = (cost_per_success(10000,100)+cost_per_success(9000,10))/2
+        self.assertEqual(unweighted, Decimal('5'))
+        self.assertNotEqual(pooled, unweighted)
+        self.assertEqual(cost_per_success(10000+9000+2000+3000,110),Decimal(240)/110)
+
+    def test_failed_attempt_and_review_costs_remain_in_numerator(self):
+        # 100 final accepted tasks; retries are not additional successes.
+        api_cents, retry_cents, review_cents = 10000,2000,3000
+        self.assertEqual(cost_per_success(api_cents+retry_cents+review_cents,100),Decimal('1.50'))
+        # A zero-success cohort still contributes costs to pooled economics.
+        self.assertEqual(cost_per_success(10000+2000,100+0),Decimal('1.20'))
+
 
 if __name__ == '__main__':
     print(f'SYNTHETIC_EXERCISE subprocess_pid={os.getpid()}; not model inference')
