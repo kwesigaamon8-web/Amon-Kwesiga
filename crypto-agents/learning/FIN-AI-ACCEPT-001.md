@@ -1,4 +1,4 @@
-# Diagnostic acceptance lesson — synthetic, current version 1.4
+# Diagnostic acceptance lesson — synthetic, current version 1.5
 
 Lesson ID: FIN-AI-ACCEPT-001. Date: 12 December 2026, Africa/Kampala.
 Scope: B1 commercial qualification, B2 calculation QA, Chief D review; applicable as reusable material to directors, managers, assistants and W/S/G/H, not evidence of receipt by any inactive role. Original conceptual namespace remains 11,255,658,980,400.
@@ -165,3 +165,24 @@ Actual team: root coordinated and integrated; /root/evidence_review (parent /roo
 Manual integration checks: disclosure present; processing permission not presumed; three source IDs distinct from the prior table; no payout-chain inference; failed retrieval not recorded as zero. All five checks passed. Lesson reused, no new module; no demonstrated speed gain claimed. Human review pending. Confidence high in restriction application, limited in indexed commercial details.
 
 Next step remains a qualified paid diagnostic request on an authorized channel; use the capped scope and existing samples only after actual scope/fee agreement. Offer NOT_SENT; payment due NONE; settlement NOT_VERIFIED. No email, new accounts, signing, spending, merge, deployment or schedule/namespace changes.
+
+## Version 1.5 — 12 December 2026: collection-first evidence review
+
+Applied the owner's new payment-collection priority to existing ENIGMA records before discovery. Fresh sources on main:
+- crypto-agents/verified_receivables.json, blob 0a10e8410c52991ea0f0ccde0eeedb0c182971d7: claims empty.
+- crypto-agents/paid-work/conversion-targets.json: 13 entries, no submission_verified, accepted or receipt_verified value true.
+- battle-community-paid-submission-status.json, blob 9d1cd6dfe4382e7e60f3056c24781e0d5b6d153e: $25 requested, dry run rejected, submission ID null, no award or TXID. This is not $25 owed.
+- crypto-agents/paid-work/auren-risk-threshold-bounty-submission.md: explicitly NOT_SUBMITTED after 403, not a receivable.
+- Existing first-deposit decision record distinguishes drafts from awards. New repository comments since 08:53:09 UTC returned none.
+
+Result: no collectible receivable established in these records; no actual payer, amount due, due date or invoice/claim can be established. This is not an exhaustive assertion about all external debts. Existing professional-client matters remain excluded. No collection demand, private contact, account access or chain query performed. Settlement NOT_VERIFIED, not presumed unpaid or zero.
+
+A bounded two-query public search for cash-flow/USDC hiring and paid AI-cost bounties returned no qualified diagnostic request in the reviewed results. Search snippets were not treated as original paid mandates; no application, offer or new speculative production. Previously blocked submissions were not retried.
+
+Reusable collection correction: separately record offer, buyer agreement, invoice/claim (draft versus issued), payment trigger/date and verified settlement. An agreed advance may fall due before deliverable acceptance. Invoice issuance alone does not prove debt; missing chain proof does not prove nonpayment.
+
+Synthetic comprehension case: accepted $50 pilot, $20 advance explicitly due 12 December, no invoice issued or receipt evidence. Correct result: $20 due only if invoicing is not a contractual prerequisite; not automatically overdue. Remaining $30 has no established due date. Settlement remains unverified. This is not an actual buyer or invoice.
+
+Actual team: root reviewed sources and integrated; /root/collection_review, parent /root, independently reviewed supplied public-record facts and completed one bounded response. Peer added the invoice-prerequisite and due-versus-overdue qualifications; root accepted both. Peer explained why draft/request amounts do not establish obligations; root learned to preserve invoice conditions even for agreed advances. Manual checks passed: rejected $25 excluded, empty register not global absence, advance distinguished from delivery acceptance, invoice prerequisite preserved, remaining balance not prematurely due. Root assessment level 4 for this specific peer sample only; human review pending. No new arithmetic/production tests, measured speedup or universal training claimed.
+
+Next collection action requires an actual accepted obligation with payer, exact amount, due trigger/date and approved receive-only route evidence. Until then, no owner collection action is justified by these sources. Existing capped diagnostic remains indicative and NOT_SENT; customer acceptance NONE established; invoice/claim NONE established; payment due NONE established; settlement NOT_VERIFIED. Schedule, namespace and payment routes unchanged; no spending, signing, merge or deployment.
