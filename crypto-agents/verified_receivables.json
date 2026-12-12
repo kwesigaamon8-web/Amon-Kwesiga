@@ -1,6 +1,6 @@
 {
   "schema": "two-local-d10-verified-receivables-v2",
-  "description": "Account 1 and Account 2 have separate local D10 directors who verify contractual receivables only for their own fleet. Central Chief D, distinct from both local D10 directors, reports aggregated evidence to owner. Claims are empty unless independently backed by actual public award and accepted deliverable. Never publish private client data to this public repo.",
+  "description": "Account 1 and Account 2 retain their separate local D10 review roles; Central Chief D aggregates evidence. Role labels do not establish actual execution. Claims require independently checked evidence of an agreed payment obligation identifying payer, amount, payment trigger/date and applicable prerequisites. Record buyer agreement, deliverable acceptance, invoice/claim and settlement separately. An expressly agreed advance may precede deliverable acceptance. Mark an amount due only when the evidenced trigger and all applicable prerequisites, including any required invoice issuance, are satisfied. Conditional or future obligations are not amounts currently due; if the record cannot represent that distinction, do not mark it due. An existing approved receive-only route is required for an actionable collection step but does not establish a debt. A listing, draft, invoice alone or self-authored claim is insufficient evidence of an obligation. Never publish private client data to this public repo.",
   "payment_director": "D10",
   "account_1": "transferexperiment",
   "account_2": "BountyScoutAI",
