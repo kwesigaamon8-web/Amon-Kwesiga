@@ -1,0 +1,9 @@
+external_order_id,depot,lot,quantity,dispatch_note
+0007,North Bay,LOT-018,0012.50,"Boxed, sealed"
+0007,East Dock,LOT-018,0003.00,Reserve
+0008,North Bay,LOT-019,0005,
+0010,South Depot,LOT-020,001,Crème label
+0011,North Bay,LOT-021,0000,Hold
+0012,East Dock,LOT-022,0009,"Keep ""cold"""
+0013,West Annex,LOT-023,0020,Inspect
+0014,South Depot,LOT-024,0002,Backorder
