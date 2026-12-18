@@ -1,0 +1,150 @@
+{
+  "synthetic": true,
+  "records": [
+    {
+      "buyer_ref": "DEMO-BUYER",
+      "subscription_ref": "DEMO-PROVEN",
+      "currency": "USD",
+      "before": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2025-12-29",
+        "charge": "400.00",
+        "verified": true,
+        "evidence_ref": "synthetic-baseline-PROVEN"
+      },
+      "after": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2026-01-02",
+        "charge": "190.00",
+        "state": "final",
+        "verified": true,
+        "evidence_ref": "synthetic-final-PROVEN"
+      },
+      "switching": {
+        "cost": "30.00",
+        "verified": true,
+        "evidence_ref": "synthetic-switching-PROVEN"
+      }
+    },
+    {
+      "buyer_ref": "DEMO-BUYER",
+      "subscription_ref": "DEMO-PLANNED",
+      "currency": "USD",
+      "before": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2025-12-29",
+        "charge": "400.00",
+        "verified": true,
+        "evidence_ref": "synthetic-baseline-PLANNED"
+      },
+      "after": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2026-01-02",
+        "charge": "190.00",
+        "state": "planned",
+        "verified": true,
+        "evidence_ref": "synthetic-final-PLANNED"
+      },
+      "switching": {
+        "cost": "30.00",
+        "verified": true,
+        "evidence_ref": "synthetic-switching-PLANNED"
+      }
+    },
+    {
+      "buyer_ref": "DEMO-BUYER",
+      "subscription_ref": "DEMO-DUPLICATE",
+      "currency": "USD",
+      "before": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2025-12-29",
+        "charge": "400.00",
+        "verified": true,
+        "evidence_ref": "synthetic-baseline-DUPLICATE"
+      },
+      "after": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2026-01-02",
+        "charge": "190.00",
+        "state": "final",
+        "verified": true,
+        "evidence_ref": "synthetic-final-DUPLICATE"
+      },
+      "switching": {
+        "cost": "30.00",
+        "verified": true,
+        "evidence_ref": "synthetic-switching-DUPLICATE"
+      }
+    },
+    {
+      "buyer_ref": "DEMO-BUYER",
+      "subscription_ref": "DEMO-DUPLICATE",
+      "currency": "USD",
+      "before": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2025-12-29",
+        "charge": "400.00",
+        "verified": true,
+        "evidence_ref": "synthetic-baseline-DUPLICATE"
+      },
+      "after": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2026-01-02",
+        "charge": "190.00",
+        "state": "final",
+        "verified": true,
+        "evidence_ref": "synthetic-final-DUPLICATE"
+      },
+      "switching": {
+        "cost": "30.00",
+        "verified": true,
+        "evidence_ref": "synthetic-switching-DUPLICATE"
+      }
+    },
+    {
+      "buyer_ref": "DEMO-BUYER",
+      "subscription_ref": "DEMO-NETZERO",
+      "currency": "USD",
+      "before": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2025-12-29",
+        "charge": "400.00",
+        "verified": true,
+        "evidence_ref": "synthetic-baseline-NETZERO"
+      },
+      "after": {
+        "scope_ref": "DEMO-required-functionality",
+        "cycle_start": "2026-01-01",
+        "cycle_end": "2026-02-01",
+        "documented_on": "2026-01-02",
+        "charge": "190.00",
+        "state": "final",
+        "verified": true,
+        "evidence_ref": "synthetic-final-NETZERO"
+      },
+      "switching": {
+        "cost": "210.00",
+        "verified": true,
+        "evidence_ref": "synthetic-switching-NETZERO"
+      }
+    }
+  ]
+}

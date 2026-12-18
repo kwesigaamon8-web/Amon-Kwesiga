@@ -1,0 +1,146 @@
+{
+  "case_counts": {
+    "missing": 1,
+    "new_failure": 3,
+    "preexisting_failure": 1,
+    "recovered": 1,
+    "unchanged_pass": 1,
+    "unverifiable": 2
+  },
+  "cases": [
+    {
+      "baseline_failures": [],
+      "candidate_failures": [
+        {
+          "expected_type": "integer",
+          "field": "count",
+          "observed_type": "string",
+          "reason": "type_mismatch"
+        }
+      ],
+      "id": "a-count",
+      "status": "new_failure"
+    },
+    {
+      "baseline_failures": [],
+      "candidate_failures": [
+        {
+          "expected_type": "integer",
+          "field": "count",
+          "observed_type": "string",
+          "reason": "type_mismatch"
+        }
+      ],
+      "id": "b-count",
+      "status": "new_failure"
+    },
+    {
+      "baseline_failures": [],
+      "candidate_failures": [
+        {
+          "expected_type": "string",
+          "field": "label",
+          "observed_type": "string",
+          "reason": "value_mismatch"
+        }
+      ],
+      "id": "c-label",
+      "status": "new_failure"
+    },
+    {
+      "baseline_failures": [
+        {
+          "expected_type": "boolean",
+          "field": "open",
+          "observed_type": "integer",
+          "reason": "type_mismatch"
+        }
+      ],
+      "candidate_failures": [
+        {
+          "expected_type": "boolean",
+          "field": "open",
+          "observed_type": "boolean",
+          "reason": "value_mismatch"
+        }
+      ],
+      "id": "d-existing",
+      "status": "preexisting_failure"
+    },
+    {
+      "baseline_failures": [
+        {
+          "expected_type": "boolean",
+          "field": "valid",
+          "observed_type": "missing",
+          "reason": "missing_field"
+        }
+      ],
+      "candidate_failures": [],
+      "id": "e-recovered",
+      "status": "recovered"
+    },
+    {
+      "baseline_failures": [],
+      "candidate_failures": [],
+      "id": "f-pass",
+      "status": "unchanged_pass"
+    },
+    {
+      "id": "g-missing",
+      "reasons": [
+        "missing_candidate"
+      ],
+      "status": "missing"
+    },
+    {
+      "id": "h-no-expectation",
+      "reasons": [
+        "missing_expectation"
+      ],
+      "status": "unverifiable"
+    },
+    {
+      "id": "i-unavailable",
+      "reasons": [
+        "unavailable_baseline"
+      ],
+      "status": "unverifiable"
+    }
+  ],
+  "fee_hypothesis": {
+    "maximum_classes": 2,
+    "maximum_usd_equivalent": 70,
+    "usd_per_buyer_reproduced_class": 35
+  },
+  "report_status": "review_only",
+  "review_candidates": [
+    {
+      "case_ids": [
+        "a-count",
+        "b-count"
+      ],
+      "signature": [
+        {
+          "expected_type": "integer",
+          "field": "count",
+          "observed_type": "string",
+          "reason": "type_mismatch"
+        }
+      ]
+    },
+    {
+      "case_ids": [
+        "c-label"
+      ],
+      "signature": [
+        {
+          "expected_type": "string",
+          "field": "label",
+          "observed_type": "string",
+          "reason": "value_mismatch"
+        }
+      ]
+    }
+  ]
+}

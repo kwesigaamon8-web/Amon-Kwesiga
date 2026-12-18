@@ -1,0 +1,33 @@
+{
+  "expectations": [
+    {"id": "a-count", "expected": {"count": 2}},
+    {"id": "b-count", "expected": {"count": 8}},
+    {"id": "c-label", "expected": {"label": "ready"}},
+    {"id": "d-existing", "expected": {"open": false}},
+    {"id": "e-recovered", "expected": {"valid": true}},
+    {"id": "f-pass", "expected": {"amount": 5.5}},
+    {"id": "g-missing", "expected": {"count": 1}},
+    {"id": "i-unavailable", "expected": {"count": 1}}
+  ],
+  "baseline": [
+    {"id": "a-count", "output": {"count": 2}},
+    {"id": "b-count", "output": {"count": 8}},
+    {"id": "c-label", "output": {"label": "ready"}},
+    {"id": "d-existing", "output": {"open": 0}},
+    {"id": "e-recovered", "output": {}},
+    {"id": "f-pass", "output": {"amount": 5.5}},
+    {"id": "g-missing", "output": {"count": 1}},
+    {"id": "h-no-expectation", "output": {"count": 0}},
+    {"id": "i-unavailable", "output": null}
+  ],
+  "candidate": [
+    {"id": "b-count", "output": {"count": "8"}},
+    {"id": "a-count", "output": {"count": "2"}},
+    {"id": "c-label", "output": {"label": "waiting"}},
+    {"id": "d-existing", "output": {"open": true}},
+    {"id": "e-recovered", "output": {"valid": true}},
+    {"id": "f-pass", "output": {"amount": 5.50}},
+    {"id": "h-no-expectation", "output": {"count": 1}},
+    {"id": "i-unavailable", "output": {"count": 1}}
+  ]
+}

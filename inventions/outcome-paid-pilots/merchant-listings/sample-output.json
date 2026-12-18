@@ -1,0 +1,48 @@
+{
+  "mode": "SYNTHETIC_SIMULATION_ONLY",
+  "scope": {
+    "feed_id": "DEMO-FEED",
+    "destination": "FREE_LISTINGS",
+    "market": "UG"
+  },
+  "agreed_issue": "PRICE_MISMATCH",
+  "synthetic_evidence_refs": {
+    "before": "FICTIONAL-BEFORE",
+    "after": "FICTIONAL-AFTER"
+  },
+  "checks": [
+    {
+      "item_id": "DEMO-101",
+      "finding": "SIMULATED_CANDIDATE"
+    },
+    {
+      "item_id": "DEMO-102",
+      "finding": "AFTER_NOT_ELIGIBLE"
+    },
+    {
+      "item_id": "DEMO-103",
+      "finding": "BASELINE_DIFFERENT_ISSUE"
+    },
+    {
+      "item_id": "DEMO-104",
+      "finding": "AFTER_BLOCKING_ISSUE_REMAINS"
+    },
+    {
+      "item_id": "DEMO-105",
+      "finding": "AFTER_NOT_ELIGIBLE"
+    }
+  ],
+  "simulated_candidate_ids": [
+    "DEMO-101"
+  ],
+  "conditional_quote": {
+    "currency_basis": "USD_EQUIVALENT",
+    "per_independently_accepted_item_usd": 3,
+    "max_items": 10,
+    "maximum_usd": 30,
+    "if_all_candidates_were_independently_accepted_usd": 3,
+    "amount_due_usd": 0,
+    "requires_original_first_party_evidence": true,
+    "requires_manual_buyer_acceptance": true
+  }
+}
