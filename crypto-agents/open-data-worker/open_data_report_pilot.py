@@ -48,7 +48,10 @@ def validate_snapshot(data: dict, topic: str) -> dict:
         vals = indicator["values"]
         if set(vals) != set(ALLOWED_COUNTRIES):
             raise ValueError("incomplete country observations")
-        if any(not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0 or v > 100 for v in vals.values()):
+        if any(
+            not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 100
+            for v in vals.values()
+        ):
             raise ValueError("invalid percentage/rate observation")
     if not t.get("question") or not t.get("buyer_use") or len(t.get("next_decisions", [])) < 3:
         raise ValueError("missing decision-useful analysis")
@@ -56,15 +59,27 @@ def validate_snapshot(data: dict, topic: str) -> dict:
 
 def render(data: dict, topic: str, worker_id: str, parent_id: str, run_id: str) -> str:
     validate_roles(worker_id, parent_id)
+    return format_report(data, topic, worker_id, parent_id, run_id)
+
+
+def json_sha256(data: dict) -> str:
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def format_report(data: dict, topic: str, worker_id: str, parent_id: str, run_id: str,
+                  *, focus_country: str | None = None) -> str:
+    """Format a validated worker identity against the checked public snapshot."""
     t = validate_snapshot(data, topic)
-    content = json.dumps(data, sort_keys=True).encode("utf-8")
-    sha = hashlib.sha256(content).hexdigest()
+    sha = json_sha256(data)
     year = 2024 if topic == "digital" else 2025
+    question = t["question"]
+    if focus_country is not None:
+        question = f"How did {focus_country}'s published {year} macroeconomic ratios compare with its two regional peers?"
     lines = [
         f"# ENIGMA automatically formatted report: {topic.upper()} — East Africa ({year})",
         "", f"**Execution record:** run_id `{run_id}`, assigned virtual role `{worker_id}`, parent `{parent_id}`.",
         "**Claim boundary:** This process is a finite Python report formatter; it does not prove an independently running AI agent, independent source crawl, prospective buyer or money earned.",
-        f"**Question:** {t['question']}",
+        f"**Question:** {question}",
         f"**Buyer use:** {t['buyer_use']}",
         "", "## Dated observations",
         "| World Bank indicator / reporting year | Kenya | Uganda | Tanzania | Units |",
@@ -103,6 +118,9 @@ def self_test(data: dict) -> None:
     cases.append((wrong,"digital","D01-M01-W01","D01-M01"))
     wrong = copy.deepcopy(data);wrong["topics"]["macro"]["indicators"][0]["values"].pop("Uganda")
     cases.append((wrong,"macro","D01-M01-W01","D01-M01"))
+    wrong = copy.deepcopy(data)
+    wrong["topics"]["macro"]["indicators"][0]["values"]["Kenya"] = float("nan")
+    cases.append((wrong, "macro", "D02-M01-W02", "D02-M01"))
     wrong = copy.deepcopy(data);wrong["license_status"]="OPEN_ALL_DATA"
     cases.append((wrong,"digital","D01-M01-W01","D01-M01"))
     cases.append((data,"digital","D01-M01-W01","D02-M01"))
@@ -114,7 +132,7 @@ def self_test(data: dict) -> None:
             pass
         else:
             raise AssertionError("unsafe report was accepted")
-    print("OPEN_DATA_PILOT_PASS: 2 positive formats, 5 negative guards, no false sale/AI claims")
+    print("OPEN_DATA_PILOT_PASS: 2 positive formats, 6 negative guards, no false sale/AI claims")
 
 def main() -> None:
     p=argparse.ArgumentParser()
