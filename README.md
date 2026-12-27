@@ -1,5 +1,18 @@
 # Amon-Kwesiga
 
+## ENIGMA Booking Check
+
+[**Try the free demo in seven languages**](https://enigma-booking-check.kwesiga-amon-5548.chatgpt.site/) · [Request a free quote](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) · [Service details](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/70)
+
+Did a guest pay twice, or did the same receipt appear twice in your export? In the demo, a 40,000-sat deposit and a 60,000-sat payment cover a 100,000-sat booking. The checker excludes a duplicate receipt and deducts a 15,000-sat refund, leaving **85,000 sats received**.
+
+Custom offline CSV checks for tour operators, hotels and merchants worldwide start at **100,000 sats (0.001 BTC)**. For a quote, choose **Payment or invoice reconciliation** and share only fictional examples. GitHub requests are public.
+
+**ENIGMA payment address · Bitcoin mainnet only**  
+`bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z`
+
+Pay only after we agree on the work, price and payment terms. The demo and quote are free. Never send a guest’s booking deposit here.
+
 [**Order ENIGMA digital services — no subscription**](docs/BUY_NOW.md): choose among 18 small-scope or custom data, Python, public research and read-only Bitcoin software services; examples, price guidance and buyer copy-to-GitHub enquiry. Free source remains free. The Markdown offer catalogue is readable immediately on GitHub. The optional [interactive order-preparer source](docs/buy.html) requires a separately verified live host before it can run in a browser.
 
 
