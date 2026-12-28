@@ -1,5 +1,18 @@
 # Amon-Kwesiga
 
+## ENIGMA · Sales CSV cleanup from US$5 in Bitcoin
+
+[**Try the offline sample in seven languages**](crypto-agents/commercial-work/five-dollar-csv-pilot/order-demo.html) · [**Request a free quote**](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml)
+
+Remove a duplicate sale and keep the refund. In this fictional example, the net drops from **USD 90 to USD 50**. Choose **Download raw file**, open `order-demo.html` in your browser and give the second sale a different order number. Both sales now count.
+
+The starter covers one UTF-8 CSV up to 100 data rows, 20 columns and 256 KiB. Get a cleaned CSV and a report of blank rows and exact duplicates removed. Choose **Tiny CSV cleanup pilot** and share only fictional examples on the public quote form.
+
+**Bitcoin mainnet · Pay only after agreeing on the work, amount in sats and payment timing**  
+`bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z`
+
+---
+
 ## ENIGMA Booking Check
 
 [**Try the free demo in seven languages**](https://enigma-booking-check.kwesiga-amon-5548.chatgpt.site/) · [Request a free quote](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) · [Service details](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/70)
