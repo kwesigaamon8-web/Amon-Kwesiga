@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ENIGMA · CSV price check</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162f2c;--mid:#48635b;--edge:#cdd8d0;--teal:#00634f;--sand:#faf9f4;--mint:#e0f1e8;margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1130px,93%);margin:auto}header,nav,.row,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid var(--edge)}.name{font-weight:850;letter-spacing:.14em;font-size:17px;display:flex;align-items:center;gap:10px}
+.logo{border-radius:7px;background:var(--teal);width:32px;height:32px;display:flex;flex-direction:column;padding:7px;justify-content:space-between}.logo i{background:white;height:4px}.logo i:nth-child(2){width:65%}
+h1,h2,p{margin:0}h1{font:normal clamp(2.2rem,5vw,3.7rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:29px 0 10px}
+h2{font-size:18px;letter-spacing:-.02em}p{color:var(--mid)}small,.sub,footer{color:var(--mid);font-size:13px}small{display:block;margin:8px 0}
+button,select,.cta{cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:9px 13px;font:600 14px/1.4 system-ui,sans-serif}
+button:hover,select:hover{background:var(--mint)}:focus-visible{outline:3px solid #c57025;outline-offset:3px}.cta{text-decoration:none;background:var(--teal);color:white;border-color:var(--teal);display:inline-block}.cta:hover{background:#004839}
+#local{color:var(--teal);font-weight:600;font-size:13px}#local:before{content:"●";font-size:10px;vertical-align:2px;margin-right:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 16px}section{min-width:0;background:white;border-radius:15px;border:1px solid var(--edge);padding:22px}
+.n{display:inline-block;font:700 12px system-ui;color:#fff;background:var(--teal);padding:5px 7px;border-radius:6px;margin-right:9px;vertical-align:2px}
+nav{justify-content:flex-start;gap:6px;margin:18px 0 13px}nav button{font-size:13px;padding:7px 10px}
+#sepLabel{font-size:13px;color:var(--mid);font-weight:600}select{padding:6px 8px;margin-left:4px}
+textarea{display:block;width:100%;font:14px/1.75 ui-monospace,monospace;min-height:183px;color:var(--ink);background:#f8faf8;border:1px solid var(--edge);border-radius:8px;resize:vertical;white-space:pre;overflow:auto;padding:12px;margin:10px 0 8px;tab-size:4}
+#run{padding:10px 21px}#result{margin:18px 0 0}#result strong{font-weight:740}
+#result .badge{display:inline-block;color:#84401a;background:#ffefda;border-radius:7px;font-size:14px;font-weight:700;padding:5px 10px}
+#result .ok{color:var(--teal);background:var(--mint)}
+#result h3{line-height:1.25;font:normal 29px/1.18 Georgia,serif;margin:14px 0 8px;overflow-wrap:anywhere}#result p{font-size:14px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:14px 0 12px;font-size:13px}
+td,th{border-bottom:1px solid #e2e9e4;padding:9px 5px;text-align:left;overflow-wrap:anywhere}td:nth-child(1),th:nth-child(1){width:15%}th{font-size:12px;color:var(--mid);background:#f1f5f2}
+td:nth-child(2){font-family:ui-monospace,monospace;white-space:pre-wrap}td:last-child{color:#874015;font-weight:600}
+#scope{border-top:1px solid var(--edge);padding-top:11px;margin-top:18px}
+.sale{display:flex;align-items:center;gap:19px;justify-content:space-between;flex-wrap:wrap;background:var(--mint);border:0}
+.sale p{margin-top:5px;font-size:14px;max-width:720px}.sale .cta{white-space:nowrap}
+footer{margin:16px 0 28px;gap:8px}footer code{color:var(--ink);user-select:all;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}section{padding:16px}#local{display:none}header{padding:13px 0}h1{margin-top:20px}.row{gap:7px}.grid{margin:18px 0}.sale{gap:10px}textarea{min-height:151px}}
+@media print{#source,header button,#print,.sale,.n{display:none}.grid{display:block}#result td{break-inside:avoid}body{background:#fff}section{border:0;padding:0}footer{display:none}}
+</style></head>
+<body><main><header><div class="name"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ENIGMA</div><div class="row"><span id="local"></span><button id="lang" type="button">Español</button></div></header>
+<h1 id="title"></h1><p id="intro"></p>
+<div class="grid"><section id="source">
+<h2><span class="n">01</span><span id="sourceTitle"></span></h2>
+<nav><button id="sampleA">Shopify</button><button id="sampleB">WooCommerce</button><button id="sampleC"></button><button id="reset"></button></nav>
+<div class="row"><label for="csv" id="csvTitle" class="sub"></label><label><span id="sepLabel"></span><select id="sep"><option value="auto"></option><option value=","></option><option value=";"></option><option value="tab"></option></select></label></div>
+<textarea id="csv" wrap="off" rows="6" autocapitalize="off" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
+<div class="row"><button class="cta" id="run"></button><span class="sub" id="count"></span></div>
+<small id="privacy"></small></section>
+<section><div class="row"><h2><span class="n">02</span><span id="reportTitle"></span></h2><button id="print"></button></div>
+<div id="result" aria-live="polite"></div><small id="scope"></small></section></div>
+<section class="sale"><div><h2 id="offer"></h2><p id="terms"></p></div><a class="cta" id="quote" target="_blank" rel="noopener noreferrer" href="https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml"></a></section>
+<footer><span id="pay"></span><code>bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z</code></footer>
+</main>
+<script>
+'use strict';
+const limit=350000;
+const names=new Set(['price','variant price','variant compare at price','compare at price','compare-at price','regular price','sale price','unit price','precio','precio normal','precio habitual','precio de oferta','precio rebajado','precio de venta','precio de variante','precio unitario','precio de comparación','price_1','precio regular']);
+function splitRows(value,sep,headerOnly=false){
+  const text=value.replace(/^\uFEFF/,'');
+  let cells=[], records=[], cell='', mode='start',index=0;
+  const emit=()=>{cells.push(cell);cell='';mode='start';if(cells.length>300)throw Error('size')};
+  const row=()=>{emit();if(cells.length>1||cells[0].trim())records.push(cells);cells=[];if(records.length>10001)throw Error('size')};
+  while(index<text.length){
+    const ch=text[index++];
+    if(mode==='string'){
+      if(ch!=='"')cell+=ch;
+      else if(text[index]==='"'){cell+='"';index++}
+      else mode='end';
+    } else if(ch===sep)emit();
+    else if(ch==='\r'||ch==='\n'){
+      if(ch==='\r'&&text[index]==='\n')index++;
+      row();if(headerOnly&&records.length)return records;
+    } else if(mode==='end'){if(ch!==' '&&ch!=='\t')throw Error('quote')}
+    else if(ch==='"'){if(mode!=='start')throw Error('quote');mode='string'}
+    else{cell+=ch;mode='field'}
+  }
+  if(mode==='string')throw Error('quote');
+  if(cells.length||cell!==''||mode==='end')row();
+  return records;
+}
+function analyze(raw,delimiter='auto'){
+  if(raw.length>limit)throw Error('size');
+  if(!raw.trim())throw Error('empty');
+  if(delimiter==='auto'){
+    const candidates=[',',';','\t'].filter(x=>{
+      try{return splitRows(raw,x,true)[0]?.length>1}catch{return false}
+    });
+    if(candidates.length>1)throw Error('ambiguous');
+    delimiter=candidates[0]||',';
+  }
+  const [h,...rows]=splitRows(raw,delimiter);
+  if(!h||h.some(c=>!c.trim()))throw Error('head');
+  if(!rows.length)throw Error('none');
+  const mismatch=rows.findIndex(r=>r.length!==h.length);
+  if(mismatch!==-1)throw Error('width '+(mismatch+2));
+  const keys=h.map(x=>x.trim().toLowerCase().replace(/\s+/g,' '));
+  const matches=new Map();
+  keys.forEach((k,i)=>{if(names.has(k)){if(!matches.has(k))matches.set(k,[]); matches.get(k).push(i)}});
+  if(!matches.size)throw Error('unknown');
+  let groups=[],total=0,issues=[],changed=0,missing=0,identical=0;
+  for(const [key,cols] of matches){
+    if(cols.length<2)continue;
+    groups.push({key,cols});
+    rows.forEach((row,i)=>{
+      const values=cols.map(c=>row[c].trim());
+      if(!values.some(Boolean))return;
+      if(new Set(values).size===1){identical++;return}
+      const code=values[0]===''?'first':values.every(Boolean)?'conflict':'partial';
+      if(code==='first')missing++;else changed++;
+      if(issues.length<20)issues.push({row:i+2,key,values,code});
+      total++;
+    });
+  }
+  return {groups,issues,total,missing,changed,identical,count:rows.length,fields:matches.size};
+}
+const by=id=>document.getElementById(id);
+let es=false,stale=false;
+const t=(a,b)=>es?b:a;
+const samples=[
+ 'Handle,Variant Price,Variant Price\nmug,,29.95\nshirt,19.95,24.95\nbag,18.00,18.00',
+ 'ID;Regular price; Regular price ;Sale price\n301;;19,95;15,00\n302;42,00;40,00;\n303;25,00;25,00;',
+ 'SKU,Regular price,Sale price\nM-1,29.95,24.95\nB-1,18.00,'
+];
+function localize(){
+  document.documentElement.lang=es?'es':'en';
+  const words={
+    title:t('Which price will your store import?','¿Qué precio importará tu tienda?'),
+    intro:t('Check for repeated price columns before importing a product file. Try the fictional examples or paste a sample.','Detecta columnas de precios repetidas antes de importar un catálogo. Prueba los ejemplos ficticios o pega una muestra.'),
+    sourceTitle:t('Product data','Datos de productos'),reportTitle:t('Price check','Revisión de precios'),
+    lang:t('Español','English'),sampleC:t('Clean sample','Sin duplicados'),reset:t('Clear','Borrar'),
+    local:t('Runs offline','Funciona sin conexión'),csvTitle:t('CSV with headers','CSV con encabezados'),sepLabel:t('Separator','Separador'),
+    run:t('Check prices →','Revisar precios →'),print:t('Print report','Imprimir informe'),
+    privacy:t('Runs in this tab. No uploads or saved records. Use a copy without personal information.','Los datos se procesan aquí, sin subirlos ni guardarlos. Usa una copia sin datos personales.'),
+    scope:t('Checks repeated price headings after trimming, ignoring case and collapsing spaces. Compares text, so 10 and 10.00 differ. Rows count CSV records including the header and skip empty lines. No file is modified.','Busca encabezados de precio repetidos sin distinguir mayúsculas ni espacios sobrantes. Compara texto, así que 10 y 10.00 difieren. Las filas cuentan registros con el encabezado, sin líneas vacías. El archivo queda intacto.'),
+    offer:t('Need a check for your own export?','¿Necesitas una revisión a medida?'),
+    terms:t('ENIGMA offers AI-assisted Excel and CSV cleanup. This check and the quote are free. GitHub requests are public. Share only column names and fictional rows. Agree on a price before work begins.','ENIGMA ofrece limpieza de Excel y CSV con ayuda de IA. La prueba y el presupuesto son gratuitos. Las solicitudes de GitHub son públicas. Comparte solo nombres de columnas y filas ficticias. Acordamos el precio antes de empezar.'),
+    quote:t('Get a free quote ↗','Pide presupuesto ↗'),
+    pay:t('Bitcoin mainnet · B1 · Agreed services only. Nothing due for this check.','Bitcoin red principal · B1 · Solo para servicios acordados. Esta prueba es gratis.')
+  };
+  for(const [id,v] of Object.entries(words))by(id).textContent=v;
+  [t('Auto','Auto'),t('Comma','Coma'),t('Semicolon','Punto y coma'),t('Tab','Tabulador')].forEach((v,i)=>by('sep').options[i].textContent=v);
+  document.title='ENIGMA · '+words.reportTitle;
+  if(stale)dirty();else run();
+}
+const result=by('result');
+function add(tag,str,where=result,cls=''){
+  const e=document.createElement(tag);e.textContent=str;e.className=cls;where.appendChild(e);return e;
+}
+function dirty(){
+  stale=true;result.replaceChildren();by('print').disabled=true;by('count').textContent='';
+  add('p',t('Run the check to see the current results.','Pulsa Revisar precios para ver el resultado actual.'));
+}
+function run(){
+  stale=false;result.replaceChildren();by('print').disabled=true;by('count').textContent='';
+  const sep=by('sep').value;
+  let x;
+  try{x=analyze(by('csv').value,sep==='tab'?'\t':sep)}
+  catch(e){
+    const [id,idx]=e.message.split(' ');
+    const message={
+      size:t('Limit the sample to 350,000 characters, 10,000 data rows and 300 columns.','Máximo 350.000 caracteres, 10.000 filas de datos y 300 columnas.'),
+      empty:t('Paste a CSV or choose an example.','Pega un CSV o elige un ejemplo.'),
+      none:t('Add at least one product row.','Añade al menos una fila de productos.'),
+      unknown:t('No recognized price heading. Check the separator or try Price, Variant Price, Regular price, Sale price or Precio.','No hay encabezados de precio reconocidos. Revisa el separador o usa Precio, Precio normal, Precio rebajado o Variant Price.'),
+      head:t('Give each column a heading.','Asigna un nombre a cada columna.'),
+      quote:t('Check for unclosed or misplaced quotes.','Revisa las comillas sin cerrar o mal ubicadas.'),
+      width:t('Check row '+idx+'. Its field count differs from the header.','Revisa la fila '+idx+'. Su número de campos difiere del encabezado.'),
+      ambiguous:t('Choose the separator manually. More than one matches the header.','Elige un separador. El encabezado admite varias opciones.')
+    };
+    add('span',t('Check input','Revisa los datos'),result,'badge');add('h3',message[id]||t('Unable to parse this sample.','No se pudo leer la muestra.'));return;
+  }
+  by('print').disabled=false;by('count').textContent=x.count+t(' data rows',' filas de datos');
+  if(!x.groups.length){
+    add('span',t('No repeats found','Sin repeticiones'),result,'badge ok');
+    add('h3',t('Recognized price headings are unique.','Los encabezados de precio reconocidos son únicos.'));
+    add('p',t('This check covers duplicate headings only. Confirm actual prices and currency separately.','Esta revisión solo detecta encabezados repetidos. Comprueba los importes y la moneda por separado.'));return;
+  }
+  add('span',t('Review before import','Revisa antes de importar'),result,'badge');
+  add('h3',x.total?t('Conflicting entries · ','Entradas en conflicto · ')+x.total:t('Repeated headings, no differences','Encabezados repetidos sin diferencias'));
+  for(const g of x.groups.slice(0,8))add('p',g.key+' · '+t('columns ','columnas ')+g.cols.map(n=>n+1).join(', '));
+  if(x.total){
+    const table=add('table','');const tr=add('tr','',add('thead','',table));
+    for(const h of [t('Row','Fila'),t('Prices in file order','Precios en orden'),t('Issue','Problema')])add('th',h,tr);
+    const body=add('tbody','',table);
+    const reason={first:t('First price blank','Primer precio vacío'),conflict:t('Different values','Valores distintos'),partial:t('Later blank','Vacío posterior')};
+    for(const r of x.issues){
+      const line=add('tr','',body);add('td',String(r.row),line);
+      const vals=r.values.map(z=>z.length>25?z.slice(0,24)+'…':z||'∅');
+      const brief=vals.slice(0,5).join('  /  ')+(vals.length>5?' …':'');
+      add('td',(x.groups.length>1?r.key+' · ':'')+brief,line);
+      add('td',reason[r.code],line);
+    }
+    add('small',t('∅ = blank. Up to 20 entries shown. Long values are shortened.','∅ = vacío. Hasta 20 entradas. Los valores largos se abrevian.'));
+  }
+  add('p',t('A first-column importer can ignore later prices. Check the source, choose the right column and rename or remove the others in a copy.','Si el importador solo usa la primera columna, puede omitir otros precios. Verifica el origen, elige la columna correcta y renombra o elimina las demás en una copia.'));
+}
+function sample(i){by('csv').value=samples[i];by('sep').value='auto';run()}
+['sampleA','sampleB','sampleC'].forEach((id,i)=>by(id).onclick=()=>sample(i));
+by('lang').onclick=()=>{es=!es;localize()};
+by('csv').oninput=dirty;by('sep').onchange=dirty;
+by('reset').onclick=()=>{by('csv').value='';by('sep').value='auto';dirty();by('csv').focus()};
+by('print').onclick=()=>{if(!stale)window.print()};
+by('run').onclick=run;
+by('csv').value=samples[0];localize();
+</script></body></html>
