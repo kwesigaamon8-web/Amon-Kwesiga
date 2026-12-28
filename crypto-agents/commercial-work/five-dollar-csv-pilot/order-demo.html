@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ENIGMA · CSV cleanup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#132e2c;font:16px/1.5 system-ui,sans-serif}main{width:min(920px,94%);margin:auto;padding:18px 0 32px}header,.controls,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c8d2cc;padding-bottom:14px}header b{letter-spacing:.14em}header b:before{content:"";background:#d64923;display:inline-block;width:12px;height:12px;transform:rotate(45deg);margin-inline:3px 12px}
+select,button,a{font:inherit;color:inherit}button,select,.cta{background:white;border:1px solid #a6bcb3;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:14px;font-weight:600}button:hover,.cta:hover{background:#e0f5df}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e37828;outline-offset:3px}
+h1{font-size:clamp(28px,4.7vw,48px);max-width:840px;line-height:1.12;letter-spacing:-.025em;margin:20px 0 8px}p{margin:6px 0 14px}section{background:white;border:1px solid #d6dfd9;border-radius:16px;overflow:hidden}.controls{padding:14px 20px;background:#e8efe9;justify-content:flex-start;gap:10px 28px}label{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}input{width:19px;height:19px;margin:0;accent-color:#13614f}
+table{width:100%;border-collapse:collapse;text-align:start;font-size:15px}td,th{padding:9px 18px;border-bottom:1px solid #e6eae6;text-align:start}th{color:#4d665f;font-size:13px}td:first-child,td:nth-child(3),code{font-family:ui-monospace,monospace}td:nth-child(3),th:nth-child(3){text-align:end}td:nth-child(3){font-variant-numeric:tabular-nums;direction:ltr;text-align:right}td:last-child{color:#126348;font-weight:600}.omit{background:#fff4e9}.omit td:last-child{color:#a43a13}.result{display:flex;flex-wrap:wrap;align-items:center;padding:15px 20px;gap:6px 30px;background:#123d36;color:white}.result b{font-size:26px;color:#e1fb9d;white-space:nowrap}.result span{flex:1;min-width:185px}.bar{padding:14px 18px;justify-content:flex-start;gap:8px}
+footer{padding:19px 2px 0}h2{margin:0;font-size:23px;line-height:1.25}.cta{display:inline-block;text-decoration:none;background:#def69e;border-color:#afcf68;padding:10px 17px;font-size:16px}small{display:block;margin-top:10px;color:#45615a}code{overflow-wrap:anywhere;font-size:14px}html[dir=rtl] h1{letter-spacing:normal}html[dir=rtl] td:nth-child(3){text-align:left}
+@media(max-width:600px){.controls,.result,.bar{padding:12px}td,th{padding:8px 5px;font-size:12px}th{overflow-wrap:anywhere}td:first-child,th:first-child{padding-inline-start:9px}button{padding:7px 9px;font-size:13px}main{width:95%}header b{font-size:14px}footer{padding-inline:6px}td:last-child{max-width:105px;overflow-wrap:anywhere}th,td{overflow-wrap:anywhere}td:nth-child(3){white-space:nowrap}}
+</style>
+</head>
+<body><main>
+<header><b dir="ltr">ENIGMA / CSV</b><select id="lang" aria-label="Language" dir="ltr"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="sw">Kiswahili</option><option value="ar">العربية</option><option value="zh">简体中文</option></select></header>
+<h1 data-i="0"></h1><p data-i="1"></p>
+<section>
+<div class="controls"><label><input type="checkbox" id="unique"><span data-i="2"></span></label><label><input type="checkbox" id="refund" checked><span data-i="3"></span></label></div>
+<table><thead><tr><th data-i="4"></th><th data-i="5"></th><th>USD</th><th data-i="6"></th></tr></thead><tbody></tbody></table>
+<div class="result" aria-live="polite"><b id="total" dir="ltr"></b><span id="explain"></span></div>
+<div class="bar"><button id="raw" data-i="13"></button><button id="clean" data-i="14"></button><button id="report" data-i="15"></button></div>
+</section>
+<footer><h2 data-i="16"></h2><p data-i="17"></p>
+<a class="cta" href="https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml" rel="noreferrer" data-i="18"></a>
+<small data-i="19"></small><small>ENIGMA B1 · Bitcoin mainnet<br><code dir="ltr">bc1qvprle87txnk7dgcgsau0nauxvvkwuyp0w9zc0z</code></small></footer>
+</main>
+<script>
+"use strict";
+const copy={
+en:["Remove duplicate sales. Keep refund records.","Fictional orders. Change the second order number to see which rows stay. The sample runs offline.","Give row 2 a new order number","Include the $10 refund","Order","Event","Decision","Sale","Refund","Keep","Duplicate","Blank","Net before and after cleanup. {n} rows kept. Rows match only when every field matches after trimming spaces.","Original CSV","Clean CSV","Report JSON","CSV cleanup from US$5 in BTC","One UTF-8 file up to 100 data rows, 20 columns and 256 KiB. Get a clean CSV and a count of removed rows. The demo and quote are free.","Request a free quote on GitHub ↗","Choose “Tiny CSV cleanup pilot”. GitHub is public. Use fictional examples only. Pay only after agreeing on the work, amount in sats and timing."],
+es:["Conserva el reembolso. Elimina el duplicado.","Pedidos ficticios. Cambia el número del segundo pedido y observa qué filas se conservan. Funciona sin conexión.","Dar otro número a la fila 2","Incluir el reembolso de 10 USD","Pedido","Evento","Decisión","Venta","Reembolso","Conservar","Duplicada","Vacía","Neto antes y después. Se conservan {n} filas. Todos los campos deben coincidir tras quitar espacios externos.","CSV original","CSV limpio","Informe JSON","Limpieza de CSV desde 5 USD en BTC","Un archivo UTF-8 de hasta 100 filas de datos, 20 columnas y 256 KiB. Recibe el CSV limpio y el recuento de filas eliminadas. Demo y presupuesto gratuitos.","Pedir presupuesto en GitHub ↗","Elige “Tiny CSV cleanup pilot”. GitHub es público. Usa solo ejemplos ficticios. Paga únicamente tras acordar el trabajo, el importe en sats y el momento del pago."],
+fr:["Gardez le remboursement. Retirez le doublon.","Commandes fictives. Changez le numéro de la deuxième commande pour voir les lignes conservées. La démo fonctionne hors ligne.","Changer le numéro de la ligne 2","Inclure le remboursement de 10 USD","Commande","Opération","Décision","Vente","Remboursement","Garder","Doublon","Vide","Montant net avant et après. {n} lignes conservées. Tous les champs doivent correspondre après suppression des espaces en début et fin.","CSV original","CSV nettoyé","Rapport JSON","Nettoyage CSV dès 5 USD en BTC","Un fichier UTF-8 de 100 lignes de données, 20 colonnes et 256 Kio maximum. Recevez le CSV nettoyé et le nombre de lignes retirées. Démo et devis gratuits.","Demander un devis sur GitHub ↗","Choisissez “Tiny CSV cleanup pilot”. GitHub est public. Utilisez uniquement des exemples fictifs. Payez après accord sur le travail, le montant en sats et la date de paiement."],
+pt:["Mantenha o reembolso. Remova a duplicata.","Pedidos fictícios. Altere o número do segundo pedido para ver quais linhas ficam. A demonstração funciona offline.","Mudar o número na linha 2","Incluir o reembolso de US$ 10","Pedido","Evento","Decisão","Venda","Reembolso","Manter","Duplicada","Vazia","Valor líquido antes e depois. {n} linhas mantidas. Todos os campos devem coincidir após remover espaços nas extremidades.","CSV original","CSV limpo","Relatório JSON","Limpeza de CSV a partir de US$ 5 em BTC","Um arquivo UTF-8 com até 100 linhas de dados, 20 colunas e 256 KiB. Receba o CSV limpo e a contagem das linhas removidas. Demonstração e orçamento grátis.","Pedir orçamento no GitHub ↗","Selecione “Tiny CSV cleanup pilot”. O GitHub é público. Use apenas exemplos fictícios. Pague somente após acordar o trabalho, o valor em sats e o prazo de pagamento."],
+sw:["Hifadhi rekodi ya fedha zilizorejeshwa. Ondoa nakala.","Hizi ni oda za mfano. Badili nambari ya oda ya pili uone safu mlalo zinazobaki. Mfano unafanya kazi bila intaneti.","Badili nambari katika mstari wa 2","Jumuisha marejesho ya USD 10","Oda","Tukio","Uamuzi","Mauzo","Marejesho","Hifadhi","Nakala","Tupu","Jumla halisi kabla na baada. Mistari {n} imebaki. Maandishi katika kila sehemu lazima yafanane baada ya kuondoa nafasi za mwanzo na mwisho.","CSV ya awali","CSV safi","Ripoti ya JSON","Usafishaji wa CSV kuanzia USD 5 kwa BTC","Faili moja ya UTF-8 yenye hadi mistari 100 ya data, safu wima 20 na KiB 256. Utapata CSV safi na idadi ya mistari iliyoondolewa. Mfano na makadirio ya bei ni bure.","Omba makadirio ya bei GitHub ↗","Chagua “Tiny CSV cleanup pilot”. GitHub iko wazi kwa umma. Tumia mifano ya kubuni pekee. Lipa baada ya kukubaliana kuhusu kazi, kiasi cha sats na muda wa malipo."],
+ar:["احتفظ بالمبلغ المسترد واحذف التكرار","طلبات افتراضية. غيّر رقم الطلب الثاني لترى الصفوف المتبقية. يعمل المثال دون اتصال بالإنترنت.","تغيير رقم الطلب في الصف الثاني","تضمين استرداد 10 دولارات","الطلب","العملية","القرار","بيع","استرداد","احتفاظ","مكرر","فارغ","الصافي قبل التنظيف وبعده. عدد الصفوف المحفوظة {n}. يلزم تطابق جميع الحقول بعد إزالة المسافات الطرفية.","CSV الأصلي","CSV المنظف","تقرير JSON","تنظيف CSV بدءًا من 5 دولارات بعملة BTC","ملف UTF-8 واحد بحد أقصى 100 صف بيانات و20 عمودًا و256 KiB. تحصل على ملف نظيف وعدد الصفوف المحذوفة. المثال وعرض السعر مجانيان.","اطلب عرض سعر على GitHub ↗","اختر “Tiny CSV cleanup pilot”. المحتوى عام على GitHub. استخدم أمثلة افتراضية فقط. ادفع بعد الاتفاق على العمل والمبلغ بالساتوشي وموعد الدفع."],
+zh:["保留退款，删除重复记录","以下均为模拟订单。更改第二行的订单号，看看哪些记录会保留。此示例可离线运行。","为第二行分配新订单号","计入 10 美元退款","订单","类型","处理","销售","退款","保留","重复","空行","清理前后的净额。保留 {n} 行。去除首尾空格后，所有字段都相同才视为重复。","原始 CSV","清理后 CSV","JSON 报告","CSV 清理服务 5 美元起，以 BTC 支付","一个 UTF-8 文件，最多 100 行数据、20 列、256 KiB。交付清理后的 CSV 和删除行数统计。演示和报价免费。","在 GitHub 上获取免费报价 ↗","请选择“Tiny CSV cleanup pilot”。GitHub 内容公开，请仅使用虚构示例。商定工作范围、聪数和付款时间后再付款。"]};
+const el=id=>document.getElementById(id),language=el("lang");
+const locale=navigator.language.split("-")[0];
+if(Object.hasOwn(copy,locale))language.value=locale;
+function sample(){
+ const rows=[["0041","sale","40.00"],[el("unique").checked?"0043":" 0041 ","sale","40.00"]];
+ if(el("refund").checked)rows.push(["0041","refund","-10.00"]);
+ rows.push(["","",""],["0042","sale","20.00"]);
+ return rows;
+}
+// The sample uses only the fixed fields above. No external data is read.
+function render(){
+ const t=copy[language.value],rtl=language.value==="ar";
+ document.documentElement.lang=language.value;
+ document.documentElement.dir=rtl?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(node=>node.textContent=t[node.dataset.i]);
+ const data=sample(),seen=new Set(),out=[],body=document.querySelector("tbody");
+ let before=0,after=0,blank=0,dup=0;
+ body.replaceChildren();
+ for(const raw of data){
+  const row=raw.map(value=>value.trim()),key=JSON.stringify(row);
+  const cents=Number(row[2].replace(".",""));
+  let state=9;
+  before+=cents;
+  if(row.every(v=>!v)){blank++;state=11}
+  else if(seen.has(key)){dup++;state=10}
+  else{seen.add(key);out.push(row);after+=cents}
+  const tr=body.insertRow();
+  if(state!==9)tr.className="omit";
+  [row[0]||"—",row[1]?t[row[1]==="sale"?7:8]:"—",row[2]||"—",t[state]].forEach(value=>tr.insertCell().textContent=value);
+ }
+ const report={source_rows:data.length,columns:3,clean_rows:out.length,exact_duplicate_rows_removed:dup,blank_rows_removed:blank,formula_like_cells_not_evaluated:0};
+ el("total").textContent="$"+(before/100).toFixed(2)+" → $"+(after/100).toFixed(2);
+ el("explain").textContent=t[12].replace("{n}",out.length);
+ const csv=rows=>"order_id,event,amount_usd\n"+rows.map(a=>a.join(",")).join("\n")+"\n";
+ el("raw").onclick=()=>save("orders.csv",csv(data),"text/csv");
+ el("clean").onclick=()=>save("cleaned.csv",csv(out),"text/csv");
+ el("report").onclick=()=>save("quality.json",JSON.stringify(report,null,2)+"\n","application/json");
+}
+function save(name,text,type){
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"}));
+ link.download=name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+document.querySelectorAll("input,select").forEach(c=>c.addEventListener("change",render));
+render();
+</script></body></html>
