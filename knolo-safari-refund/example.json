@@ -1,0 +1,58 @@
+{
+  "booking": "B41",
+  "currency": "UGX",
+  "outcomes": [
+    {
+      "event": "Cancellation while dispute is open",
+      "fee": 20000,
+      "available": 55000,
+      "review": false,
+      "evidence": [
+        {
+          "rule": "cutoff",
+          "bundle": "sha256-722eaaa2dd43fa4c15548cf5d5ceb5e5d2033362e890f084cec2c5e46559282c"
+        },
+        {
+          "rule": "hold",
+          "bundle": "sha256-d6664823eb6e760d92ef8239445f0860f110f6cef4ad301476a1cfc3e66b6112"
+        }
+      ]
+    },
+    {
+      "event": "Hold remains pending",
+      "fee": 20000,
+      "available": 0,
+      "review": false,
+      "evidence": [
+        {
+          "rule": "hold",
+          "bundle": "sha256-d6664823eb6e760d92ef8239445f0860f110f6cef4ad301476a1cfc3e66b6112"
+        }
+      ]
+    },
+    {
+      "event": "Operator wins dispute",
+      "fee": 20000,
+      "available": 15000,
+      "review": false,
+      "evidence": [
+        {
+          "rule": "release",
+          "bundle": "sha256-6b3da3a15f1507e7705ef75f8332b923bb01d91e968c898810f92b8ad6dd0677"
+        }
+      ]
+    },
+    {
+      "event": "Guest wins dispute",
+      "fee": 20000,
+      "available": 0,
+      "review": false,
+      "evidence": [
+        {
+          "rule": "release",
+          "bundle": "sha256-6b3da3a15f1507e7705ef75f8332b923bb01d91e968c898810f92b8ad6dd0677"
+        }
+      ]
+    }
+  ]
+}

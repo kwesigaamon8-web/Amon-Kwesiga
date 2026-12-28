@@ -1,0 +1,5 @@
+{
+  "query": "dispute holdback",
+  "objectId": "sha256-a29dbb142581ad94015e9fff1e5bf01524ea0588eb7eaff2e9281746ddd41a9c",
+  "excerpt": "source: notes/hold.md\nlocator: lines 1-3\n\n# Dispute holdback | B41\nOnly cleared deposits count. Subtract the fee, completed refunds and any pending chargeback from the deposit. The ceiling for a new cash refund is the positive remainder, or zero. Reject incomplete, negative or fractional amounts and any return plus hold greater than the deposit. If the returns and holds exceed the deposit less the fee, stop for manual review. A hold is reserved money, not a second cash movement."
+}

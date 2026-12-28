@@ -1,0 +1,2 @@
+# Dispute resolution | B41
+The deposit is 100000 UGX. The guest cancels 47 hours before departure. Retain 20000. Already returned 10000. A pending chargeback of 15000 leaves 55000 available. If 55000 is then refunded and the operator wins the dispute, clear the hold and release only 15000 more. If the guest wins, move 15000 from held to already returned. No further cash is due. Do not use the date of the dispute decision as the cancellation date.

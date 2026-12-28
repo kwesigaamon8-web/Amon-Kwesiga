@@ -1,0 +1,48 @@
+
+added 11 packages in 3s
+
+> safari-refund-holdback@1.0.0 test
+> node --test refund.test.mjs && node verify.mjs
+
+✔ millisecond boundary 172800001 (3.401501ms)
+✔ millisecond boundary 172800000 (0.242489ms)
+✔ millisecond boundary 172799999 (0.145421ms)
+✔ millisecond boundary 0 (0.361576ms)
+✔ millisecond boundary -1 (0.144464ms)
+✔ the same hold is never released twice (0.400972ms)
+✔ fee never exceeds the deposit (0.155708ms)
+✔ reject held 90001 (0.525459ms)
+✔ reject returned -1 (0.190464ms)
+✔ reject held 1.5 (0.15978ms)
+✔ reject deposit NaN (0.387332ms)
+✔ reject held undefined (0.182602ms)
+✔ reject deposit 9007199254740992 (0.047885ms)
+✔ reject cancelled 2027-02-29T01:00:00.000Z (0.044306ms)
+✔ reject departure 2027-01-03 (0.038043ms)
+✔ conservation before and after a dispute in 2448 scenarios (22.946165ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.953167
+cutoff verify PASS
+cutoff cite PASS
+hold verify PASS
+hold cite PASS
+release verify PASS
+release cite PASS
+Clean fixture matches
+knolo-mcp: serving stdio
+MCP result and export OK cutoff
+MCP result and export OK hold
+MCP result and export OK release
+cutoff verify PASS
+cutoff cite PASS
+hold verify PASS
+hold cite PASS
+release verify PASS
+release cite PASS
+Rebuilt image identical

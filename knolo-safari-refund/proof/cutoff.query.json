@@ -1,0 +1,5 @@
+{
+  "query": "departure cutoff",
+  "objectId": "sha256-06c640adbe064ebb57ac012c8ec4eae3defa883660db6bdeebdf42c9b0f1914d",
+  "excerpt": "source: notes/cutoff.md\nlocator: lines 1-3\n\n# Departure cutoff policy | B41\nA fictional safari operator uses whole Ugandan shillings (UGX). Compare the cancellation instant with scheduled departure, in UTC. Use elapsed milliseconds without rounding. At least 48 hours before departure, retain zero. With less than 48 hours remaining, including the exact departure instant, retain 20000 UGX or the entire deposit if smaller. After departure retain the full deposit. Lock the original cancellation time for all later reviews."
+}

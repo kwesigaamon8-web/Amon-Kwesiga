@@ -1,0 +1,2 @@
+# Dispute holdback | B41
+Only cleared deposits count. Subtract the fee, completed refunds and any pending chargeback from the deposit. The ceiling for a new cash refund is the positive remainder, or zero. Reject incomplete, negative or fractional amounts and any return plus hold greater than the deposit. If the returns and holds exceed the deposit less the fee, stop for manual review. A hold is reserved money, not a second cash movement.

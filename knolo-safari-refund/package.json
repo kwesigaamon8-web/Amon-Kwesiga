@@ -1,0 +1,1 @@
+{"name":"safari-refund-holdback","version":"1.0.0","private":true,"license":"Apache-2.0","scripts":{"test":"node --test refund.test.mjs && node verify.mjs"},"dependencies":{"@knolo/box":"0.1.2","@knolo/cli":"6.2.11","@knolo/core":"6.2.4","@knolo/mcp":"0.2.4"}}
