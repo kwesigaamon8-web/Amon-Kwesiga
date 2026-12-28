@@ -13,6 +13,14 @@ The starter covers one UTF-8 CSV up to 100 data rows, 20 columns and 256 KiB. Ge
 
 ---
 
+## ENIGMA · Bitcoin between your own wallets / Bitcoin entre tus propias billeteras
+
+[**Ask for a free quote in English or Spanish**](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/72) · You send BTC directly between wallets you control. ENIGMA can explain network fees and confirmations. Only the agreed guidance fee goes to ENIGMA.
+
+[**Pide un presupuesto gratis en español o inglés**](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/72) · Envías BTC directamente entre billeteras que tú controlas. ENIGMA te ayuda a entender las comisiones de red y las confirmaciones. Solo pagas a ENIGMA los honorarios acordados por la orientación.
+
+---
+
 ## ENIGMA Booking Check
 
 [**Try the free demo in seven languages**](https://enigma-booking-check.kwesiga-amon-5548.chatgpt.site/) · [Request a free quote](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) · [Service details](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/70)
