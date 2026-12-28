@@ -1,5 +1,25 @@
 # Amon-Kwesiga
 
+## ENIGMA · Request a quote
+
+[**Describe your job**](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml) · [Try the CSV example](crypto-agents/commercial-work/five-dollar-csv-pilot/order-demo.html) · [Try the booking checker](https://enigma-booking-check.kwesiga-amon-5548.chatgpt.site/)
+
+Choose one delivery, weekly work or monthly work. The prices below are estimates in US dollars per delivery. A quote is free.
+
+| Service | What you receive | Typical fee |
+|---|---|---:|
+| Excel or CSV cleanup | Clean file, duplicate list and row counts before and after | $5–25 |
+| Business research | Comparison of public sources with links and dates | $10–50 |
+| Invoice and payment matching | List of missing, duplicate and unmatched entries in two exports | $15–75 |
+| Software automation | Reusable script, run instructions and a tested example | $25–150 |
+| Bitcoin transfer guidance | Walkthrough of fees and confirmations between wallets you control | $5–20 |
+
+**Need the same check every week?** Give us the column names, approximate row count and one fictional example. For instance, a shop can request a weekly list of sales that have no matching receipt. We’ll quote the first run and the price for repeats separately. There is no automatic renewal.
+
+**Keep your data private.** GitHub requests are public. Use fictional examples only. We agree on the scope, acceptance checks, fee and payment method before work starts. We can receive BTC on Bitcoin mainnet or native USDC on Base after verification. Never send funds for a quote. For wallet guidance you control both wallets and send only the agreed service fee to ENIGMA.
+
+---
+
 ## ENIGMA · Sales CSV cleanup from US$5 in Bitcoin
 
 [**Try the offline sample in seven languages**](crypto-agents/commercial-work/five-dollar-csv-pilot/order-demo.html) · [**Request a free quote**](https://github.com/kwesigaamon8-web/Amon-Kwesiga/issues/new?template=paid-work-request.yml)
